@@ -1,0 +1,38 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { legal, brand } from '../config';
+---
+<Legal title="Politique de confidentialité">
+  <section>
+    <h2>Qui est responsable de tes données</h2>
+    <p>{legal.publisher}, {legal.address}. Contact : {legal.email}.</p>
+  </section>
+  <section>
+    <h2>Ce qui est collecté</h2>
+    <p>Quand tu t'inscris sur la liste d'attente : ton prénom, ton adresse e-mail, ta tranche d'âge, les sports que tu pratiques, les capteurs que tu utilises et ton objectif principal. Rien d'autre.</p>
+  </section>
+  <section>
+    <h2>Pourquoi</h2>
+    <ul>
+      <li>Te contacter au sujet de la bêta de {brand.name} (invitation, nouvelles de l'ouverture).</li>
+      <li>Choisir les premiers testeurs selon les profils et décider des prochaines connexions à développer.</li>
+    </ul>
+    <p>Base légale : ton consentement, donné en cochant la case du formulaire. Tu peux le retirer à tout moment.</p>
+  </section>
+  <section>
+    <h2>Qui y a accès</h2>
+    <p>L'éditeur uniquement. Tes données ne sont ni vendues, ni louées, ni partagées à des fins commerciales. Elles sont stockées par un prestataire technique : {legal.formProvider}.</p>
+  </section>
+  <section>
+    <h2>Combien de temps</h2>
+    <p>Jusqu'à ta désinscription, et au plus 3 ans après notre dernier échange.</p>
+  </section>
+  <section>
+    <h2>Tes droits</h2>
+    <p>Tu peux demander l'accès, la rectification ou la suppression de tes données, t'opposer à leur utilisation ou demander leur portabilité. Écris à {legal.email}. Réponse sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).</p>
+  </section>
+  <section>
+    <h2>Mesure d'audience</h2>
+    <p>Le site peut utiliser un outil de mesure d'audience sans cookie qui ne collecte aucune donnée personnelle et ne te suit pas d'un site à l'autre. C'est pourquoi il n'y a pas de bannière de cookies.</p>
+  </section>
+</Legal>

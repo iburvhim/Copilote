@@ -1,0 +1,21 @@
+---
+const points = [
+  { n: '4', u: 'apps', t: 'Ta montre, ta bague, ton capteur et Strava. Chacun a son score, aucun ne parle aux autres.' },
+  { n: '0', u: 'lien', t: 'Ta séance de force n\'existe pas pour ta montre. Ta nuit pourrie n\'existe pas pour ton plan.' },
+  { n: '1', u: 'plan figé', t: 'Le PDF de 12 semaines ne bouge pas quand tu dors 5 heures ou que le boulot déborde.' },
+];
+---
+<section class="border-t border-line py-20 md:py-28">
+  <div class="wrap">
+    <p class="eyebrow reveal">Le problème</p>
+    <h2 class="h2 reveal mt-4 max-w-3xl">Des données partout, aucun coach qui les relie.</h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {points.map((p) => (
+        <div class="card reveal p-6">
+          <p class="flex items-baseline gap-2"><b class="num text-5xl font-extrabold">{p.n}</b><span class="text-sm font-semibold uppercase tracking-wider text-muted">{p.u}</span></p>
+          <p class="mt-4 leading-relaxed text-fg/90">{p.t}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

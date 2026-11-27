@@ -1,0 +1,57 @@
+---
+import Ring from './Ring.astro';
+const pillars = [
+  { k: 'Physiologie', v: 8.4, c: 'var(--color-accent)', src: 'Tes capteurs', d: 'HRV, FC de repos, sommeil, récupération. Ce que ton corps dit, mesuré.' },
+  { k: 'Perception', v: 7.0, c: 'var(--color-violet)', src: 'Ton ressenti', d: 'Énergie, jambes, moral, stress. Ce que tu ressens, et que la montre ne voit pas.' },
+  { k: 'Performance', v: 8.0, c: 'var(--color-gold)', src: 'Tes séances', d: 'Ce que tu as vraiment fait par rapport au plan : allures, puissance, charges.' },
+];
+const fr = (n: number) => n.toFixed(1).replace('.', ',');
+---
+<section id="p3" class="border-t border-line py-20 md:py-28">
+  <div class="wrap grid items-center gap-14 md:grid-cols-[1fr_1.1fr]">
+    <div class="reveal order-2 md:order-1">
+      <div class="card mx-auto max-w-sm p-7"
+           style="background:radial-gradient(100% 80% at 50% 0%,rgba(54,226,138,.12),transparent 70%),var(--color-card)">
+        <div class="relative mx-auto h-[220px] w-[220px]">
+          <Ring size={220} stroke={14} value={0.84} color="var(--color-accent)" class="absolute inset-0" />
+          <Ring size={220} stroke={14} value={0.7} color="var(--color-violet)" track="transparent" class="absolute inset-0 scale-[.8]" />
+          <Ring size={220} stroke={14} value={0.8} color="var(--color-gold)" track="transparent" class="absolute inset-0 scale-[.6]" />
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <b class="num text-5xl font-extrabold leading-none">7,8</b>
+            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">P³ sur 10</span>
+          </div>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-2 text-center">
+          {pillars.map((p) => (
+            <div>
+              <span class="mx-auto mb-2 block h-1.5 w-8 rounded-full" style={`background:${p.c}`}></span>
+              <b class="num block text-xl font-bold">{fr(p.v)}</b>
+              <small class="text-[10px] uppercase tracking-wider text-muted">{p.k}</small>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 rounded-2xl bg-card2 p-4 text-sm leading-relaxed">
+          <b class="text-accent">Au vert.</b> Ta nuit et ta HRV sont bonnes, tes jambes un peu lourdes après la séance de force d'hier. On garde le seuil, échauffement allongé de 5'.
+        </p>
+        <p class="mt-3 text-center text-xs text-muted">Exemple de score, valeurs fictives.</p>
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2">
+      <p class="eyebrow reveal">P³, l'indice de forme du jour</p>
+      <h2 class="h2 reveal mt-4">Ta montre ne voit qu'un tiers de ta forme.</h2>
+      <p class="lead reveal mt-5">Les autres apps te donnent un score calculé sur tes capteurs. P³ ajoute ce que tu ressens et ce que tu as vraiment fait. Trois piliers, une note sur 10, une décision pour la séance du jour.</p>
+      <ul class="mt-8 grid gap-3">
+        {pillars.map((p) => (
+          <li class="card reveal flex gap-4 p-5">
+            <span class="mt-1 h-10 w-1.5 shrink-0 rounded-full" style={`background:${p.c}`}></span>
+            <div>
+              <p class="flex flex-wrap items-baseline gap-x-3"><b class="text-lg">{p.k}</b><span class="text-xs uppercase tracking-wider text-muted">{p.src}</span></p>
+              <p class="mt-1 leading-relaxed text-muted">{p.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

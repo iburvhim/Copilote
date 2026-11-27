@@ -1,0 +1,76 @@
+---
+// Charge hybride : cœur + mécanique, échelle en 5 niveaux. Semaine d'exemple.
+const scale = [
+  { k: 'Légère', c: 'var(--color-z1)' },
+  { k: 'Modérée', c: 'var(--color-z2)' },
+  { k: 'Soutenue', c: 'var(--color-z3)' },
+  { k: 'Intense', c: 'var(--color-z4)' },
+  { k: 'Surintensité', c: 'var(--color-z5)' },
+];
+// [jour, séance, cœur, mécanique, niveau 0-4]
+const week: [string, string, number, number, number][] = [
+  ['Lun', 'VMA 30/30', 38, 30, 3],
+  ['Mar', 'Force lourde', 14, 46, 2],
+  ['Mer', 'EF 10 km', 30, 12, 1],
+  ['Jeu', 'Repos', 0, 0, 0],
+  ['Ven', 'Hybride Hyrox', 44, 40, 4],
+  ['Sam', 'EF longue', 36, 14, 1],
+  ['Dim', 'Mobilité', 4, 2, 0],
+];
+const max = 90;
+const H = 180;
+---
+<section class="border-t border-line py-20 md:py-28">
+  <div class="wrap">
+    <p class="eyebrow reveal">La charge hybride</p>
+    <h2 class="h2 reveal mt-4 max-w-3xl">Course et salle, enfin sur la même échelle.</h2>
+    <p class="lead reveal mt-5 max-w-2xl">Ta montre compte les battements. Elle ne sait pas qu'un squat à 85 % de ton max fatigue autant qu'un fractionné. Copilote additionne les deux.</p>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      <div class="card reveal p-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent">Cœur</p>
+        <p class="mt-2 text-xl font-bold">Temps passé dans chaque zone</p>
+        <p class="mt-2 leading-relaxed text-muted">10 minutes en zone 4 ne pèsent pas comme 10 minutes en zone 2. Chaque zone a son coefficient.</p>
+      </div>
+      <div class="card reveal p-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-gold">Mécanique</p>
+        <p class="mt-2 text-xl font-bold">Ce que tes muscles et tes tendons encaissent</p>
+        <p class="mt-2 leading-relaxed text-muted">En course : la puissance. En force : séries × répétitions × % de ton max. Les sauts et le sled comptent aussi.</p>
+      </div>
+    </div>
+
+    <div class="card reveal mt-4 p-6 md:p-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold">Une semaine type</p>
+          <p class="text-xs text-muted">Exemple fictif. Barre pleine : cœur. Barre claire : mécanique.</p>
+        </div>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted" aria-label="Échelle de charge">
+          {scale.map((s) => <li class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style={`background:${s.c}`}></i>{s.k}</li>)}
+        </ul>
+      </div>
+
+      <div class="mt-8 grid grid-cols-7 items-end gap-2 md:gap-4" style={`height:${H + 56}px`} role="img"
+           aria-label="Charge par jour sur une semaine d'exemple, cœur et mécanique empilés">
+        {week.map(([d, s, c, m, lvl]) => (
+          <div class="flex h-full flex-col items-center justify-end gap-2">
+            <div class="flex w-full max-w-[46px] flex-col justify-end overflow-hidden rounded-lg" style={`height:${((c + m) / max) * H}px`}>
+              <span class="block w-full opacity-40" style={`height:${(m / (c + m || 1)) * 100}%;background:${scale[lvl].c}`}></span>
+              <span class="block w-full" style={`height:${(c / (c + m || 1)) * 100}%;background:${scale[lvl].c}`}></span>
+            </div>
+            <span class="num text-sm font-bold">{c + m || ''}</span>
+            <span class="text-[11px] text-muted">{d}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-5 grid grid-cols-7 gap-2 text-center text-[10px] leading-tight text-muted md:gap-4 md:text-xs">
+        {week.map(([, s]) => <span>{s}</span>)}
+      </div>
+
+      <div class="mt-6 flex h-2.5 overflow-hidden rounded-full">
+        {scale.map((s) => <span class="flex-1" style={`background:${s.c}`}></span>)}
+      </div>
+      <div class="mt-2 flex justify-between text-[11px] text-muted"><span>Légère</span><span>Surintensité</span></div>
+    </div>
+  </div>
+</section>

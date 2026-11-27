@@ -1,0 +1,20 @@
+---
+import { integrations } from '../config';
+---
+<section class="border-t border-line py-20 md:py-28">
+  <div class="wrap grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
+    <div>
+      <p class="eyebrow reveal">Compatible avec</p>
+      <h2 class="h2 reveal mt-4">Toutes tes données au même endroit.</h2>
+      <p class="lead reveal mt-5">D'autres sources arrivent. Dis-moi lesquelles tu utilises dans le formulaire : ça décide de l'ordre.</p>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {integrations.map((i) => (
+        <li class="card reveal p-5">
+          <b class="font-display text-2xl font-extrabold tracking-tight">{i.name}</b>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{i.what}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

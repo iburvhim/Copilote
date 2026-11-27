@@ -1,0 +1,43 @@
+---
+import { brand, integrations } from '../config';
+const names = integrations.map((i) => i.name).join(', ').replace(/, ([^,]*)$/, ' et $1');
+const faq = [
+  {
+    q: 'Quelles montres et quels capteurs ?',
+    a: `Aujourd'hui : ${names}. Si ta montre envoie déjà tes activités sur Strava (Garmin, Apple Watch, Polar, Suunto…), tes séances arrivent dans ${brand.name}. Les connexions directes suivantes seront choisies selon ce que les inscrits utilisent.`,
+  },
+  {
+    q: 'Combien ça coûte ?',
+    a: 'Les forfaits seront annoncés à l\'ouverture. Le socle et les modules seront séparés : tu ne paieras que ce que tu actives.',
+  },
+  {
+    q: 'Et mes données ?',
+    a: 'Elles sont hébergées en Europe et ne sont jamais revendues. Elles servent à une seule chose : adapter ton plan. Tu peux demander leur suppression à tout moment.',
+  },
+  {
+    q: 'Je ne suis pas expert, c\'est pour moi ?',
+    a: `Oui, si tu t'entraînes régulièrement et que tu veux progresser sans te blesser. Tu n'as pas besoin de comprendre la HRV : ${brand.name} te dit quoi faire aujourd'hui, en clair. Les chiffres sont là si tu veux creuser.`,
+  },
+  {
+    q: 'Quand ça ouvre ?',
+    a: 'La bêta privée ouvre par petits groupes. Les inscrits de la liste d\'attente sont contactés en premier, dans l\'ordre et selon les profils.',
+  },
+];
+---
+<section id="faq" class="border-t border-line py-20 md:py-28">
+  <div class="wrap max-w-3xl">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="h2 reveal mt-4">Tes questions.</h2>
+    <div class="mt-10 grid gap-3">
+      {faq.map((f, i) => (
+        <details class="card reveal group p-0" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-card2 text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

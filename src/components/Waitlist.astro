@@ -1,0 +1,145 @@
+---
+import { waitlist, brand } from '../config';
+const chip =
+  'chip cursor-pointer select-none transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent';
+const input =
+  'w-full rounded-2xl border border-line bg-card2 px-4 py-3.5 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none';
+const label = 'mb-2 block text-sm font-semibold';
+---
+<section id="liste" class="py-20 md:py-28">
+  <div class="wrap">
+    <div class="card reveal mx-auto max-w-3xl overflow-hidden p-6 md:p-10"
+         style="background:radial-gradient(90% 60% at 100% 0%,rgba(54,226,138,.12),transparent 70%),var(--color-card)">
+      <p class="eyebrow">Liste d'attente</p>
+      <h2 class="h2 mt-4">Teste {brand.name} avant tout le monde.</h2>
+      <p class="lead mt-4">La bêta ouvre par petits groupes. Dis-moi qui tu es et comment tu t'entraînes : je choisis les premiers testeurs selon les profils, pour que l'app progresse sur des cas réels.</p>
+
+      <form id="waitlist-form" class="mt-8 grid gap-6" novalidate data-endpoint={waitlist.endpoint}>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div>
+            <label class={label} for="wl-prenom">Prénom</label>
+            <input class={input} id="wl-prenom" name="prenom" autocomplete="given-name" required maxlength="60" />
+          </div>
+          <div>
+            <label class={label} for="wl-email">E-mail</label>
+            <input class={input} id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="toi@exemple.fr" />
+          </div>
+        </div>
+
+        <div>
+          <label class={label} for="wl-age">Âge</label>
+          <select class={input} id="wl-age" name="age" required>
+            <option value="" disabled selected>Choisis ta tranche</option>
+            {waitlist.ages.map((a) => <option>{a}</option>)}
+          </select>
+        </div>
+
+        <fieldset>
+          <legend class={label}>Sports pratiqués <span class="font-normal text-muted">(plusieurs choix)</span></legend>
+          <div class="flex flex-wrap gap-2" data-group="sports">
+            {waitlist.sports.map((s) => (
+              <label class={chip}><input type="checkbox" name="sports" value={s} class="sr-only" />{s}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class={label}>Capteurs utilisés <span class="font-normal text-muted">(plusieurs choix)</span></legend>
+          <div class="flex flex-wrap gap-2" data-group="capteurs">
+            {waitlist.sensors.map((s) => (
+              <label class={chip}><input type="checkbox" name="capteurs" value={s} class="sr-only" />{s}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label class={label} for="wl-objectif">Objectif principal</label>
+          <select class={input} id="wl-objectif" name="objectif" required>
+            <option value="" disabled selected>Choisis ton objectif</option>
+            {waitlist.goals.map((g) => <option>{g}</option>)}
+          </select>
+        </div>
+
+        <!-- Piège à robots : invisible pour les humains -->
+        <div class="hidden" aria-hidden="true">
+          <label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm leading-relaxed text-muted">
+          <input type="checkbox" name="consentement" required class="mt-1 h-5 w-5 shrink-0 accent-[#36e28a]" />
+          <span>J'accepte que mes réponses soient utilisées pour me contacter au sujet de la bêta de {brand.name}. Elles ne sont ni revendues ni partagées. Je peux me désinscrire à tout moment. <a class="text-fg underline underline-offset-2" href="/confidentialite">Politique de confidentialité</a>.</span>
+        </label>
+
+        <p id="wl-error" class="hidden rounded-2xl border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-bad" role="alert"></p>
+
+        <button type="submit" class="btn w-full md:w-auto md:justify-self-start">
+          <span data-label>Rejoindre la liste d'attente</span>
+        </button>
+      </form>
+
+      <div id="wl-ok" class="mt-8 hidden rounded-3xl border border-accent/40 bg-accent/10 p-6" role="status" tabindex="-1">
+        <p class="font-display text-2xl font-extrabold">C'est noté, <span data-prenom></span>.</p>
+        <p class="mt-2 text-muted">Tu es sur la liste. Je t'écris dès qu'une place se libère dans la bêta, avec le lien et la marche à suivre. Pas de spam, promis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
+  const err = document.getElementById('wl-error')!;
+  const ok = document.getElementById('wl-ok')!;
+
+  const showError = (msg: string) => { err.textContent = msg; err.classList.remove('hidden'); };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.classList.add('hidden');
+    const fd = new FormData(form);
+    const data = {
+      prenom: String(fd.get('prenom') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      age: String(fd.get('age') || ''),
+      sports: fd.getAll('sports').map(String),
+      capteurs: fd.getAll('capteurs').map(String),
+      objectif: String(fd.get('objectif') || ''),
+      consentement: fd.get('consentement') === 'on',
+      _gotcha: String(fd.get('_gotcha') || ''),
+      source: 'site',
+      date: new Date().toISOString(),
+    };
+
+    if (!data.prenom) return showError('Indique ton prénom.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) return showError('Ton adresse e-mail semble incorrecte.');
+    if (!data.age) return showError('Choisis ta tranche d\'âge.');
+    if (!data.sports.length) return showError('Coche au moins un sport.');
+    if (!data.capteurs.length) return showError('Coche au moins un capteur, ou « Aucun ».');
+    if (!data.objectif) return showError('Choisis ton objectif principal.');
+    if (!data.consentement) return showError('Coche la case de consentement pour t\'inscrire.');
+    if (data._gotcha) return; // robot
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) return showError('Le formulaire n\'est pas encore branché (adresse de réception manquante). Réessaie bientôt.');
+
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const lbl = btn.querySelector('[data-label]')!;
+    btn.disabled = true; btn.classList.add('opacity-60'); lbl.textContent = 'Envoi…';
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, sports: data.sports.join(', '), capteurs: data.capteurs.join(', ') }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.classList.add('hidden');
+      ok.querySelector('[data-prenom]')!.textContent = data.prenom;
+      ok.classList.remove('hidden');
+      ok.focus();
+      (window as any).plausible?.('Inscription bêta');
+    } catch {
+      showError('L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie.');
+    } finally {
+      btn.disabled = false; btn.classList.remove('opacity-60'); lbl.textContent = 'Rejoindre la liste d\'attente';
+    }
+  });
+</script>

@@ -1,0 +1,54 @@
+---
+const steps = [
+  {
+    t: 'Connecte tes capteurs',
+    d: 'Montre, bague, capteur de puissance, Strava. Tes nuits, ta HRV et tes séances arrivent toutes seules.',
+  },
+  {
+    t: 'Dis comment tu te sens',
+    d: 'Énergie, jambes, moral, stress : 10 secondes le matin. Une phrase suffit si tu préfères parler au coach.',
+  },
+  {
+    t: 'Copilote ajuste ton plan',
+    d: 'Au vert, le plan tient. Si ça coince, il allège, déplace ou remplace la séance. Tu valides d\'un bouton.',
+  },
+];
+const phases = [
+  ['Avant', 'État du jour, routine de mobilité, consignes de la séance.'],
+  ['Pendant', 'Étapes à cocher, charges, notes au fil de l\'eau.'],
+  ['Après', 'Récap automatique avec tes données et ton ressenti.'],
+];
+---
+<section id="comment" class="border-t border-line py-20 md:py-28">
+  <div class="wrap">
+    <p class="eyebrow reveal">Comment ça marche</p>
+    <h2 class="h2 reveal mt-4">Trois étapes, chaque jour.</h2>
+    <ol class="mt-12 grid gap-4 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li class="card reveal relative p-6">
+          <span class="num grid h-11 w-11 place-items-center rounded-full bg-accent/15 text-lg font-extrabold text-accent">{i + 1}</span>
+          <h3 class="mt-5 text-xl font-bold">{s.t}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="card reveal mt-4 p-6 md:p-8">
+      <p class="text-sm font-semibold">La séance vécue en 3 temps</p>
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        {phases.map(([t, d], i) => (
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center">
+              <span class={`h-3 w-3 rounded-full ${i === 1 ? 'bg-accent' : 'bg-line ring-2 ring-accent/50'}`}></span>
+              {i < 2 && <span class="mt-1 w-px flex-1 bg-line md:hidden"></span>}
+            </div>
+            <div class="-mt-1 pb-1">
+              <b class="font-display text-lg">{t}</b>
+              <p class="mt-1 text-sm leading-relaxed text-muted">{d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

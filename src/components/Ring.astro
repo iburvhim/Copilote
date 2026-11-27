@@ -1,0 +1,13 @@
+---
+// Anneau de progression en SVG (style app).
+interface Props { size?: number; stroke?: number; value: number; color?: string; track?: string; class?: string }
+const { size = 120, stroke = 10, value, color = 'var(--color-accent)', track = 'var(--color-line)', class: cls = '' } = Astro.props;
+const r = (size - stroke) / 2;
+const c = 2 * Math.PI * r;
+const f = Math.max(0, Math.min(1, value));
+---
+<svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} class={cls} aria-hidden="true" style="transform:rotate(-90deg)">
+  <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} stroke-width={stroke} />
+  <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} stroke-width={stroke} stroke-linecap="round"
+    stroke-dasharray={`${(c * f).toFixed(2)} ${c.toFixed(2)}`} />
+</svg>

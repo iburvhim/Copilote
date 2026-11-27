@@ -1,0 +1,21 @@
+---
+import { brand } from '../config';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
+---
+<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl" style="padding-top:env(safe-area-inset-top)">
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5 font-display text-[0.95rem] font-extrabold tracking-[0.14em]">
+      <img src={brand.logo} alt="" width="28" height="28" class="rounded-lg" />
+      <span>{brand.wordmark}</span>
+    </a>
+    <nav aria-label="Sections" class="hidden items-center gap-7 text-sm text-muted md:flex">
+      <a class="hover:text-fg" href={`${base}#comment`}>Comment ça marche</a>
+      <a class="hover:text-fg" href={`${base}#p3`}>P³</a>
+      <a class="hover:text-fg" href={`${base}#modules`}>Modules</a>
+      <a class="hover:text-fg" href={`${base}#faq`}>FAQ</a>
+    </nav>
+    <a href={`${base}#liste`} class="btn min-h-10 px-4 text-sm">Rejoindre la bêta</a>
+  </div>
+</header>

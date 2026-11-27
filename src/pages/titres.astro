@@ -1,0 +1,16 @@
+---
+// Page de travail (non indexée) pour comparer les variantes de titre du hero.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { heroVariants } from '../config';
+---
+<Base title="Variantes de titre" noindex>
+  <main>
+    {heroVariants.map((v) => (
+      <div class="border-b-4 border-accent/40">
+        <p class="wrap pt-6 text-sm font-semibold text-accent">Variante {v.id}</p>
+        <Hero variant={v.id} />
+      </div>
+    ))}
+  </main>
+</Base>

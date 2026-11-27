@@ -1,0 +1,30 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { legal, brand } from '../config';
+---
+<Legal title="Mentions légales">
+  <section>
+    <h2>Éditeur du site</h2>
+    <p>{legal.publisher}<br />{legal.status}<br />{legal.address}<br />Contact : {legal.email}</p>
+  </section>
+  <section>
+    <h2>Directeur de la publication</h2>
+    <p>{legal.director}</p>
+  </section>
+  <section>
+    <h2>Hébergement</h2>
+    <p>{legal.host}</p>
+  </section>
+  <section>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, visuels et le logo de {brand.name} appartiennent à l'éditeur. Toute reproduction sans autorisation est interdite. Les noms COROS, Ultrahuman, Stryd et Strava sont des marques de leurs propriétaires respectifs. Ils sont cités uniquement pour indiquer la compatibilité.</p>
+  </section>
+  <section>
+    <h2>Santé</h2>
+    <p>{brand.name} donne des conseils d'entraînement. Ces conseils ne remplacent pas un avis médical. Avant de reprendre ou d'intensifier une activité physique, et en cas de douleur, consulte un médecin ou un professionnel de santé.</p>
+  </section>
+  <section>
+    <h2>Données personnelles</h2>
+    <p>Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+  </section>
+</Legal>

@@ -1,0 +1,32 @@
+---
+// Texte à la première personne : brouillon à faire valider par le fondateur.
+import { founder, brand } from '../config';
+---
+<section id="histoire" class="border-t border-line py-20 md:py-28">
+  <div class="wrap grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr]">
+    <div class="reveal mx-auto w-full max-w-sm">
+      {founder.photo ? (
+        <img src={founder.photo} alt={`${founder.name} à l'entraînement`} class="aspect-[4/5] w-full rounded-[28px] object-cover" loading="lazy" width="640" height="800" />
+      ) : (
+        <div class="card grid aspect-[4/5] w-full place-items-center rounded-[28px] text-center text-sm text-muted"
+             style="background:linear-gradient(160deg,var(--color-card2),var(--color-card))">
+          <div>
+            <span class="num block text-6xl font-extrabold text-fg/90">47"</span>
+            <span class="mt-2 block uppercase tracking-[0.16em]">au 400 m</span>
+          </div>
+        </div>
+      )}
+    </div>
+    <div>
+      <p class="eyebrow reveal">L'histoire</p>
+      <h2 class="h2 reveal mt-4">Je l'ai construit pour moi.</h2>
+      <div class="reveal mt-6 grid gap-4 text-[1.06rem] leading-relaxed text-fg/90">
+        <p>J'ai couru le 400 m en 47". Aujourd'hui j'ai passé 35 ans, je mélange course, force et ergos, et je prépare un 10 km et un Hyrox.</p>
+        <p>Ma montre me disait de me reposer après une séance de jambes qu'elle n'avait pas vue. Ma bague me donnait un score, Strava un autre. Mon plan, lui, ne bougeait pas quand je dormais mal.</p>
+        <p>Alors j'ai construit {brand.name}. Je l'utilise tous les matins depuis le premier jour. Je l'ouvre maintenant à des sportifs comme moi, pour qu'il progresse avec eux.</p>
+      </div>
+      <p class="reveal mt-6 font-display text-lg font-bold">{founder.name}</p>
+      <a class="reveal text-sm text-accent underline-offset-4 hover:underline" href={founder.instagramUrl} rel="noopener" target="_blank">@{founder.instagram} sur Instagram</a>
+    </div>
+  </div>
+</section>

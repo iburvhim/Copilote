@@ -1,0 +1,66 @@
+---
+import { brand } from '../config';
+const actions = [
+  ['Déplacer une séance', 'Ton seuil passe de mardi à jeudi.'],
+  ['Alléger une semaine', 'Volume réduit de 20 %, intensité gardée.'],
+  ['Remplacer une séance', 'Fractionné remplacé par du vélo si le tendon tire.'],
+];
+---
+<section class="border-t border-line py-20 md:py-28">
+  <div class="wrap grid items-center gap-14 md:grid-cols-2">
+    <div>
+      <p class="eyebrow reveal">Le coach qui agit</p>
+      <h2 class="h2 reveal mt-4">Il modifie ton plan. Tu valides.</h2>
+      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question. {brand.name} répond avec tes données sous les yeux et propose la modification. Tu valides ou tu refuses, d'un bouton.</p>
+      <ul class="mt-8 grid gap-3">
+        {actions.map(([t, d]) => (
+          <li class="reveal flex gap-3">
+            <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent/15 text-xs font-bold text-accent">✓</span>
+            <p><b>{t}.</b> <span class="text-muted">{d}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="card mx-auto max-w-md p-4 md:p-6" id="coach-demo">
+        <div class="flex items-center justify-between border-b border-line pb-3">
+          <span class="text-sm font-semibold">{brand.name}</span>
+          <span class="rounded-full bg-card2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Illustration</span>
+        </div>
+        <div class="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed">
+          <p class="max-w-[85%] self-end rounded-[20px_20px_6px_20px] bg-accent/15 px-4 py-3">Semaine de dingue au boulot, j'ai dormi 5 h 40. Je fais quand même le seuil ce soir ?</p>
+          <div class="max-w-[90%] self-start rounded-[20px_20px_20px_6px] bg-card2 px-4 py-3">
+            <p>Ta HRV est 15 % sous ta moyenne et ton P³ à 5,9. Le seuil ce soir, tu vas le subir. Je te propose :</p>
+            <div class="mt-3 rounded-2xl border border-line bg-bg/60 p-3 text-sm">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Modification proposée</p>
+              <p class="mt-2 text-muted line-through">Mar · Seuil 3×10'</p>
+              <p class="font-semibold">Mar · EF 40' + mobilité 15'</p>
+              <p class="font-semibold">Jeu · Seuil 3×10'</p>
+              <div class="mt-3 flex gap-2" data-actions>
+                <button type="button" class="btn min-h-10 flex-1 px-4 text-sm" data-ok>Valider</button>
+                <button type="button" class="btn btn-ghost min-h-10 flex-1 px-4 text-sm" data-no>Refuser</button>
+              </div>
+              <p class="mt-3 hidden text-sm font-semibold text-accent" data-done>✓ Plan mis à jour. Seuil déplacé à jeudi.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-center text-xs text-muted">Conversation fictive, pour illustrer le fonctionnement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const demo = document.getElementById('coach-demo');
+  demo?.querySelector('[data-ok]')?.addEventListener('click', () => {
+    demo.querySelector('[data-actions]')?.classList.add('hidden');
+    demo.querySelector('[data-done]')?.classList.remove('hidden');
+  });
+  demo?.querySelector('[data-no]')?.addEventListener('click', () => {
+    const d = demo.querySelector('[data-done]')!;
+    demo.querySelector('[data-actions]')?.classList.add('hidden');
+    d.textContent = 'Compris, on garde le seuil ce soir. Échauffement allongé et stop si les allures ne tiennent pas.';
+    d.classList.remove('hidden');
+  });
+</script>

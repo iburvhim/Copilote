@@ -1,0 +1,30 @@
+---
+import PhoneMock from './PhoneMock.astro';
+import { heroVariants, heroVariant, heroSubtitle, integrations } from '../config';
+interface Props { variant?: string }
+const id = Astro.props.variant ?? heroVariant;
+const v = heroVariants.find((x) => x.id === id) ?? heroVariants[0];
+---
+<section class="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-20">
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]"
+       style="background:radial-gradient(60% 60% at 15% 0%,rgba(54,226,138,.12),transparent 70%)"></div>
+  <div class="wrap grid items-center gap-12 md:grid-cols-[1.15fr_1fr]">
+    <div>
+      <p class="eyebrow">Bêta privée · course, force, Hyrox</p>
+      <h1 class="mt-5 font-display text-[clamp(2.6rem,11vw,4.6rem)] font-extrabold leading-[0.98]">
+        {v.title.map((line, i) => (
+          <span class={`block ${i === v.title.length - 1 ? 'text-accent' : ''}`}>{line}</span>
+        ))}
+      </h1>
+      <p class="lead mt-6 max-w-[34rem] text-[1.1rem] md:text-lg">{heroSubtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#liste" class="btn">Rejoindre la bêta</a>
+        <a href="#comment" class="btn btn-ghost">Comment ça marche</a>
+      </div>
+      <p class="mt-8 text-sm text-muted">
+        Compatible avec {integrations.map((i) => i.name).join(', ').replace(/, ([^,]*)$/, ' et $1')}.
+      </p>
+    </div>
+    <PhoneMock />
+  </div>
+</section>
