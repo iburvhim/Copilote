@@ -92,12 +92,18 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 - L'app dit « VFC », pas « HRV ».
 - Attention aux phrases qui finissent par le nom : pas de double point (« urmate.. »).
 
-## 10. Direction visuelle (alignée sur l'app)
+## 10. Direction visuelle (alignée sur l'app et le skill urmate-design)
 
-- Fond `#08080a`, cartes `#131316` sans bordure visible (rayon 20 px), surfaces secondaires `#1b1b20`, lignes `#25252b`, texte `#f4f4f5`, texte secondaire `#8a8a93`.
+Le skill **urmate-design** fait référence pour le visuel et la rédaction. Méthode : avant de modifier un écran existant, montrer un avant / après et attendre la validation.
+
+
+- Fond `#08080a`, cartes `#141416` sans bordure visible (rayon 20 px), encadrés d'explication `#1a1b1f` bordés `#26272c` (classe `.box`), séparateurs `#1b1c20`, texte `#f4f4f5`, texte secondaire `#8a8a93`.
+- Signatures : « Your ultimate performance companion. » en introduction (hero) ; « Your training. Your rules. » ailleurs (Trois formats, pied de page).
+- Hiérarchie : en-têtes de section centrés (composant `SectionHeader` : sur-titre, titre, une phrase, pastilles `.pill`). Vert réservé à l'essentiel (titre, objectif, intensité, statut, bouton principal), jamais sur les encadrés d'explication. Intensité en ronds ●●●○ (classe `.dots`).
+- Couleurs des séances : VMA `#e8735a`, seuil `#f5e6a3`, EF `#bbd3ea`, force et allure `#d6c7e8`, course `#d9f26b`, repos `#55565c` (barre de 4 px).
 - Accent vert `#36e28a` (variante or `#d6a86b` possible). Statuts : ok `#36e28a`, attention `#f5b941`, alerte `#ff5c61`.
 - Piliers P³ : Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a`.
-- Échelle de charge : `#4d9bff` légère (jusqu'à 25), `#36e28a` modérée (50), `#f5c542` soutenue (75), `#ff7a3d` intense (100), `#b3263e` surintensité (au-delà), « Récup » sous 10.
+- Échelle de charge (noms du skill) : `#4d9bff` récup, `#36e28a` légère, `#f5c542` modérée, `#ff7a3d` soutenue, `#b3263e` intense et au-delà.
 - Logotype : « urmate. » en minuscules avec le point, Inter Tight 800, pastille « BÊTA » cerclée d'accent.
 - Polices : Inter (texte) et Inter Tight (titres), via Google Fonts. Sur-titres en petites capitales grises.
 - Style premium et technique : grands chiffres, anneaux de progression, graphiques fins, beaucoup d'espace. Mobile d'abord, parfait sur iPhone. Animations légères au défilement.
