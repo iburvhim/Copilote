@@ -63,7 +63,7 @@ urmate. est le produit principal ; les autres univers l'enrichissent selon les b
 - **Performance** · Module optionnel · « Your progress. » · Comprends ta progression et affine ton entraînement : charge hybride et rendement, planifié vs réalisé, analyse approfondie des performances, synthèses hebdomadaires, road map et projections, bilans de cycles de 8 et 16 semaines.
 - **Bio** · Module optionnel · « Your body. » · Tout ce qui influence ton équilibre, au-delà de tes entraînements : physiologie et récupération, composition corporelle, suivi des bilans biologiques, historique des soins, alimentation, stress, mental et motivation. (Onglet encore appelé « Biologie » dans la bêta.)
 - **Human Support** · Inclus · « Your connection. » · Une vraie personne relit ta programmation et en parle avec toi, sans supplément. Ne pas nommer Brama, ne pas écrire « coaching ».
-- Phrase de fin : « One life. One body. One mate. », avec juste en dessous « Your mate. » en vert (le sens de urmate.), puis « Quatre univers, une seule identité. »
+- Phrase de fin : « One life. One body. One mate. », avec juste en dessous le logotype « urmate. » en grand et en vert (urmate. se lit « your mate »), puis « Quatre univers, une seule identité. »
 - La répartition des fonctions entre modules reste à valider (par exemple les bilans de 8 et 16 semaines).
 - **Vigilance réglementaire** : si Human Support comprend un accompagnement sportif rémunéré, vérifier le cadre français (carte professionnelle d'éducateur sportif, Code du sport) ; le nom ne change pas la nature juridique. Pour Bio : données de santé et lecture des bilans sanguins sans interprétation médicale.
 
