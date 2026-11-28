@@ -6,9 +6,9 @@ const base = home ? '' : '/';
 ---
 <header class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl" style="padding-top:env(safe-area-inset-top)">
   <div class="wrap flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2.5 font-display text-[0.95rem] font-extrabold tracking-[0.14em]">
-      <img src={brand.logo} alt="" width="28" height="28" class="rounded-lg" />
-      <span>{brand.wordmark}</span>
+    <a href="/" class="flex items-center gap-2" aria-label={`${brand.name} accueil`}>
+      <span class="wordmark">{brand.wordmark}</span>
+      <span class="beta-pill">BÊTA</span>
     </a>
     <nav aria-label="Sections" class="hidden items-center gap-7 text-sm text-muted md:flex">
       <a class="hover:text-fg" href={`${base}#comment`}>Comment ça marche</a>

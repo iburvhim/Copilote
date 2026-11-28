@@ -121,3 +121,12 @@ Reprendre l'identité de l'app :
 - Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`). Le formulaire envoie un POST JSON compatible Formspree. Sans adresse configurée, le formulaire le signale au lieu de faire semblant d'envoyer.
 - Mesure d'audience : `PUBLIC_PLAUSIBLE_DOMAIN` (vide = aucun script chargé).
 - Vérifier l'absence de tiret cadratin avant chaque commit : `npm run check:text`.
+
+## 15. Mises à jour depuis l'app (28/11/2026)
+
+- **Nouveau nom : « umate. »** (ex-Copilote), en minuscules avec le point, Inter Tight 800, pastille « BÊTA » en accent. Réglé dans `src/config.ts`. Attention aux phrases qui finissent par le nom : pas de double point.
+- **P³ est noté sur 100** : « en forme » à partir de 75 (vert), « correct » à partir de 55 (orange), « à surveiller » en dessous (rouge).
+- **Couleurs reprises de l'app** (tokens dans `src/styles/global.css`) : piliers P³ Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a` ; échelle de charge `#4d9bff` (jusqu'à 25), `#36e28a` (50), `#f5c542` (75), `#ff7a3d` (100), `#b3263e` (au-delà), « Récup » sous 10. Fond de carte `#131316` comme l'app.
+- **Charge d'une séance = moyenne** de la part cœur et de la part mécanique (pas une somme).
+- **Vocabulaire** : l'app dit « VFC », pas « HRV ».
+- **Nouvelle fonction : le Brief de la séance** (pourquoi, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, questions au coach).

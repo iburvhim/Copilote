@@ -1,10 +1,10 @@
 // Configuration centrale du site.
-// Le nom « Copilote » est provisoire : le changer ici le change partout (titres, logo, textes, pages légales).
+// Nom de la marque : « umate. » (ex-Copilote, renommé dans l'app). Le changer ici le change partout (titres, logo, textes, pages légales).
 
 export const brand = {
-  name: 'Copilote',
-  /** Nom affiché en capitales dans l'en-tête et le pied de page. */
-  wordmark: 'COPILOTE',
+  name: 'umate.',
+  /** Logotype affiché dans l'en-tête et le pied de page (comme dans l'app : minuscules, point final). */
+  wordmark: 'umate.',
   /** Logo (dans /public). Remplacer le fichier ou le chemin pour changer de logo. */
   logo: '/logo.svg',
   /** Accent principal. Variante or possible : '#d6a86b'. */
@@ -31,17 +31,17 @@ export const heroScreenshot = '';
 export const heroVariants = [
   { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul coach.'] },
   { id: 'B', title: ['Le coach hybride', 'qui lit tout.'] },
-  { id: 'C', title: ['Ta montre mesure.', 'Copilote ajuste', 'ton plan.'] },
+  { id: 'C', title: ['Ta montre mesure.', 'umate. ajuste', 'ton plan.'] },
 ] as const;
 export const heroVariant: (typeof heroVariants)[number]['id'] = 'A';
 
 export const heroSubtitle =
-  "Copilote relie ta montre, ta bague et ton ressenti pour te dire chaque jour quoi faire, et ajuste ton plan quand la vie s'en mêle.";
+  "umate. relie ta montre, ta bague et ton ressenti pour te dire chaque jour quoi faire, et ajuste ton plan quand la vie s'en mêle.";
 
 /** Sources compatibles aujourd'hui (texte simple, pas de logos de marques). */
 export const integrations = [
-  { name: 'COROS', what: 'Sommeil, HRV, FC de repos, charge, séances envoyées sur la montre' },
-  { name: 'Ultrahuman', what: 'Récupération, HRV, sommeil, stress' },
+  { name: 'COROS', what: 'Sommeil, VFC, FC de repos, charge, séances envoyées sur la montre' },
+  { name: 'Ultrahuman', what: 'Récupération, VFC, sommeil, stress' },
   { name: 'Stryd', what: 'Puissance de course, tours, foulée' },
   { name: 'Strava', what: 'Activités, performances, meilleurs efforts, zones' },
 ];
