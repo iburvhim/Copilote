@@ -9,7 +9,7 @@ export const brand = {
   logo: '/logo.svg',
   /** Accent principal. Variante or possible : '#d6a86b'. */
   accent: '#36e28a',
-  tagline: "Ton mate d'entraînement, copilote vers ton objectif.",
+  tagline: "Ton copilote d'entraînement, jusqu'à ton objectif.",
 };
 
 export const founder = {
@@ -29,7 +29,7 @@ export const heroScreenshot = '';
  * Les trois sont visibles côte à côte sur la page /titres (non indexée).
  */
 export const heroVariants = [
-  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul mate.'] },
+  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul copilote.'] },
   { id: 'B', title: ['Ton copilote', 'vers ton objectif.'] },
   { id: 'C', title: ['Tu fixes le cap.', "umate. t'y emmène."] },
 ] as const;

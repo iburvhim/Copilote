@@ -130,4 +130,4 @@ Reprendre l'identité de l'app :
 - **Charge d'une séance = moyenne** de la part cœur et de la part mécanique (pas une somme).
 - **Vocabulaire** : l'app dit « VFC », pas « HRV ».
 - **Nouvelle fonction : le Brief de la séance** (pourquoi, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, questions au coach).
-- **Positionnement (précisé par Brama le 28/11/2026) : umate. n'est pas présenté comme un coach.** C'est un « mate », le copilote qui t'accompagne vers ton objectif : il lit tes données, propose et ajuste, et c'est toi qui pilotes et valides. Ne pas écrire « coach » pour parler de l'app. Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
+- **Positionnement (précisé par Brama le 28/11/2026) : umate. est un copilote, un assistant vers ton objectif.** Ni un coach, ni un pote. Il lit tes données, propose et ajuste ; c'est toi qui pilotes et valides. Pour parler de l'app, écrire « copilote » ou « assistant », jamais « coach » ni « mate » comme nom commun (le nom de marque umate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
