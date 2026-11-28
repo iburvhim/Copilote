@@ -131,3 +131,5 @@ Reprendre l'identité de l'app :
 - **Vocabulaire** : l'app dit « VFC », pas « HRV ».
 - **Nouvelle fonction : le Brief de la séance** (pourquoi, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, questions au coach).
 - **Positionnement (précisé par Brama le 28/11/2026) : umate. est un copilote, un assistant vers ton objectif.** Ni un coach, ni un pote. Il lit tes données, propose et ajuste ; c'est toi qui pilotes et valides. Pour parler de l'app, écrire « copilote » ou « assistant », jamais « coach » ni « mate » comme nom commun (le nom de marque umate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
+- **Promesse (précisée par Brama le 28/11/2026)** : umate. t'aide à clarifier ta vision (ton objectif), la rend concrète (un plan, des jalons) et te dit si c'est possible et quels seront tes obstacles. Il ne remplace ni un médecin, ni un coach, ni un professionnel : le dire clairement sur le site.
+- **Cible précisée** : ceux qui ont toujours su faire du sport seuls, mais qui ont besoin d'un peu de suivi pour voir des progrès concrets.

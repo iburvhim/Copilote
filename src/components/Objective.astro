@@ -1,0 +1,61 @@
+---
+// De l'objectif au plan : clarifier, rendre concret, savoir si c'est réaliste.
+import { brand } from '../config';
+const steps = [
+  { t: 'Clarifie ta vision', d: 'Tu dis ce que tu vises, pour quand, et avec quel temps disponible. umate. t\'aide à le formuler précisément.' },
+  { t: 'Rends-la concrète', d: 'L\'objectif devient un plan : des blocs, des semaines, des séances, et des jalons pour vérifier que tu avances.' },
+  { t: 'Sache si c\'est réaliste', d: 'Tu sais si c\'est jouable dans le temps donné, et quels obstacles t\'attendent : volume, récupération, tendons, agenda.' },
+];
+const obstacles = [
+  ['Volume', 'Passer de 20 à 35 km par semaine, progressivement.'],
+  ['Tendons', 'Mollets et tendons d\'Achille à préparer avant la vitesse.'],
+  ['Agenda', '4 créneaux par semaine nécessaires, dont une sortie longue.'],
+];
+---
+<section id="objectif" class="border-t border-line py-20 md:py-28">
+  <div class="wrap grid items-center gap-14 md:grid-cols-[1.05fr_1fr]">
+    <div>
+      <p class="eyebrow reveal">Ton objectif</p>
+      <h2 class="h2 reveal mt-4">De l'idée floue au plan concret.</h2>
+      <p class="lead reveal mt-5">« Courir plus vite », « faire un Hyrox » : ça reste vague tant qu'on ne sait pas par où passer. {brand.name} t'aide à y voir clair avant de commencer, puis à suivre tes progrès en route.</p>
+      <ol class="mt-8 grid gap-3">
+        {steps.map((s, i) => (
+          <li class="card reveal flex gap-4 p-5">
+            <span class="num grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent/15 font-extrabold text-accent">{i + 1}</span>
+            <div>
+              <h3 class="text-lg font-bold">{s.t}</h3>
+              <p class="mt-1 leading-relaxed text-muted">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="reveal">
+      <div class="card mx-auto max-w-md p-6" aria-label="Exemple d'analyse d'objectif">
+        <div class="flex items-center justify-between gap-3">
+          <span class="eyebrow">Analyse de l'objectif</span>
+          <span class="rounded-full bg-card2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Exemple</span>
+        </div>
+        <p class="mt-4 text-sm text-muted">Ton objectif</p>
+        <p class="font-display text-2xl font-bold leading-tight">10 km sous 45 minutes, dans 16 semaines</p>
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-[11px] text-muted">Aujourd'hui</span><b class="num text-lg">48:30</b></div>
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-[11px] text-muted">Cible</span><b class="num text-lg">44:59</b></div>
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-[11px] text-muted">Écart</span><b class="num text-lg">−7 %</b></div>
+        </div>
+        <div class="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-3 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+          <p class="text-sm"><b class="text-accent">Réaliste</b> si tu tiens 4 séances par semaine.</p>
+        </div>
+        <p class="mt-5 eyebrow">Obstacles à prévoir</p>
+        <ul class="mt-2 grid gap-2">
+          {obstacles.map(([t, d]) => (
+            <li class="grid grid-cols-[70px_1fr] gap-2 text-sm"><b class="text-warn">{t}</b><span class="text-fg/85">{d}</span></li>
+          ))}
+        </ul>
+        <p class="mt-5 text-xs text-muted">Exemple fictif. Une estimation à partir de tes données, pas une garantie.</p>
+      </div>
+    </div>
+  </div>
+</section>

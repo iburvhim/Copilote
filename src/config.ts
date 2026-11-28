@@ -30,13 +30,13 @@ export const heroScreenshot = '';
  */
 export const heroVariants = [
   { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul copilote.'] },
-  { id: 'B', title: ['Ton copilote', 'vers ton objectif.'] },
+  { id: 'B', title: ['Ton objectif,', 'enfin concret.'] },
   { id: 'C', title: ['Tu fixes le cap.', "umate. t'y emmène."] },
 ] as const;
 export const heroVariant: (typeof heroVariants)[number]['id'] = 'A';
 
 export const heroSubtitle =
-  "umate. relie ta montre, ta bague et ton ressenti, te propose chaque jour la bonne séance et ajuste ton plan quand la vie s'en mêle. Tu pilotes, il garde le cap vers ton objectif.";
+  "umate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.";
 
 /** Sources compatibles aujourd'hui (texte simple, pas de logos de marques). */
 export const integrations = [

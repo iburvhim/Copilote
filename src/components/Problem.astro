@@ -1,19 +1,22 @@
 ---
+// « Pour qui » : la cible et son problème.
 const points = [
-  { n: '4', u: 'apps', t: 'Ta montre, ta bague, ton capteur et Strava. Chacun a son score, aucun ne parle aux autres.' },
-  { n: '0', u: 'lien', t: 'Ta séance de force n\'existe pas pour ta montre. Ta nuit pourrie n\'existe pas pour ton plan.' },
-  { n: '1', u: 'plan figé', t: 'Le PDF de 12 semaines ne bouge pas quand tu dors 5 heures ou que le boulot déborde.' },
+  { t: 'Seul depuis toujours', d: 'Tu sais te motiver et tu n\'as besoin de personne pour aller courir ou soulever. Tu t\'entraînes à ta façon.' },
+  { t: 'Des données partout', d: 'Ta montre, ta bague, Strava. Chacun a son score, aucun ne parle aux autres, et ta séance de force n\'existe pour aucun d\'eux.' },
+  { t: 'Des progrès flous', d: 'Tu t\'entraînes dur, mais tu ne sais pas vraiment si tu avances vers ton objectif, ni ce qui te freine.' },
 ];
 ---
-<section class="border-t border-line py-20 md:py-28">
+<section id="pour-qui" class="border-t border-line py-20 md:py-28">
   <div class="wrap">
-    <p class="eyebrow reveal">Le problème</p>
-    <h2 class="h2 reveal mt-4 max-w-3xl">Des données partout, personne pour les relier.</h2>
+    <p class="eyebrow reveal">Pour qui</p>
+    <h2 class="h2 reveal mt-4 max-w-3xl">Tu t'es toujours entraîné seul. Il te manque juste un peu de suivi.</h2>
+    <p class="lead reveal mt-5 max-w-2xl">Pas besoin de quelqu'un sur le dos. Juste de quoi voir où tu en es, où tu vas, et des progrès que tu peux mesurer.</p>
     <div class="mt-12 grid gap-4 md:grid-cols-3">
-      {points.map((p) => (
+      {points.map((p, i) => (
         <div class="card reveal p-6">
-          <p class="flex items-baseline gap-2"><b class="num text-5xl font-extrabold">{p.n}</b><span class="text-sm font-semibold uppercase tracking-wider text-muted">{p.u}</span></p>
-          <p class="mt-4 leading-relaxed text-fg/90">{p.t}</p>
+          <span class="num text-sm font-bold text-muted">0{i + 1}</span>
+          <h3 class="mt-3 text-xl font-bold">{p.t}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{p.d}</p>
         </div>
       ))}
     </div>
