@@ -29,7 +29,7 @@ export const heroScreenshot = '';
  * Les trois sont visibles côte à côte sur la page /titres (non indexée).
  */
 export const heroVariants = [
-  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul copilote.'] },
+  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Ton copilote.'] },
   { id: 'B', title: ['Ton objectif,', 'enfin concret.'] },
   { id: 'C', title: ['Tu fixes le cap.', "umate. t'y emmène."] },
 ] as const;
