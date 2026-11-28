@@ -8,7 +8,7 @@
   --color-sep: #1b1c20;       /* séparateurs */
   --color-line: #25252b;
   --color-fg: #f4f4f5;
-  --color-muted: #8a8a93;
+  --color-muted: #9a9ba2; /* haut de la fourchette urmate-design, pour la lisibilité */
   --color-accent: #36e28a;
   --color-gold: #d6a86b;
   --color-violet: #8f7cff;
@@ -105,4 +105,13 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
+}
+
+/* Séparation des sections, variante « Halo » (validée) : fin trait vert dégradé
+   et lueur verte douce en tête de chaque section, sauf le hero qui a sa propre lueur. */
+main > section:not(:first-of-type) {
+  border-top-color: transparent;
+  background:
+    linear-gradient(90deg, transparent, rgba(54,226,138,.75), transparent) top center / 80% 1px no-repeat,
+    radial-gradient(60% 40% at 50% 0%, rgba(54,226,138,.16), transparent 72%);
 }
