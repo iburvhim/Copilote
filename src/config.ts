@@ -9,7 +9,7 @@ export const brand = {
   logo: '/logo.svg',
   /** Accent principal. Variante or possible : '#d6a86b'. */
   accent: '#36e28a',
-  tagline: 'Le coach hybride qui lit tes données et ton ressenti.',
+  tagline: "Ton mate d'entraînement, copilote vers ton objectif.",
 };
 
 export const founder = {
@@ -29,14 +29,14 @@ export const heroScreenshot = '';
  * Les trois sont visibles côte à côte sur la page /titres (non indexée).
  */
 export const heroVariants = [
-  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul coach.'] },
-  { id: 'B', title: ['Le coach hybride', 'qui lit tout.'] },
-  { id: 'C', title: ['Ta montre mesure.', 'umate. ajuste', 'ton plan.'] },
+  { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Un seul mate.'] },
+  { id: 'B', title: ['Ton copilote', 'vers ton objectif.'] },
+  { id: 'C', title: ['Tu fixes le cap.', "umate. t'y emmène."] },
 ] as const;
 export const heroVariant: (typeof heroVariants)[number]['id'] = 'A';
 
 export const heroSubtitle =
-  "umate. relie ta montre, ta bague et ton ressenti pour te dire chaque jour quoi faire, et ajuste ton plan quand la vie s'en mêle.";
+  "umate. relie ta montre, ta bague et ton ressenti, te propose chaque jour la bonne séance et ajuste ton plan quand la vie s'en mêle. Tu pilotes, il garde le cap vers ton objectif.";
 
 /** Sources compatibles aujourd'hui (texte simple, pas de logos de marques). */
 export const integrations = [

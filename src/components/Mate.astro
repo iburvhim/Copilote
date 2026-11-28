@@ -9,9 +9,9 @@ const actions = [
 <section class="border-t border-line py-20 md:py-28">
   <div class="wrap grid items-center gap-14 md:grid-cols-2">
     <div>
-      <p class="eyebrow reveal">Le coach qui agit</p>
+      <p class="eyebrow reveal">Un mate qui agit</p>
       <h2 class="h2 reveal mt-4">Il modifie ton plan. Tu valides.</h2>
-      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question. {brand.name} répond avec tes données sous les yeux et propose la modification. Tu valides ou tu refuses, d'un bouton.</p>
+      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question. {brand.name} répond avec tes données sous les yeux et propose la modification. Tu gardes la main : tu valides ou tu refuses, d'un bouton.</p>
       <ul class="mt-8 grid gap-3">
         {actions.map(([t, d]) => (
           <li class="reveal flex gap-3">
@@ -23,7 +23,7 @@ const actions = [
     </div>
 
     <div class="reveal">
-      <div class="card mx-auto max-w-md p-4 md:p-6" id="coach-demo">
+      <div class="card mx-auto max-w-md p-4 md:p-6" id="mate-demo">
         <div class="flex items-center justify-between border-b border-line pb-3">
           <span class="text-sm font-semibold">{brand.name}</span>
           <span class="rounded-full bg-card2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Illustration</span>
@@ -52,7 +52,7 @@ const actions = [
 </section>
 
 <script>
-  const demo = document.getElementById('coach-demo');
+  const demo = document.getElementById('mate-demo');
   demo?.querySelector('[data-ok]')?.addEventListener('click', () => {
     demo.querySelector('[data-actions]')?.classList.add('hidden');
     demo.querySelector('[data-done]')?.classList.remove('hidden');
