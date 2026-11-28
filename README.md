@@ -1,4 +1,4 @@
-# Copilote · site vitrine
+# urmate. · site vitrine
 
 Site d'une page pour remplir la liste d'attente de la bêta privée. Le brief complet est dans `CLAUDE.md`.
 

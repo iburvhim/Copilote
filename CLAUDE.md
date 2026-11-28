@@ -1,23 +1,23 @@
-# Brief du site umate.
+# Brief du site urmate.
 
-Ce fichier sert de brief à Claude Code pour construire et faire évoluer le site vitrine de **umate.** (ex-Copilote). Il est tenu à jour avec l'app et avec l'idée du projet. Dernière mise à jour : 28/11/2026.
+Ce fichier sert de brief à Claude Code pour construire et faire évoluer le site vitrine de **urmate.** (« your mate » ; ex-umate., ex-Copilote). Il est tenu à jour avec l'app et avec l'idée du projet. Nom retenu le 28/11/2026 : **urmate.** (l'app s'appelle encore « umate. » tant qu'elle n'est pas renommée). Dernière mise à jour : 28/11/2026.
 
 ## 1. Le projet en une phrase
 
-umate. est ton copilote d'entraînement, un assistant vers ton objectif : il t'aide à clarifier ce que tu vises, le transforme en plan concret, te dit si c'est possible et quels seront tes obstacles, puis ajuste ton entraînement au jour le jour avec tes données (montre, bague, capteur de puissance, tapis) et ton ressenti.
+urmate. est ton copilote d'entraînement, un assistant vers ton objectif : il t'aide à clarifier ce que tu vises, le transforme en plan concret, te dit si c'est possible et quels seront tes obstacles, puis ajuste ton entraînement au jour le jour avec tes données (montre, bague, capteur de puissance, tapis) et ton ressenti.
 
 Le site a un seul objectif pour l'instant : **remplir une liste d'attente de testeurs** pour la bêta privée.
 
 ## 2. Positionnement (à respecter partout)
 
-- umate. est un **copilote**, un **assistant**. C'est toi qui pilotes : il lit, propose, ajuste ; tu valides, refuses ou annules.
-- umate. n'est **ni un coach, ni un pote, ni un médecin, ni un professionnel de santé**. Le site le dit clairement (bloc « Ce qu'umate. ne fait pas », FAQ, pied de page).
-- Vocabulaire : pour parler de l'app, écrire « copilote » ou « assistant ». Jamais « coach » ni « mate » comme nom commun (le nom de marque umate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
+- urmate. est un **copilote**, un **assistant**. C'est toi qui pilotes : il lit, propose, ajuste ; tu valides, refuses ou annules.
+- urmate. n'est **ni un coach, ni un pote, ni un médecin, ni un professionnel de santé**. Le site le dit clairement (bloc « Ce qu'urmate. ne fait pas », FAQ, pied de page).
+- Vocabulaire : pour parler de l'app, écrire « copilote » ou « assistant ». Jamais « coach » ni « mate » comme nom commun (le nom de marque urmate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
 
 ## 3. Fondateur
 
 - Brama Jallow (@bramajallow), ancien athlète (400 m en 47"), 35 ans et plus, entraînement hybride, prépare un 10 km et le Hyrox.
-- Il a construit umate. pour lui-même, l'utilise tous les jours, et l'ouvre maintenant à des sportifs comme lui.
+- Il a construit urmate. pour lui-même, l'utilise tous les jours, et l'ouvre maintenant à des sportifs comme lui.
 - Le site raconte cette histoire à la première personne : « Je l'ai construit pour moi. »
 
 ## 4. Cible
@@ -32,11 +32,11 @@ Le site a un seul objectif pour l'instant : **remplir une liste d'attente de tes
 
 Titre du hero retenu : **« Tes données. Ton ressenti. Ton copilote. »**
 
-Sous-titre : umate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.
+Sous-titre : urmate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.
 
 ## 6. Ce que fait l'app (à mettre en avant)
 
-1. **Clarifier et rendre concret l'objectif.** La **Road map** (mois par mois) : « Cap sur » ton objectif, ton objectif face à la **projection umate.** (elle bouge avec chaque séance clé), les 4 prochaines semaines, l'objectif de chaque semaine, les obstacles.
+1. **Clarifier et rendre concret l'objectif.** La **Road map** (mois par mois) : « Cap sur » ton objectif, ton objectif face à la **projection urmate.** (elle bouge avec chaque séance clé), les 4 prochaines semaines, l'objectif de chaque semaine, les obstacles.
 2. **Il agit, tu valides.** Il propose de modifier le plan (déplacer, alléger, remplacer une séance). Tu appliques d'un bouton ; chaque changement est noté dans un journal et peut être annulé.
 3. **P³, l'indice de forme du jour, sur 100.** Physiologie (capteurs), Perception (ressenti) et Performance (ce que tu as vraiment fait). « En forme » dès 75, « correct » dès 55, « à surveiller » en dessous.
 4. **Une charge pensée pour l'hybride.** Moyenne d'une part cœur (temps par zone) et d'une part mécanique (puissance de course, ou séries × répétitions × % du max en force). Course et salle sur la même échelle.
@@ -47,21 +47,21 @@ Sous-titre : umate. t'aide à clarifier ton objectif, le transforme en plan conc
 
 ## 6 bis. Trois formats d'assistance
 
-Jusqu'où umate. intervient dans tes séances, du moins au plus présent (noms affichés réglés dans `src/config.ts`, `assistModes`) :
+Jusqu'où urmate. intervient dans tes séances, du moins au plus présent (noms affichés réglés dans `src/config.ts`, `assistModes`) :
 
 - **Discret** (nom de travail : anonyme) : il reste en retrait, tu t'entraînes à ta façon, il note tout et te débriefe.
 - **En duo** (collaboratif) : vous construisez ensemble, il propose, tu ajustes, vous décidez à deux.
 - **Guidé** (guidé) : il prépare tout, tu suis le plan, il l'ajuste pour toi au jour le jour.
 
-Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois suivre umate. à la lettre ? ») et le formulaire (« Quel format te tente ? »). Ne pas écrire « aveuglément ».
+Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois suivre urmate. à la lettre ? ») et le formulaire (« Quel format te tente ? »). Ne pas écrire « aveuglément ».
 
 ## 7. Modules (l'app fonctionne par options)
 
 Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »). Étiquettes : Socle « Inclus », Performance et Corps & mental « Option incluse », Coaching humain « Premium ». Chaque carte a une phrase qui dit à quoi sert le module.
 
-- **Socle** : plan et séances, brief de chaque séance, umate. ton assistant au quotidien, synchro des capteurs, P³.
+- **Socle** : plan et séances, brief de chaque séance, urmate. ton assistant au quotidien, synchro des capteurs, P³.
 - **Performance** : charge et rendement, synthèses de semaine, progression, road map mois par mois (objectif et projection).
-- **Corps & mental** (onglet « Biologie » dans l'app) : tout ce qui se passe hors séance et joue sur les progrès. Composition corporelle (balance connectée), prises de sang (photo du bilan, suivie dans le temps, sans diagnostic), soins (kiné, ostéo, chiro), alimentation (optionnelle, une phrase ou une photo), moral, stress, motivation. Ne pas l'appeler « Santé » (umate. n'est pas un médecin).
+- **Corps & mental** (onglet « Biologie » dans l'app) : tout ce qui se passe hors séance et joue sur les progrès. Composition corporelle (balance connectée), prises de sang (photo du bilan, suivie dans le temps, sans diagnostic), soins (kiné, ostéo, chiro), alimentation (optionnelle, une phrase ou une photo), moral, stress, motivation. Ne pas l'appeler « Santé » (urmate. n'est pas un médecin).
 - **Coaching humain** : suivi par Brama en personne (offre premium, places limitées).
 
 ## 8. Structure du site (une seule page, défilement)
@@ -73,7 +73,7 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 5. **P³** : 3 piliers, exemple de score sur 100.
 6. **La charge hybride** : cœur et mécanique, échelle en 5 couleurs.
 7. **Un copilote qui agit** : conversation fictive (présentée comme une illustration) où il propose de déplacer une séance et l'utilisateur valide.
-8. **Ce qu'umate. ne fait pas** : ni médecin, ni coach, ni professionnel de santé.
+8. **Ce qu'urmate. ne fait pas** : ni médecin, ni coach, ni professionnel de santé.
 9. **Modules** : les 4 cartes.
 10. **Compatible avec** : COROS, Ultrahuman, Stryd, Strava, Technogym, en texte simple (pas de logos sans autorisation).
 11. **L'histoire de Brama** : texte à la première personne et photo (à fournir).
@@ -90,7 +90,7 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 - Pas de promesse médicale ni de garantie de résultat : les projections et délais sont des estimations.
 - Aucun faux témoignage, aucun faux chiffre d'utilisateurs. Tant qu'il n'y a pas de vrais testeurs, pas de section avis. Tout exemple chiffré est marqué « exemple » ou « fictif ».
 - L'app dit « VFC », pas « HRV ».
-- Attention aux phrases qui finissent par le nom : pas de double point (« umate.. »).
+- Attention aux phrases qui finissent par le nom : pas de double point (« urmate.. »).
 
 ## 10. Direction visuelle (alignée sur l'app)
 
@@ -98,7 +98,7 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 - Accent vert `#36e28a` (variante or `#d6a86b` possible). Statuts : ok `#36e28a`, attention `#f5b941`, alerte `#ff5c61`.
 - Piliers P³ : Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a`.
 - Échelle de charge : `#4d9bff` légère (jusqu'à 25), `#36e28a` modérée (50), `#f5c542` soutenue (75), `#ff7a3d` intense (100), `#b3263e` surintensité (au-delà), « Récup » sous 10.
-- Logotype : « umate. » en minuscules avec le point, Inter Tight 800, pastille « BÊTA » cerclée d'accent.
+- Logotype : « urmate. » en minuscules avec le point, Inter Tight 800, pastille « BÊTA » cerclée d'accent.
 - Polices : Inter (texte) et Inter Tight (titres), via Google Fonts. Sur-titres en petites capitales grises.
 - Style premium et technique : grands chiffres, anneaux de progression, graphiques fins, beaucoup d'espace. Mobile d'abord, parfait sur iPhone. Animations légères au défilement.
 
@@ -143,4 +143,4 @@ Objectif : le testeur ne crée rien à la main. Il coche ce qu'il utilise, l'app
 - Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`), POST JSON compatible Formspree. Sans adresse, le formulaire le signale au lieu de faire semblant d'envoyer.
 - Mesure d'audience : `PUBLIC_PLAUSIBLE_DOMAIN` (vide = aucun script chargé).
 - Avant chaque commit : `npm run check:text` (aucun tiret cadratin).
-- Pour suivre l'app : relire l'artifact « umate. bêta » et comparer avec la version précédente avant de mettre le site à jour.
+- Pour suivre l'app : relire l'artifact de l'app (titré « umate. bêta » au 28/11/2026) et comparer avec la version précédente avant de mettre le site à jour.

@@ -1,10 +1,10 @@
 // Configuration centrale du site.
-// Nom de la marque : « umate. » (ex-Copilote, renommé dans l'app). Le changer ici le change partout (titres, logo, textes, pages légales).
+// Nom de la marque : « urmate. » (« your mate » ; ex-umate., ex-Copilote). Le changer ici le change partout (titres, logo, textes, pages légales).
 
 export const brand = {
-  name: 'umate.',
+  name: 'urmate.',
   /** Logotype affiché dans l'en-tête et le pied de page (comme dans l'app : minuscules, point final). */
-  wordmark: 'umate.',
+  wordmark: 'urmate.',
   /** Logo (dans /public). Remplacer le fichier ou le chemin pour changer de logo. */
   logo: '/logo.svg',
   /** Accent principal. Variante or possible : '#d6a86b'. */
@@ -31,12 +31,12 @@ export const heroScreenshot = '';
 export const heroVariants = [
   { id: 'A', title: ['Tes données.', 'Ton ressenti.', 'Ton copilote.'] },
   { id: 'B', title: ['Ton objectif,', 'enfin concret.'] },
-  { id: 'C', title: ['Tu fixes le cap.', "umate. t'y emmène."] },
+  { id: 'C', title: ['Tu fixes le cap.', "urmate. t'y emmène."] },
 ] as const;
 export const heroVariant: (typeof heroVariants)[number]['id'] = 'A';
 
 export const heroSubtitle =
-  "umate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.";
+  "urmate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.";
 
 /** Sources compatibles aujourd'hui (texte simple, pas de logos de marques). */
 export const integrations = [
@@ -48,7 +48,7 @@ export const integrations = [
 ];
 
 /**
- * Trois formats d'assistance : jusqu'où umate. intervient dans tes séances (du moins au plus présent).
+ * Trois formats d'assistance : jusqu'où urmate. intervient dans tes séances (du moins au plus présent).
  * id = nom de travail (anonyme, collaboratif, guidé) ; name = nom affiché sur le site.
  */
 export const assistModes = [
