@@ -119,6 +119,16 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 - Le nom de domaine choisi.
 - Les informations légales de l'éditeur.
 
+## 12 bis. Chantier à venir : connexion automatique des connecteurs (app)
+
+Objectif : le testeur ne crée rien à la main. Il coche ce qu'il utilise, l'app gère le reste, il valide une fois (« verrouiller »).
+
+- Écran « Mise en route » dans l'app, en 3 étapes : 1) ce que tu utilises (cases à cocher) ; 2) connexion : état de chaque marque (branché, à ajouter, via Strava), Claude propose lui-même l'ajout d'un connecteur manquant ; 3) verrouiller : une seule demande d'autorisation pour tous les connecteurs cochés, puis une lecture test par source, choix enregistrés.
+- Outils côté page (capacité `mcp`) : `listTools()` pour l'état des connecteurs, `permissions.request(["mcp:<connecteur>", ...])` pour l'autorisation groupée, une lecture test par source.
+- Limites : la connexion au compte de la marque (identifiant chez COROS, Strava…) reste faite par le testeur, guidée par Claude. Seules les marques qui ont un connecteur Claude sont branchables (Garmin à vérifier ; repli : ses activités arrivent via Strava).
+- **À tester en premier** : la documentation indique que les connecteurs ne sont pas disponibles pour un visiteur d'une autre organisation que celle du propriétaire. Ouvrir l'app avec un compte externe avant d'inviter des testeurs.
+- Le formulaire du site collecte déjà les capteurs utilisés : s'en servir pour préparer chaque testeur et prioriser les connecteurs.
+
 ## 13. Hors périmètre pour l'instant
 
 - Pas de paiement ni de création de compte sur le site.
