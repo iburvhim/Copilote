@@ -57,11 +57,11 @@ Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois su
 
 ## 7. Modules (l'app fonctionne par options)
 
-Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »).
+Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »). Étiquettes : Socle « Inclus », Performance et Corps & mental « Option incluse », Coaching humain « Premium ». Chaque carte a une phrase qui dit à quoi sert le module.
 
 - **Socle** : plan et séances, brief de chaque séance, umate. ton assistant au quotidien, synchro des capteurs, P³.
 - **Performance** : charge et rendement, synthèses de semaine, progression, road map mois par mois (objectif et projection).
-- **Biologie** : physiologie et soins, alimentation (optionnelle, une phrase ou une photo), mental.
+- **Corps & mental** (onglet « Biologie » dans l'app) : tout ce qui se passe hors séance et joue sur les progrès. Composition corporelle (balance connectée), prises de sang (photo du bilan, suivie dans le temps, sans diagnostic), soins (kiné, ostéo, chiro), alimentation (optionnelle, une phrase ou une photo), moral, stress, motivation. Ne pas l'appeler « Santé » (umate. n'est pas un médecin).
 - **Coaching humain** : suivi par Brama en personne (offre premium, places limitées).
 
 ## 8. Structure du site (une seule page, défilement)

@@ -1,10 +1,27 @@
 ---
 import { founder, brand } from '../config';
+// tag : « Inclus » pour le socle, « Option incluse » pour les modules activables (pas de prix affiché).
 const mods = [
-  { k: 'Socle', tag: 'Inclus', c: 'var(--color-accent)', items: ['Plan et séances', 'Brief de chaque séance', `${brand.name}, ton assistant au quotidien`, 'Synchro des capteurs', 'P³, l\'indice de forme du jour'] },
-  { k: 'Performance', tag: 'Option', c: 'var(--color-perf)', items: ['Charge hybride et rendement', 'Synthèses de semaine', 'Progression', 'Road map mois par mois : objectif et projection'] },
-  { k: 'Biologie', tag: 'Option', c: 'var(--color-percep)', items: ['Physiologie et soins (chiro, ostéo, kiné)', 'Alimentation, en une phrase ou une photo', 'Mental et stress'] },
-  { k: 'Coaching humain', tag: 'Premium', c: 'var(--color-gold)', items: [`Suivi par ${founder.firstName} en personne`, 'Échanges réguliers sur ton plan', 'Places limitées'] },
+  {
+    k: 'Socle', tag: 'Inclus', c: 'var(--color-accent)',
+    d: 'La base : ton plan, tes séances et tes données au même endroit.',
+    items: ['Plan et séances', 'Brief de chaque séance', `${brand.name}, ton assistant au quotidien`, 'Synchro des capteurs', 'P³, l\'indice de forme du jour'],
+  },
+  {
+    k: 'Performance', tag: 'Option incluse', c: 'var(--color-perf)',
+    d: 'Pour mesurer tes progrès et savoir si tu tiens le cap.',
+    items: ['Charge hybride et rendement', 'Synthèses de semaine', 'Progression', 'Road map mois par mois : objectif et projection'],
+  },
+  {
+    k: 'Corps & mental', tag: 'Option incluse', c: 'var(--color-percep)',
+    d: 'Tout ce qui se passe hors séance et qui joue sur tes progrès.',
+    items: ['Composition corporelle (balance connectée)', 'Prises de sang : la photo du bilan, suivie dans le temps', 'Soins : kiné, ostéo, chiro', 'Alimentation, en une phrase ou une photo', 'Moral, stress, motivation'],
+  },
+  {
+    k: 'Coaching humain', tag: 'Premium', c: 'var(--color-gold)',
+    d: `${founder.firstName} en personne, en plus de l'app.`,
+    items: [`Suivi par ${founder.firstName} en personne`, 'Échanges réguliers sur ton plan', 'Places limitées'],
+  },
 ];
 ---
 <section id="modules" class="border-t border-line py-20 md:py-28">
@@ -15,12 +32,13 @@ const mods = [
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {mods.map((m) => (
         <article class="card reveal flex flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="h-2 w-10 rounded-full" style={`background:${m.c}`}></span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="h-2 w-10 shrink-0 rounded-full" style={`background:${m.c}`}></span>
             <span class="rounded-full border border-line px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">{m.tag}</span>
           </div>
           <h3 class="mt-5 text-2xl font-extrabold">{m.k}</h3>
-          <ul class="mt-4 grid gap-2.5 text-[15px] text-muted">
+          <p class="mt-2 leading-relaxed text-fg/90">{m.d}</p>
+          <ul class="mt-4 grid gap-2.5 border-t border-line pt-4 text-[15px] text-muted">
             {m.items.map((i) => <li class="flex gap-2"><span style={`color:${m.c}`}>•</span>{i}</li>)}
           </ul>
         </article>
