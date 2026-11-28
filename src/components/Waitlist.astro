@@ -1,10 +1,14 @@
 ---
 import { waitlist, brand, assistModes } from '../config';
+// Choix à cocher : 44 px de haut minimum (cible tactile confortable sur iPhone).
 const chip =
-  'chip cursor-pointer select-none transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent';
+  'chip min-h-11 cursor-pointer select-none px-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent';
 const input =
-  'w-full rounded-2xl border border-line bg-card2 px-4 py-3.5 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none';
+  'w-full rounded-2xl border border-line bg-card2 px-4 py-3.5 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none aria-[invalid=true]:border-bad';
+const card =
+  'cursor-pointer rounded-2xl border border-line bg-card2 p-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent';
 const label = 'mb-2 block text-sm font-semibold';
+const errCls = 'field-err mt-2 hidden text-sm font-medium text-bad';
 ---
 <section id="liste" class="py-20 md:py-28">
   <div class="wrap">
@@ -12,70 +16,82 @@ const label = 'mb-2 block text-sm font-semibold';
          style="background:radial-gradient(90% 60% at 100% 0%,rgba(54,226,138,.12),transparent 70%),var(--color-card)">
       <p class="eyebrow text-center">Liste d'attente</p>
       <h2 class="h2 mt-4 text-center">Teste {brand.name} avant tout le monde.</h2>
-      <p class="lead mx-auto mt-4 max-w-xl text-center">La bêta ouvre par petits groupes. Dis-moi qui tu es et comment tu t'entraînes : je choisis les premiers testeurs selon les profils, pour que l'app progresse sur des cas réels.</p>
+      <p class="lead mx-auto mt-4 max-w-xl text-center">La bêta ouvre par petits groupes. Dis-moi comment tu t'entraînes : je choisis les premiers testeurs selon les profils.</p>
+      <ul class="mt-5 flex flex-wrap justify-center gap-2" aria-label="En bref">
+        <li class="pill">7 questions</li>
+        <li class="pill">1 minute</li>
+        <li class="pill">Pas de spam</li>
+      </ul>
 
       <form id="waitlist-form" class="mt-8 grid gap-6" novalidate data-endpoint={waitlist.endpoint}>
         <div class="grid gap-6 md:grid-cols-2">
-          <div>
+          <div data-field="prenom">
             <label class={label} for="wl-prenom">Prénom</label>
-            <input class={input} id="wl-prenom" name="prenom" autocomplete="given-name" required maxlength="60" />
+            <input class={input} id="wl-prenom" name="prenom" autocomplete="given-name" required maxlength="60" aria-describedby="err-prenom" />
+            <p class={errCls} id="err-prenom"></p>
           </div>
-          <div>
+          <div data-field="email">
             <label class={label} for="wl-email">E-mail</label>
-            <input class={input} id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="toi@exemple.fr" />
+            <input class={input} id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="toi@exemple.fr" aria-describedby="err-email" />
+            <p class={errCls} id="err-email"></p>
           </div>
         </div>
 
-        <div>
+        <div data-field="age">
           <label class={label} for="wl-age">Âge</label>
-          <select class={input} id="wl-age" name="age" required>
+          <select class={input} id="wl-age" name="age" required aria-describedby="err-age">
             <option value="" disabled selected>Choisis ta tranche</option>
             {waitlist.ages.map((a) => <option>{a}</option>)}
           </select>
+          <p class={errCls} id="err-age"></p>
         </div>
 
-        <fieldset>
+        <fieldset data-field="sports" aria-describedby="err-sports">
           <legend class={label}>Sports pratiqués <span class="font-normal text-muted">(plusieurs choix)</span></legend>
-          <div class="flex flex-wrap gap-2" data-group="sports">
+          <div class="flex flex-wrap gap-2">
             {waitlist.sports.map((s) => (
               <label class={chip}><input type="checkbox" name="sports" value={s} class="sr-only" />{s}</label>
             ))}
           </div>
+          <p class={errCls} id="err-sports"></p>
         </fieldset>
 
-        <fieldset>
+        <fieldset data-field="capteurs" aria-describedby="err-capteurs">
           <legend class={label}>Capteurs utilisés <span class="font-normal text-muted">(plusieurs choix)</span></legend>
-          <div class="flex flex-wrap gap-2" data-group="capteurs">
+          <div class="flex flex-wrap gap-2">
             {waitlist.sensors.map((s) => (
               <label class={chip}><input type="checkbox" name="capteurs" value={s} class="sr-only" />{s}</label>
             ))}
           </div>
+          <p class={errCls} id="err-capteurs"></p>
         </fieldset>
 
-        <div>
+        <div data-field="objectif">
           <label class={label} for="wl-objectif">Objectif principal</label>
-          <select class={input} id="wl-objectif" name="objectif" required>
+          <select class={input} id="wl-objectif" name="objectif" required aria-describedby="err-objectif">
             <option value="" disabled selected>Choisis ton objectif</option>
             {waitlist.goals.map((g) => <option>{g}</option>)}
           </select>
+          <p class={errCls} id="err-objectif"></p>
         </div>
 
-        <fieldset>
+        <fieldset data-field="format" aria-describedby="err-format">
           <legend class={label}>Quel format te tente ?</legend>
-          <div class="grid gap-2 sm:grid-cols-2" data-group="format">
+          <div class="grid gap-2 sm:grid-cols-2">
             {assistModes.map((m) => (
-              <label class="cursor-pointer rounded-2xl border border-line bg-card2 p-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+              <label class={card}>
                 <input type="radio" name="format" value={m.name} class="sr-only" />
                 <b class="block">{m.name}</b>
                 <span class="mt-1 block text-sm leading-snug text-muted">{m.pitch}</span>
               </label>
             ))}
-            <label class="cursor-pointer rounded-2xl border border-line bg-card2 p-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+            <label class={card}>
               <input type="radio" name="format" value="Je ne sais pas encore" class="sr-only" />
               <b class="block">Je ne sais pas encore</b>
               <span class="mt-1 block text-sm leading-snug text-muted">On en parle à l'ouverture.</span>
             </label>
           </div>
+          <p class={errCls} id="err-format"></p>
         </fieldset>
 
         <!-- Piège à robots : invisible pour les humains -->
@@ -83,10 +99,13 @@ const label = 'mb-2 block text-sm font-semibold';
           <label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
         </div>
 
-        <label class="flex items-start gap-3 text-sm leading-relaxed text-muted">
-          <input type="checkbox" name="consentement" required class="mt-1 h-5 w-5 shrink-0 accent-[#36e28a]" />
-          <span>J'accepte que mes réponses soient utilisées pour me contacter au sujet de la bêta {brand.name} Elles ne sont ni revendues ni partagées. Je peux me désinscrire à tout moment. <a class="text-fg underline underline-offset-2" href="/confidentialite">Politique de confidentialité</a>.</span>
-        </label>
+        <div data-field="consentement">
+          <label class="-mx-2 flex cursor-pointer items-start gap-3 rounded-2xl p-2 text-sm leading-relaxed text-muted">
+            <input type="checkbox" name="consentement" required class="mt-0.5 h-6 w-6 shrink-0 accent-[#36e28a]" aria-describedby="err-consentement" />
+            <span>J'accepte que mes réponses soient utilisées pour me contacter au sujet de la bêta {brand.name} Elles ne sont ni revendues ni partagées. Je peux me désinscrire à tout moment. <a class="text-fg underline underline-offset-2" href="/confidentialite">Politique de confidentialité</a>.</span>
+          </label>
+          <p class={errCls} id="err-consentement"></p>
+        </div>
 
         <p id="wl-error" class="hidden rounded-2xl border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-bad" role="alert"></p>
 
@@ -110,6 +129,29 @@ const label = 'mb-2 block text-sm font-semibold';
 
   const showError = (msg: string) => { err.textContent = msg; err.classList.remove('hidden'); };
 
+  // Affiche ou efface l'erreur d'un champ, sous le champ lui-même.
+  const setFieldError = (key: string, msg: string) => {
+    const box = form?.querySelector<HTMLElement>(`[data-field="${key}"]`);
+    const p = document.getElementById(`err-${key}`);
+    if (!box || !p) return;
+    p.textContent = msg;
+    p.classList.toggle('hidden', !msg);
+    box.querySelectorAll('input:not([type=checkbox]):not([type=radio]), select').forEach((el) => {
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    });
+  };
+
+  // Une erreur disparaît dès que le champ est corrigé.
+  form?.addEventListener('input', (e) => {
+    const box = (e.target as HTMLElement).closest<HTMLElement>('[data-field]');
+    if (box?.dataset.field) setFieldError(box.dataset.field, '');
+    err.classList.add('hidden');
+  });
+  form?.addEventListener('change', (e) => {
+    const box = (e.target as HTMLElement).closest<HTMLElement>('[data-field]');
+    if (box?.dataset.field) setFieldError(box.dataset.field, '');
+  });
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     err.classList.add('hidden');
@@ -128,14 +170,25 @@ const label = 'mb-2 block text-sm font-semibold';
       date: new Date().toISOString(),
     };
 
-    if (!data.prenom) return showError('Indique ton prénom.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) return showError('Ton adresse e-mail semble incorrecte.');
-    if (!data.age) return showError('Choisis ta tranche d\'âge.');
-    if (!data.sports.length) return showError('Coche au moins un sport.');
-    if (!data.capteurs.length) return showError('Coche au moins un capteur, ou « Aucun ».');
-    if (!data.objectif) return showError('Choisis ton objectif principal.');
-    if (!data.format) return showError('Choisis le format qui te tente, ou « Je ne sais pas encore ».');
-    if (!data.consentement) return showError('Coche la case de consentement pour t\'inscrire.');
+    // Toutes les erreurs d'un coup, chacune sous son champ.
+    const errors: [string, string][] = [];
+    if (!data.prenom) errors.push(['prenom', 'Indique ton prénom.']);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.push(['email', data.email ? 'Cette adresse semble incorrecte.' : 'Indique ton e-mail.']);
+    if (!data.age) errors.push(['age', 'Choisis ta tranche d\'âge.']);
+    if (!data.sports.length) errors.push(['sports', 'Coche au moins un sport.']);
+    if (!data.capteurs.length) errors.push(['capteurs', 'Coche au moins un capteur, ou « Aucun ».']);
+    if (!data.objectif) errors.push(['objectif', 'Choisis ton objectif principal.']);
+    if (!data.format) errors.push(['format', 'Choisis un format, ou « Je ne sais pas encore ».']);
+    if (!data.consentement) errors.push(['consentement', 'Coche cette case pour t\'inscrire.']);
+    ['prenom', 'email', 'age', 'sports', 'capteurs', 'objectif', 'format', 'consentement'].forEach((k) => setFieldError(k, ''));
+    errors.forEach(([k, m]) => setFieldError(k, m));
+    if (errors.length) {
+      showError(errors.length === 1 ? 'Il reste 1 réponse à compléter.' : `Il reste ${errors.length} réponses à compléter.`);
+      const first = form.querySelector<HTMLElement>(`[data-field="${errors[0][0]}"]`);
+      first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first?.querySelector<HTMLElement>('input, select')?.focus({ preventScroll: true });
+      return;
+    }
     if (data._gotcha) return; // robot
 
     const endpoint = form.dataset.endpoint;

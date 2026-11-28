@@ -1,6 +1,6 @@
 # Brief du site urmate.
 
-Ce fichier sert de brief à Claude Code pour construire et faire évoluer le site vitrine de **urmate.** (« your mate » ; ex-umate., ex-Copilote). Il est tenu à jour avec l'app et avec l'idée du projet. Nom retenu le 28/11/2026 : **urmate.** (l'app s'appelle encore « umate. » tant qu'elle n'est pas renommée). Dernière mise à jour : 28/11/2026.
+Ce fichier sert de brief à Claude Code pour construire et faire évoluer le site vitrine de **urmate.** (« your mate » ; ex-umate., ex-Copilote). Il est tenu à jour avec l'app et avec l'idée du projet. Nom retenu le 28/11/2026 : **urmate.** (l'app est renommée « urmate. bêta »). Dernière mise à jour : 28/11/2026.
 
 ## 1. Le projet en une phrase
 
@@ -147,7 +147,8 @@ Objectif : le testeur ne crée rien à la main. Il coche ce qu'il utilise, l'app
 - `npm install`, puis `npm run dev` (local), `npm run build` (sortie statique dans `dist/`).
 - Nom, logo, réseaux, titres du hero, sources compatibles et formulaire : `src/config.ts`. Couleurs : tokens dans `src/styles/global.css`.
 - Les styles de base (fond, texte, police) sont hors couche Tailwind pour résister aux feuilles par défaut injectées (aperçu Claude, navigateurs intégrés).
+- Formulaire : erreurs affichées sous chaque champ, toutes à la fois, défilement jusqu'au premier champ à corriger ; choix à cocher de 44 px de haut minimum.
 - Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`), POST JSON compatible Formspree. Sans adresse, le formulaire le signale au lieu de faire semblant d'envoyer.
 - Mesure d'audience : `PUBLIC_PLAUSIBLE_DOMAIN` (vide = aucun script chargé).
 - Avant chaque commit : `npm run check:text` (aucun tiret cadratin).
-- Pour suivre l'app : relire l'artifact de l'app (titré « umate. bêta » au 28/11/2026) et comparer avec la version précédente avant de mettre le site à jour.
+- Pour suivre l'app : relire l'artifact de l'app (« urmate. bêta ») et comparer avec la version précédente avant de mettre le site à jour.
