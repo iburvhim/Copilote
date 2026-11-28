@@ -45,6 +45,16 @@ Sous-titre : umate. t'aide à clarifier ton objectif, le transforme en plan conc
 7. **Toutes les données au même endroit.** COROS, Ultrahuman, Stryd, Strava, Technogym (d'autres à venir).
 8. **Pensé pour les masters.** Récupération, tendons, soins (chiro, ostéo, kiné) pris en compte.
 
+## 6 bis. Trois formats d'assistance
+
+Jusqu'où umate. intervient dans tes séances, du moins au plus présent (noms affichés réglés dans `src/config.ts`, `assistModes`) :
+
+- **Discret** (nom de travail : anonyme) : il reste en retrait, tu t'entraînes à ta façon, il note tout et te débriefe.
+- **En duo** (collaboratif) : vous construisez ensemble, il propose, tu ajustes, vous décidez à deux.
+- **Guidé** (guidé) : il prépare tout, tu suis le plan, il l'ajuste pour toi au jour le jour.
+
+Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois suivre umate. à la lettre ? ») et le formulaire (« Quel format te tente ? »). Ne pas écrire « aveuglément ».
+
 ## 7. Modules (l'app fonctionne par options)
 
 Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »).

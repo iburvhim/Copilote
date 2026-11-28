@@ -47,6 +47,43 @@ export const integrations = [
   { name: 'Technogym', what: 'Séances sur tapis : programme lancé, vitesse, temps par zone cardio' },
 ];
 
+/**
+ * Trois formats d'assistance : jusqu'où umate. intervient dans tes séances (du moins au plus présent).
+ * id = nom de travail (anonyme, collaboratif, guidé) ; name = nom affiché sur le site.
+ */
+export const assistModes = [
+  {
+    id: 'anonyme',
+    name: 'Discret',
+    level: 1,
+    pitch: 'Il reste en retrait. Tu t\'entraînes à ta façon, il note tout et te débriefe.',
+    avant: 'Rien d\'imposé : tu fais ta séance comme tu l\'as prévue.',
+    pendant: 'Il enregistre en silence : données, ressenti, notes.',
+    apres: 'Un débrief clair : ce qui a marché, ce qui progresse, ce qui coince.',
+    pourQui: 'Tu as tes habitudes et tu veux juste voir tes progrès.',
+  },
+  {
+    id: 'collaboratif',
+    name: 'En duo',
+    level: 2,
+    pitch: 'Vous construisez ensemble. Il propose, tu ajustes, vous décidez à deux.',
+    avant: 'Il te suggère la séance du jour, tu la modifies si besoin.',
+    pendant: 'Les étapes sont là si tu les veux, tu restes libre.',
+    apres: 'Débrief, puis propositions pour la suite que tu acceptes ou non.',
+    pourQui: 'Tu aimes décider, mais un deuxième avis te fait avancer.',
+  },
+  {
+    id: 'guide',
+    name: 'Guidé',
+    level: 3,
+    pitch: 'Il prépare tout. Tu suis le plan, il l\'ajuste pour toi au jour le jour.',
+    avant: 'Plan, séance du jour et brief prêts, adaptés à ta forme.',
+    pendant: 'Étapes, allures et charges à suivre, une par une.',
+    apres: 'Débrief, et le plan se met à jour tout seul.',
+    pourQui: 'Tu veux arrêter de réfléchir à quoi faire et juste t\'entraîner.',
+  },
+] as const;
+
 export const waitlist = {
   /** Adresse de réception (POST JSON). Définie par la variable d'environnement PUBLIC_WAITLIST_ENDPOINT. */
   endpoint: import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '',

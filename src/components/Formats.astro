@@ -1,0 +1,46 @@
+---
+// Trois formats d'assistance : jusqu'où umate. intervient dans tes séances.
+import { assistModes, brand } from '../config';
+const rows = [
+  ['avant', 'Avant'],
+  ['pendant', 'Pendant'],
+  ['apres', 'Après'],
+] as const;
+---
+<section id="formats" class="border-t border-line py-20 md:py-28">
+  <div class="wrap">
+    <p class="eyebrow reveal">Trois formats</p>
+    <h2 class="h2 reveal mt-4 max-w-3xl">Tu choisis jusqu'où {brand.name} t'accompagne.</h2>
+    <p class="lead reveal mt-5 max-w-2xl">Certains veulent juste un débrief, d'autres un plan à suivre. Tu règles le niveau d'assistance, et tu en changes quand tu veux.</p>
+
+    <!-- Échelle d'intervention -->
+    <div class="reveal mt-10" aria-hidden="true">
+      <div class="relative h-1.5 rounded-full" style="background:linear-gradient(90deg,var(--color-card2),var(--color-accent))"></div>
+      <div class="mt-2 flex justify-between text-xs text-muted"><span>Il observe</span><span>Il te guide</span></div>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {assistModes.map((m) => (
+        <article class="card reveal flex flex-col p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex gap-1" aria-label={`Niveau d'assistance ${m.level} sur 3`}>
+              {[1, 2, 3].map((i) => <i class={`h-2 w-6 rounded-full ${i <= m.level ? 'bg-accent' : 'bg-line'}`}></i>)}
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Niveau {m.level}</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-extrabold">{m.name}</h3>
+          <p class="mt-2 leading-relaxed text-fg/90">{m.pitch}</p>
+          <dl class="mt-5 grid gap-3 border-t border-line pt-4 text-sm">
+            {rows.map(([k, l]) => (
+              <div class="grid grid-cols-[64px_1fr] gap-2">
+                <dt class="font-semibold text-muted">{l}</dt>
+                <dd class="leading-relaxed">{m[k]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-auto pt-5 text-sm text-muted"><b class="text-accent">Pour toi si</b> {m.pourQui.charAt(0).toLowerCase() + m.pourQui.slice(1)}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

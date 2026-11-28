@@ -1,5 +1,5 @@
 ---
-import { brand, integrations } from '../config';
+import { brand, integrations, assistModes } from '../config';
 const names = integrations.map((i) => i.name).join(', ').replace(/, ([^,]*)$/, ' et $1');
 const faq = [
   {
@@ -13,6 +13,10 @@ const faq = [
   {
     q: 'Et mes données ?',
     a: 'Elles sont hébergées en Europe et ne sont jamais revendues. Elles servent à une seule chose : adapter ton plan. Tu peux demander leur suppression à tout moment.',
+  },
+  {
+    q: `Je dois suivre ${brand.name} à la lettre ?`,
+    a: `Non, c'est toi qui règles le niveau d'assistance. ${assistModes.map((m) => `${m.name} : ${m.pitch.charAt(0).toLowerCase()}${m.pitch.slice(1)}`).join(' ')} Tu changes de format quand tu veux.`,
   },
   {
     q: 'Ça remplace un coach ou un médecin ?',

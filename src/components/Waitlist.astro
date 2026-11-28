@@ -1,5 +1,5 @@
 ---
-import { waitlist, brand } from '../config';
+import { waitlist, brand, assistModes } from '../config';
 const chip =
   'chip cursor-pointer select-none transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent';
 const input =
@@ -60,6 +60,24 @@ const label = 'mb-2 block text-sm font-semibold';
           </select>
         </div>
 
+        <fieldset>
+          <legend class={label}>Quel format te tente ?</legend>
+          <div class="grid gap-2 sm:grid-cols-2" data-group="format">
+            {assistModes.map((m) => (
+              <label class="cursor-pointer rounded-2xl border border-line bg-card2 p-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+                <input type="radio" name="format" value={m.name} class="sr-only" />
+                <b class="block">{m.name}</b>
+                <span class="mt-1 block text-sm leading-snug text-muted">{m.pitch}</span>
+              </label>
+            ))}
+            <label class="cursor-pointer rounded-2xl border border-line bg-card2 p-4 transition has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+              <input type="radio" name="format" value="Je ne sais pas encore" class="sr-only" />
+              <b class="block">Je ne sais pas encore</b>
+              <span class="mt-1 block text-sm leading-snug text-muted">On en parle à l'ouverture.</span>
+            </label>
+          </div>
+        </fieldset>
+
         <!-- Piège à robots : invisible pour les humains -->
         <div class="hidden" aria-hidden="true">
           <label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
@@ -103,6 +121,7 @@ const label = 'mb-2 block text-sm font-semibold';
       sports: fd.getAll('sports').map(String),
       capteurs: fd.getAll('capteurs').map(String),
       objectif: String(fd.get('objectif') || ''),
+      format: String(fd.get('format') || ''),
       consentement: fd.get('consentement') === 'on',
       _gotcha: String(fd.get('_gotcha') || ''),
       source: 'site',
@@ -115,6 +134,7 @@ const label = 'mb-2 block text-sm font-semibold';
     if (!data.sports.length) return showError('Coche au moins un sport.');
     if (!data.capteurs.length) return showError('Coche au moins un capteur, ou « Aucun ».');
     if (!data.objectif) return showError('Choisis ton objectif principal.');
+    if (!data.format) return showError('Choisis le format qui te tente, ou « Je ne sais pas encore ».');
     if (!data.consentement) return showError('Coche la case de consentement pour t\'inscrire.');
     if (data._gotcha) return; // robot
 
