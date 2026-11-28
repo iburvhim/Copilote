@@ -1,4 +1,5 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 import { brand } from '../config';
 const actions = [
   ['Déplacer une séance', 'Ton seuil passe de mardi à jeudi.'],
@@ -7,16 +8,15 @@ const actions = [
   ['Revenir en arrière', 'Chaque changement est noté dans un journal et s\'annule d\'un geste.'],
 ];
 ---
-<section class="border-t border-line py-20 md:py-28">
-  <div class="wrap grid items-center gap-14 md:grid-cols-2">
+<section class="border-t border-sep py-20 md:py-28">
+  <div class="wrap">
+    <SectionHeader eyebrow="Un copilote qui agit" title="Il modifie ton plan. Tu valides." lead="Il propose des options avec tes données sous les yeux. Tu appliques, tu refuses ou tu annules." />
+    <div class="mt-12 grid items-center gap-14 md:grid-cols-2">
     <div>
-      <p class="eyebrow reveal">Un copilote qui agit</p>
-      <h2 class="h2 reveal mt-4">Il modifie ton plan. Tu valides.</h2>
-      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question depuis la conversation, le brief ou la road map. {brand.name} répond avec tes données sous les yeux et te propose des options. Tu gardes la main : tu appliques, tu refuses, ou tu annules plus tard.</p>
       <ul class="mt-8 grid gap-3">
         {actions.map(([t, d]) => (
           <li class="reveal flex gap-3">
-            <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent/15 text-xs font-bold text-accent">✓</span>
+            <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-card2 text-fg ring-1 ring-[var(--color-box-line)] text-xs font-bold">✓</span>
             <p><b>{t}.</b> <span class="text-muted">{d}</span></p>
           </li>
         ))}
@@ -25,9 +25,9 @@ const actions = [
 
     <div class="reveal">
       <div class="card mx-auto max-w-md p-4 md:p-6" id="assistant-demo">
-        <div class="flex items-center justify-between border-b border-line pb-3">
+        <div class="flex items-center justify-between border-b border-sep pb-3">
           <span class="text-sm font-semibold">{brand.name}</span>
-          <span class="rounded-full bg-card2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Illustration</span>
+          <span class="pill text-[11px]">Illustration</span>
         </div>
         <div class="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed">
           <p class="max-w-[85%] self-end rounded-[20px_20px_6px_20px] bg-accent/15 px-4 py-3">Semaine de dingue au boulot, j'ai dormi 5 h 40. Je fais quand même le seuil ce soir ?</p>
@@ -50,6 +50,7 @@ const actions = [
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <script>

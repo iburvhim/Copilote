@@ -1,4 +1,5 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 import { brand, integrations, assistModes } from '../config';
 const names = integrations.map((i) => i.name).join(', ').replace(/, ([^,]*)$/, ' et $1');
 const faq = [
@@ -32,10 +33,9 @@ const faq = [
   },
 ];
 ---
-<section id="faq" class="border-t border-line py-20 md:py-28">
+<section id="faq" class="border-t border-sep py-20 md:py-28">
   <div class="wrap max-w-3xl">
-    <p class="eyebrow reveal">FAQ</p>
-    <h2 class="h2 reveal mt-4">Tes questions.</h2>
+    <SectionHeader eyebrow="FAQ" title="Tes questions." />
     <div class="mt-10 grid gap-3">
       {faq.map((f, i) => (
         <details class="card reveal group p-0" open={i === 0}>

@@ -7,15 +7,15 @@ const not = [
   ['Pas un professionnel de santé', 'Kiné, ostéo, chiro : tu notes tes soins dans l\'app pour qu\'ils soient pris en compte, mais ils restent les experts.'],
 ];
 ---
-<section class="border-t border-line py-20 md:py-24">
+<section class="border-t border-sep py-20 md:py-24">
   <div class="wrap">
     <div class="card reveal p-6 md:p-10">
-      <p class="eyebrow">Soyons clairs</p>
-      <h2 class="h2 mt-4 max-w-3xl">Ce qu'{brand.name} ne fait pas.</h2>
-      <p class="lead mt-4 max-w-2xl">{brand.name} est un copilote : il t'aide à clarifier ton objectif, à suivre tes progrès et à ajuster ton entraînement. Il ne remplace personne.</p>
+      <p class="eyebrow text-center">Soyons clairs</p>
+      <h2 class="h2 mx-auto mt-4 max-w-3xl text-center">Ce qu'{brand.name} ne fait pas.</h2>
+      <p class="lead mx-auto mt-4 max-w-2xl text-center">{brand.name} est un copilote : il t'aide à clarifier ton objectif, à suivre tes progrès et à ajuster ton entraînement. Il ne remplace personne.</p>
       <ul class="mt-8 grid gap-4 md:grid-cols-3">
         {not.map(([t, d]) => (
-          <li class="rounded-2xl bg-card2 p-5">
+          <li class="box p-5">
             <b class="flex items-center gap-2 text-lg"><span class="grid h-6 w-6 place-items-center rounded-full bg-bad/15 text-xs text-bad" aria-hidden="true">✕</span>{t}</b>
             <p class="mt-2 leading-relaxed text-muted">{d}</p>
           </li>

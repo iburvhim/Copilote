@@ -2,9 +2,12 @@
 import { brand, founder } from '../config';
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-line py-10" style="padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))">
+<footer class="border-t border-sep py-10" style="padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))">
   <div class="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-    <a href="/" class="wordmark text-xl" aria-label={`${brand.name} accueil`}>{brand.wordmark}</a>
+    <div class="flex items-baseline gap-3">
+      <a href="/" class="wordmark text-xl" aria-label={`${brand.name} accueil`}>{brand.wordmark}</a>
+      <span class="text-sm text-muted">Your training. Your rules.</span>
+    </div>
     <nav aria-label="Liens légaux" class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
       <a class="hover:text-fg" href="/mentions-legales">Mentions légales</a>
       <a class="hover:text-fg" href="/confidentialite">Politique de confidentialité</a>

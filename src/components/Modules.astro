@@ -1,4 +1,5 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 import { founder, brand } from '../config';
 // tag : « Inclus » pour le socle, « Option incluse » pour les modules activables (pas de prix affiché).
 const mods = [
@@ -24,21 +25,19 @@ const mods = [
   },
 ];
 ---
-<section id="modules" class="border-t border-line py-20 md:py-28">
+<section id="modules" class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <p class="eyebrow reveal">Les modules</p>
-    <h2 class="h2 reveal mt-4 max-w-3xl">Un socle, et tu actives ce dont tu as besoin.</h2>
-    <p class="lead reveal mt-5 max-w-2xl">Pensé pour les masters : la récupération, les tendons et tes soins entrent dans le plan au même titre que tes séances.</p>
+    <SectionHeader eyebrow="Les modules" title="Un socle, et tu actives ce dont tu as besoin." lead="Pensé pour les masters : récupération, tendons et soins comptent autant que tes séances." />
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {mods.map((m) => (
         <article class="card reveal flex flex-col p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="h-2 w-10 shrink-0 rounded-full" style={`background:${m.c}`}></span>
-            <span class="rounded-full border border-line px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">{m.tag}</span>
+            <span class="pill text-[11px]">{m.tag}</span>
           </div>
           <h3 class="mt-5 text-2xl font-extrabold">{m.k}</h3>
           <p class="mt-2 leading-relaxed text-fg/90">{m.d}</p>
-          <ul class="mt-4 grid gap-2.5 border-t border-line pt-4 text-[15px] text-muted">
+          <ul class="mt-4 grid gap-2.5 border-t border-sep pt-4 text-[15px] text-muted">
             {m.items.map((i) => <li class="flex gap-2"><span style={`color:${m.c}`}>•</span>{i}</li>)}
           </ul>
         </article>

@@ -41,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     )}
   </head>
   <body class="min-h-dvh overflow-x-clip">
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">Aller au contenu</a>
     <slot />
     <script>
       // Apparition légère des sections au défilement

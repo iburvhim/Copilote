@@ -60,7 +60,7 @@ const tabs = [
 
           <div class="rounded-[16px] bg-card p-2.5">
             <span class="text-[7px] font-semibold uppercase tracking-[0.09em] text-muted">Séance du jour</span>
-            <b class="mt-0.5 block text-[12.5px] font-semibold">Seuil · 3×10'</b>
+            <b class="mt-0.5 flex items-center gap-1.5 text-[12.5px] font-semibold"><i class="h-3 w-1 rounded-full" style="background:var(--color-s-seuil)"></i>Seuil · 3×10'</b>
             <div class="mt-1.5 grid gap-1">
               {[['Échauffement 15\'', true], ['3×10\' allure seuil', false], ['Retour au calme', false]].map(([t, on]) => (
                 <div class={`flex items-center gap-2 rounded-[10px] border px-2 py-1.5 ${on ? 'border-accent bg-accent/15' : 'border-transparent bg-card2'}`}>
@@ -76,7 +76,7 @@ const tabs = [
             <p class="mt-0.5">VFC dans ta normale, 7h40 de sommeil. On garde le seuil comme prévu.</p>
           </div>
 
-          <div class="mt-auto grid grid-cols-5 border-t border-line pt-1.5 text-center text-[6.5px] font-semibold text-muted">
+          <div class="mt-auto grid grid-cols-5 border-t border-sep pt-1.5 text-center text-[6.5px] font-semibold text-muted">
             {tabs.map((x) => (
               <span class={x.on ? 'text-accent' : ''}>
                 <svg viewBox="0 0 24 24" class="mx-auto mb-0.5 h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={x.d} />

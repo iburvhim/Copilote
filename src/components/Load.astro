@@ -1,34 +1,33 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 // Charge hybride, même calcul et mêmes couleurs que l'app :
 // charge d'une séance = moyenne de la part cœur et de la part mécanique.
 const chCol = (v: number) => (v <= 25 ? 'var(--color-z1)' : v <= 50 ? 'var(--color-z2)' : v <= 75 ? 'var(--color-z3)' : v <= 100 ? 'var(--color-z4)' : 'var(--color-z5)');
-const chLab = (v: number) => (v < 10 ? 'Récup' : v <= 25 ? 'Légère' : v <= 50 ? 'Modérée' : v <= 75 ? 'Soutenue' : v <= 100 ? 'Intense' : 'Surintensité');
+const chLab = (v: number) => (v <= 25 ? 'Récup' : v <= 50 ? 'Légère' : v <= 75 ? 'Modérée' : v <= 100 ? 'Soutenue' : 'Intense');
 const scale = [
-  { k: 'Légère', r: '25 et moins', c: 'var(--color-z1)' },
-  { k: 'Modérée', r: '26 à 50', c: 'var(--color-z2)' },
-  { k: 'Soutenue', r: '51 à 75', c: 'var(--color-z3)' },
-  { k: 'Intense', r: '76 à 100', c: 'var(--color-z4)' },
-  { k: 'Surintensité', r: 'plus de 100', c: 'var(--color-z5)' },
+  { k: 'Récup', c: 'var(--color-z1)' },
+  { k: 'Légère', c: 'var(--color-z2)' },
+  { k: 'Modérée', c: 'var(--color-z3)' },
+  { k: 'Soutenue', c: 'var(--color-z4)' },
+  { k: 'Intense', c: 'var(--color-z5)' },
 ];
-// [jour, séance, cœur, mécanique] (semaine fictive)
-const week: [string, string, number | null, number | null][] = [
-  ['Lun', 'VMA 30/30', 92, 84],
-  ['Mar', 'Force lourde', 30, 70],
-  ['Mer', 'EF 10 km', 40, 28],
-  ['Jeu', 'Repos', null, null],
-  ['Ven', 'Hybride Hyrox', 118, 104],
-  ['Sam', 'EF longue', 62, 50],
-  ['Dim', 'Mobilité', 12, 8],
+// [jour, séance, type de séance, cœur, mécanique] (semaine fictive)
+const week: [string, string, string, number | null, number | null][] = [
+  ['Lun', 'VMA 30/30', 'vma', 92, 84],
+  ['Mar', 'Force lourde', 'force', 30, 70],
+  ['Mer', 'EF 10 km', 'ef', 40, 28],
+  ['Jeu', 'Repos', 'repos', null, null],
+  ['Ven', 'Hybride Hyrox', 'course', 118, 104],
+  ['Sam', 'EF longue', 'ef', 62, 50],
+  ['Dim', 'Mobilité', 'repos', 12, 8],
 ];
-const rows = week.map(([d, s, c, m]) => ({ d, s, c, m, t: c != null && m != null ? Math.round((c + m) / 2) : null }));
+const rows = week.map(([d, s, y, c, m]) => ({ d, s, y, c, m, t: c != null && m != null ? Math.round((c + m) / 2) : null }));
 const max = 120;
 const H = 170;
 ---
-<section class="border-t border-line py-20 md:py-28">
+<section class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <p class="eyebrow reveal">La charge hybride</p>
-    <h2 class="h2 reveal mt-4 max-w-3xl">Course et salle, enfin sur la même échelle.</h2>
-    <p class="lead reveal mt-5 max-w-2xl">Ta montre compte les battements. Elle ne sait pas qu'un squat lourd fatigue autant qu'un fractionné. La charge d'une séance combine les deux parts : cœur et mécanique.</p>
+    <SectionHeader eyebrow="La charge hybride" title="Course et salle, enfin sur la même échelle." lead="Un squat lourd fatigue autant qu'un fractionné. La charge combine les deux." pills={["Cœur", "Mécanique"]} />
 
     <div class="mt-12 grid gap-4 md:grid-cols-2">
       <div class="card reveal p-6">
@@ -47,7 +46,7 @@ const H = 170;
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="text-sm font-semibold">Une semaine type</p>
-          <p class="text-xs text-muted">Exemple fictif. La couleur suit la charge de la séance.</p>
+          <p class="text-xs text-muted">Exemple fictif. Barre fine : type de séance. Colonne : charge.</p>
         </div>
       </div>
 
@@ -64,6 +63,7 @@ const H = 170;
       <div class="mt-4 grid grid-cols-7 gap-2 text-center text-[10px] leading-tight md:gap-4 md:text-xs">
         {rows.map((r) => (
           <div>
+            <span class="mx-auto mb-1.5 block h-1 w-6 rounded-full" style={`background:var(--color-s-${r.y})`} aria-hidden="true"></span>
             <span class="block text-fg/85">{r.s}</span>
             {r.t != null && <span class="mt-1 hidden font-semibold md:block" style={`color:${chCol(r.t)}`}>{chLab(r.t)}</span>}
             {r.t != null && <span class="mt-1 hidden text-muted md:block">cœur {r.c} · méca {r.m}</span>}
@@ -76,7 +76,6 @@ const H = 170;
           <li>
             <span class="block h-2.5 rounded-full" style={`background:${s.c}`}></span>
             <span class="mt-2 block text-[11px] font-semibold md:text-xs">{s.k}</span>
-            <span class="block text-[10px] text-muted md:text-[11px]">{s.r}</span>
           </li>
         ))}
       </ul>

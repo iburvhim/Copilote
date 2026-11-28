@@ -1,0 +1,22 @@
+---
+// En-tête de section, règle urmate-design : centré, sur-titre en petites capitales espacées,
+// titre en gros, une phrase courte, pastilles de contexte discrètes.
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  pills?: readonly string[];
+  id?: string;
+}
+const { eyebrow, title, lead, pills = [], id } = Astro.props;
+---
+<header class="reveal mx-auto max-w-3xl text-center">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 class="h2 mt-4" id={id}>{title}</h2>
+  {lead && <p class="lead mx-auto mt-5 max-w-2xl">{lead}</p>}
+  {pills.length > 0 && (
+    <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label="En bref">
+      {pills.map((p) => <li class="pill">{p}</li>)}
+    </ul>
+  )}
+</header>

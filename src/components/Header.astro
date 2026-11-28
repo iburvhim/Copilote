@@ -4,7 +4,7 @@ interface Props { home?: boolean }
 const { home = true } = Astro.props;
 const base = home ? '' : '/';
 ---
-<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl" style="padding-top:env(safe-area-inset-top)">
+<header class="sticky top-0 z-50 border-b border-sep/70 bg-bg/80 backdrop-blur-xl" style="padding-top:env(safe-area-inset-top)">
   <div class="wrap flex h-16 items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-2" aria-label={`${brand.name} accueil`}>
       <span class="wordmark">{brand.wordmark}</span>
@@ -17,6 +17,6 @@ const base = home ? '' : '/';
       <a class="hover:text-fg" href={`${base}#modules`}>Modules</a>
       <a class="hover:text-fg" href={`${base}#faq`}>FAQ</a>
     </nav>
-    <a href={`${base}#liste`} class="btn min-h-10 shrink-0 whitespace-nowrap px-4 text-sm"><span class="max-[359px]:hidden">Rejoindre la bêta</span><span class="min-[360px]:hidden">Rejoindre</span></a>
+    <a href={`${base}#liste`} class="btn min-h-11 shrink-0 whitespace-nowrap px-4 text-sm"><span class="max-[359px]:hidden">Rejoindre la bêta</span><span class="min-[360px]:hidden">Rejoindre</span></a>
   </div>
 </header>

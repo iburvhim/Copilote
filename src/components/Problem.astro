@@ -1,4 +1,5 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 // « Pour qui » : la cible et son problème.
 const points = [
   { t: 'Seul depuis toujours', d: 'Tu sais te motiver et tu n\'as besoin de personne pour aller courir ou soulever. Tu t\'entraînes à ta façon.' },
@@ -6,11 +7,9 @@ const points = [
   { t: 'Des progrès flous', d: 'Tu t\'entraînes dur, mais tu ne sais pas vraiment si tu avances vers ton objectif, ni ce qui te freine.' },
 ];
 ---
-<section id="pour-qui" class="border-t border-line py-20 md:py-28">
+<section id="pour-qui" class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <p class="eyebrow reveal">Pour qui</p>
-    <h2 class="h2 reveal mt-4 max-w-3xl">Tu t'es toujours entraîné seul. Il te manque juste un peu de suivi.</h2>
-    <p class="lead reveal mt-5 max-w-2xl">Pas besoin de quelqu'un sur le dos. Juste de quoi voir où tu en es, où tu vas, et des progrès que tu peux mesurer.</p>
+    <SectionHeader eyebrow="Pour qui" title="Tu t'es toujours entraîné seul. Il te manque juste un peu de suivi." lead="Pas besoin de quelqu'un sur le dos. Juste de quoi mesurer tes progrès." pills={["35 ans et plus", "Course + salle", "Hyrox, trail, 10 km"]} />
     <div class="mt-12 grid gap-4 md:grid-cols-3">
       {points.map((p, i) => (
         <div class="card reveal p-6">

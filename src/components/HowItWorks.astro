@@ -1,4 +1,5 @@
 ---
+import SectionHeader from './SectionHeader.astro';
 import { brand } from '../config';
 const steps = [
   {
@@ -36,14 +37,13 @@ const brief = {
   ],
 };
 ---
-<section id="comment" class="border-t border-line py-20 md:py-28">
+<section id="comment" class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <p class="eyebrow reveal">Comment ça marche</p>
-    <h2 class="h2 reveal mt-4">Au quotidien, trois étapes.</h2>
+    <SectionHeader eyebrow="Au quotidien" title="Trois étapes, chaque jour." pills={['10 secondes le matin', "Tu valides d'un bouton"]} />
     <ol class="mt-12 grid gap-4 md:grid-cols-3">
       {steps.map((s, i) => (
         <li class="card reveal relative p-6">
-          <span class="num grid h-11 w-11 place-items-center rounded-full bg-accent/15 text-lg font-extrabold text-accent">{i + 1}</span>
+          <span class="num grid h-11 w-11 place-items-center rounded-full bg-card2 text-fg ring-1 ring-[var(--color-box-line)] text-lg font-extrabold">{i + 1}</span>
           <h3 class="mt-5 text-xl font-bold">{s.t}</h3>
           <p class="mt-2 leading-relaxed text-muted">{s.d}</p>
         </li>
@@ -73,29 +73,29 @@ const brief = {
       <div class="card reveal p-6 md:p-7" aria-label="Exemple de brief de séance">
         <div class="flex items-center justify-between gap-3">
           <span class="eyebrow"><span class="normal-case tracking-normal">{brand.name}</span> · Brief</span>
-          <span class="rounded-full bg-card2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Exemple</span>
+          <span class="pill text-[11px]">Exemple</span>
         </div>
         <h3 class="mt-3 text-2xl font-bold">{brief.titre}</h3>
-        <div class="mt-4 border-t border-line pt-4">
+        <div class="mt-4 border-t border-sep pt-4">
           <p class="eyebrow">Pourquoi cette séance</p>
           <p class="mt-2 leading-relaxed">{brief.pourquoi}</p>
         </div>
-        <div class="mt-4 border-t border-line pt-4">
+        <div class="mt-4 border-t border-sep pt-4">
           <p class="eyebrow">Ce qu'on travaille</p>
           <ul class="mt-2 flex flex-wrap gap-2">{brief.travaille.map((t) => <li class="chip border-transparent">{t}</li>)}</ul>
         </div>
-        <div class="mt-4 border-t border-line pt-4">
+        <div class="mt-4 border-t border-sep pt-4">
           <p class="eyebrow">Comment mesurer la réussite</p>
           <div class="mt-2 grid grid-cols-2 gap-2">
             {brief.mesures.map(([l, c]) => (
-              <div class="rounded-xl bg-white/5 p-3"><span class="block text-xs text-muted">{l}</span><b class="num text-[1.05rem]">{c}</b></div>
+              <div class="box p-3"><span class="block text-xs text-muted">{l}</span><b class="num text-[1.05rem]">{c}</b></div>
             ))}
           </div>
         </div>
-        <div class="mt-4 border-t border-line pt-4">
+        <div class="mt-4 border-t border-sep pt-4">
           <p class="eyebrow">Quand en sentir les effets</p>
           <div class="mt-2 grid gap-1.5">
-            {brief.quand.map(([d, e]) => <div class="grid grid-cols-[88px_1fr] gap-2 text-sm"><b class="text-accent">{d}</b><span>{e}</span></div>)}
+            {brief.quand.map(([d, e]) => <div class="grid grid-cols-[88px_1fr] gap-2 text-sm"><b class="text-fg">{d}</b><span>{e}</span></div>)}
           </div>
           <p class="mt-2 text-xs text-muted">Estimations, pas des garanties.</p>
         </div>
