@@ -38,7 +38,10 @@ export const heroVariant: (typeof heroVariants)[number]['id'] = 'A';
 export const heroSubtitle =
   "urmate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.";
 
-/** Sources compatibles aujourd'hui (texte simple, pas de logos de marques). */
+/** Montres, bagues et balances lues par capture d'écran (écran Connexions de l'app). Texte simple, pas de logos. */
+export const captureSources = ['Garmin', 'Apple Watch', 'Samsung', 'Polar', 'Suunto', 'Oura', 'Whoop', 'Boditrax et balances'];
+
+/** Sources connectées directement (texte simple, pas de logos de marques). */
 export const integrations = [
   { name: 'COROS', what: 'Sommeil, VFC, FC de repos, charge, séances envoyées sur la montre' },
   { name: 'Ultrahuman', what: 'Récupération, VFC, sommeil, stress' },
@@ -89,7 +92,7 @@ export const waitlist = {
   endpoint: import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '',
   ages: ['Moins de 35 ans', '35 à 39 ans', '40 à 44 ans', '45 à 49 ans', '50 à 54 ans', '55 ans et plus'],
   sports: ['Course sur route', 'Trail', 'Hyrox', 'Musculation / force', 'CrossFit', 'Vélo / triathlon', 'Natation', 'Autre'],
-  sensors: ['COROS', 'Garmin', 'Apple Watch', 'Polar', 'Suunto', 'Whoop', 'Ultrahuman', 'Oura', 'Stryd', 'Technogym', 'Aucun'],
+  sensors: ['COROS', 'Garmin', 'Apple Watch', 'Samsung', 'Polar', 'Suunto', 'Whoop', 'Ultrahuman', 'Oura', 'Stryd', 'Ceinture cardio', 'Technogym', 'Balance connectée', 'Aucun'],
   goals: [
     'Un 10 km ou un semi',
     'Un marathon',

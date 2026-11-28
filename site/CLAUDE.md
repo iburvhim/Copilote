@@ -38,12 +38,13 @@ Sous-titre : urmate. t'aide à clarifier ton objectif, le transforme en plan con
 
 1. **Clarifier et rendre concret l'objectif.** La **Road map** (mois par mois) : « Cap sur » ton objectif, ton objectif face à la **projection urmate.** (elle bouge avec chaque séance clé), les 4 prochaines semaines, l'objectif de chaque semaine, les obstacles.
 2. **Il agit, tu valides.** Il propose de modifier le plan (déplacer, alléger, remplacer une séance). Tu appliques d'un bouton ; chaque changement est noté dans un journal et peut être annulé.
-3. **P³, l'indice de forme du jour, sur 100.** Physiologie (capteurs), Perception (ressenti) et Performance (ce que tu as vraiment fait). « En forme » dès 75, « correct » dès 55, « à surveiller » en dessous.
+3. **Trois indicateurs, P¹ P² P³ (écran Aujourd'hui de l'app, depuis la version « céro⁺ »).** P¹ Perception : ressenti noté matin, midi et soir de 1 à 5 (5 = au mieux, même pour le stress) : énergie, mobilité, courbatures, moral, motivation, stress. P² Physiologie : score sur 100 (sommeil, VFC, FC de repos, récupération), chaque valeur comparée à la normale de la personne, lecture source par source ; « en forme » dès 75, « correct » dès 55, « à surveiller » en dessous. P³ Performance : séance du jour, semaine en grille (3 carrés = séance complète, 2 = en partie, 1 = à peine, aucun = pas faite, contour = à venir ; la couleur dit la nature de la séance, jamais la difficulté) et régularité (fait vs prévu jusqu'ici). Quand ressenti et capteurs divergent, urmate. en parle. P³ n'est plus un indice global.
 4. **Une charge pensée pour l'hybride.** Moyenne d'une part cœur (temps par zone) et d'une part mécanique (puissance de course, ou séries × répétitions × % du max en force). Course et salle sur la même échelle.
 5. **Le brief de la séance.** Pourquoi cette séance, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, et des questions dont les réponses peuvent proposer des options à appliquer.
 6. **La séance en 3 temps.** Avant (état, routines, brief), pendant (étapes à cocher, charges, notes), après (récap : exécution, rendement, charge). Les jours sans séance : résumé de la journée.
-7. **Toutes les données au même endroit.** COROS, Ultrahuman, Stryd, Strava, Technogym (d'autres à venir).
+7. **Toutes les données au même endroit (écran Connexions).** En direct : COROS, Ultrahuman, Strava, Stryd, Technogym. Par capture d'écran (lue par l'IA, confirmée avant enregistrement) : Garmin, Apple Watch, Samsung, Polar, Suunto, Oura, Whoop, Boditrax et balances. Ceinture et brassard cardio passent par la montre.
 8. **Pensé pour les masters.** Récupération, tendons, soins (chiro, ostéo, kiné) pris en compte.
+9. **Autres nouveautés de l'app** : respiration guidée (Mental), analyse de posture par photos semaine après semaine (pré-séance), routines rangées dans Plan › Pré-séance et suivies dans Progrès, couleur d'accent au choix et réglages.
 
 ## 6 bis. Trois formats d'assistance
 
@@ -59,10 +60,10 @@ Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois su
 
 urmate. est le produit principal ; les autres univers l'enrichissent selon les besoins. Noms anglais, courts, premium. On parle de **modules activables**, pas de modules payants. Pas de prix (« forfaits annoncés à l'ouverture »). Section du site : sur-titre « The ecosystem », titre « Ton entraînement. Ton univers. », phrase « Une intelligence commune. Des modules adaptés à tes ambitions. »
 
-- **urmate.** · Inclus · « Your training. » · Ton copilote d'entraînement au quotidien : planification personnalisée, séances structurées par blocs, briefs et bilans de séance, journal d'entraînement et sensations, synchronisation des capteurs, P³ (indice de forme), assistant intelligent.
+- **urmate.** · Inclus · « Your training. » · Ton copilote d'entraînement au quotidien : planification personnalisée, séances structurées par blocs, briefs et bilans de séance, journal d'entraînement et sensations, synchronisation des capteurs, P¹ P² P³ (ressenti, physiologie, performance), assistant intelligent.
 - **Performance** · Module optionnel · « Your progress. » · Comprends ta progression et affine ton entraînement : charge hybride et rendement, planifié vs réalisé, analyse approfondie des performances, synthèses hebdomadaires, road map et projections, bilans de cycles de 8 et 16 semaines.
 - **Bio** · Module optionnel · « Your body. » · Tout ce qui influence ton équilibre, au-delà de tes entraînements : physiologie et récupération, composition corporelle, suivi des bilans biologiques, historique des soins, alimentation, stress, mental et motivation. (Onglet encore appelé « Biologie » dans la bêta.)
-- **Human Support** · « Your connection. » · **Prestation ponctuelle à 100 €** (pas un abonnement) : un rendez-vous avec un coach diplômé d'une salle partenaire, avec bilan, mesures (Boditrax par exemple), objectifs et travail du plan. Proposée au démarrage puis à chaque bilan de cycle. Brama est le Provider (supervision humaine), il n'entraîne pas. **Le site affiche encore l'ancienne version (« Inclus, sans supplément ») : à corriger après validation d'un avant / après.**
+- **Human Support** · Rendez-vous · « Your connection. » · **Prestation ponctuelle à 100 €** (pas un abonnement, prix non affiché sur le site) : un rendez-vous avec un coach diplômé d'une salle partenaire, avec bilan, mesures (Boditrax par exemple), objectifs et travail du plan. Proposée au démarrage puis à chaque bilan de cycle. Brama est le Provider (supervision humaine), il n'entraîne pas.
 - Les abonnements plafonnent à 35 € par mois (Complete). Grille complète et modèle économique : `STRATEGIE.md`.
 - Phrase de fin : « One life. One body. One mate. », avec juste en dessous le logotype « urmate. » en grand et en vert (urmate. se lit « your mate »), puis « Quatre univers, une seule identité. »
 - La répartition des fonctions entre modules reste à valider (par exemple les bilans de 8 et 16 semaines).
@@ -74,14 +75,14 @@ urmate. est le produit principal ; les autres univers l'enrichissent selon les b
 2. **Pour qui** : « Tu t'es toujours entraîné seul. Il te manque juste un peu de suivi. » 3 points.
 3. **Ton objectif** : clarifier, rendre concret, savoir si c'est possible ; carte d'exemple façon Road map.
 4. **Au quotidien** : 3 étapes, la séance en 3 temps, exemple de brief.
-5. **P³** : 3 piliers, exemple de score sur 100.
+5. **P¹ · P² · P³** : « Trois lectures de ta journée. », une carte par indicateur avec un exemple fictif (ressenti en ronds, score physiologie, semaine en grille).
 6. **La charge hybride** : cœur et mécanique, échelle en 5 couleurs.
 7. **Un copilote qui agit** : conversation fictive (présentée comme une illustration) où il propose de déplacer une séance et l'utilisateur valide.
 8. **Ce qu'urmate. ne fait pas** : ni médecin, ni coach, ni professionnel de santé.
 9. **The ecosystem** : les 4 cartes (urmate., Performance, Bio, Human Support) et la phrase « One life. One body. One mate. ».
-10. **Compatible avec** : COROS, Ultrahuman, Stryd, Strava, Technogym, en texte simple (pas de logos sans autorisation).
+10. **Compatible avec** : connexions directes (COROS, Ultrahuman, Stryd, Strava, Technogym) en cartes, et sources par capture d'écran en pastilles, en texte simple (pas de logos sans autorisation).
 11. **L'histoire de Brama** : texte à la première personne et photo (à fournir).
-12. **FAQ** : montres et capteurs, prix (urmate. inclus, Performance et Bio activables, Human Support en prestation ponctuelle, forfaits annoncés à l'ouverture ; la réponse affichée dit encore Human Support inclus, à corriger), données (hébergées en Europe, jamais revendues), remplace un coach ou un médecin ? (non), pas expert ?, quand ça ouvre.
+12. **FAQ** : montres et capteurs, prix (urmate. inclus, Performance et Bio activables, Human Support en prestation ponctuelle, forfaits annoncés à l'ouverture), données (hébergées en Europe, jamais revendues), remplace un coach ou un médecin ? (non), pas expert ?, quand ça ouvre.
 13. **Liste d'attente** : prénom, email, âge en tranche, sports, capteurs, objectif principal, consentement RGPD obligatoire, message de confirmation.
 14. **Pied de page** : mentions légales, confidentialité, Instagram @bramajallow, mention « ne remplace ni un médecin, ni un coach, ni un professionnel de santé ».
 
@@ -104,9 +105,10 @@ Le skill **urmate-design** fait référence pour le visuel et la rédaction. Mé
 - Fond `#08080a`, cartes `#141416` sans bordure visible (rayon 20 px), encadrés d'explication `#1a1b1f` bordés `#26272c` (classe `.box`), séparateurs `#1b1c20`, texte `#f4f4f5`, texte secondaire `#9a9ba2`.
 - Signatures : « Your ultimate performance companion. » en introduction (hero) ; « Your training. Your rules. » ailleurs (Trois formats, pied de page).
 - Hiérarchie : en-têtes de section centrés (composant `SectionHeader` : sur-titre, titre, une phrase, pastilles `.pill`). Vert réservé à l'essentiel (titre, objectif, intensité, statut, bouton principal), jamais sur les encadrés d'explication. Intensité en ronds ●●●○ (classe `.dots`).
-- Couleurs des séances : VMA `#e8735a`, seuil `#f5e6a3`, EF `#bbd3ea`, force et allure `#d6c7e8`, course `#d9f26b`, repos `#55565c` (barre de 4 px).
+- Couleurs des séances : VMA `#e8735a`, seuil `#f5e6a3`, EF `#bbd3ea`, force et allure `#d6c7e8`, course `#d9f26b`, repos `#55565c` (barre de 4 px). Déclarées dans un `:root` hors `@theme` (noms construits à l'affichage, invisibles pour Tailwind).
+- L'app permet de changer la couleur d'accent (vert, rose, bleu, violet, orange, jaune, turquoise, rouge). Le site reste en vert `#36e28a`.
 - Accent vert `#36e28a` (variante or `#d6a86b` possible). Statuts : ok `#36e28a`, attention `#f5b941`, alerte `#ff5c61`.
-- Piliers P³ : Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a`.
+- Indicateurs : P¹ Perception `#a37cff`, P² Physiologie `#4d9bff`, P³ Performance `#f0a43a`.
 - Séparation des sections (variante « Halo », validée par Brama) : fin trait vert dégradé et lueur verte douce en tête de chaque section ; texte secondaire `#9a9ba2` pour la lisibilité. Garder la lueur à ce niveau, sans la renforcer.
 - Échelle de charge (noms du skill) : `#4d9bff` récup, `#36e28a` légère, `#f5c542` modérée, `#ff7a3d` soutenue, `#b3263e` intense et au-delà.
 - Logotype : « urmate. » en minuscules avec le point, Inter Tight 800, pastille « BÊTA » cerclée d'accent.
@@ -156,4 +158,4 @@ Objectif : le testeur ne crée rien à la main. Il coche ce qu'il utilise, l'app
 - Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`), POST JSON compatible Formspree. Sans adresse, le formulaire le signale au lieu de faire semblant d'envoyer.
 - Mesure d'audience : `PUBLIC_PLAUSIBLE_DOMAIN` (vide = aucun script chargé).
 - Avant chaque commit : `npm run check:text` (aucun tiret cadratin).
-- Pour suivre l'app : relire l'artifact de l'app (« urmate. bêta ») et comparer avec la version précédente avant de mettre le site à jour.
+- Pour suivre l'app : relire l'artifact de référence (aujourd'hui titré « urmate. céro⁺ ») et comparer avec la version précédente avant de mettre le site à jour. Les apps testeurs (delta, gamma, phi, epsilon, sigma, zero) en sont des copies, avec l'accueil Discret / En duo / Guidé.

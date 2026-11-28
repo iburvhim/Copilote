@@ -1,5 +1,5 @@
 ---
-// iPhone avec l'écran du jour, fidèle à l'app (en-tête, héros P³, brief, séance, onglets).
+// iPhone avec l'écran Aujourd'hui, fidèle à l'app (en-tête, P² Physiologie, brief, séance, onglets).
 // Si une capture est fournie dans la config, elle remplace la maquette dessinée.
 import Ring from './Ring.astro';
 import { brand, heroScreenshot } from '../config';
@@ -9,15 +9,16 @@ const stats: [string, string, number, string][] = [
   ['Sommeil', '7h40', 7.67 / 8, 'var(--color-ok)'],
   ['VFC', '62', 62 / 70, 'var(--color-ok)'],
   ['Repos', '48', (72 - 48) / 25, 'var(--color-ok)'],
-  ['Moral', '6,5', 0.65, 'var(--color-warn)'],
+  ['P¹ ressenti', '3,8', 0.76, 'var(--color-percep)'],
 ];
 // Icônes des onglets, reprises de l'app.
+// Barre d'onglets de l'app : Aujourd'hui · Plan · Progrès · Biologie · urmate.
 const tabs = [
-  { t: brand.name, d: '<path d="M4 5h16v11H9l-5 4z"/>' },
-  { t: 'Plan', d: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', on: true },
-  { t: 'Routines', d: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16 9.5"/>' },
-  { t: 'Progrès', d: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
+  { t: "Aujourd'hui", d: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>', on: true },
+  { t: 'Plan', d: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' },
+  { t: 'Progrès', d: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
   { t: 'Biologie', d: '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12"/><path d="M8.5 6.5h7M8.5 17.5h7M10 12h4"/>' },
+  { t: brand.name, d: '<path d="M4 5h16v11H9l-5 4z"/>' },
 ];
 ---
 <figure class="relative mx-auto w-[min(300px,78vw)]" aria-label="Aperçu de l'écran du jour dans l'app">
@@ -40,7 +41,7 @@ const tabs = [
               <Ring size={92} stroke={7} value={0.78} color="var(--color-ok)" />
               <div class="absolute inset-0 flex flex-col items-center justify-center">
                 <b class="num text-[27px] font-extrabold leading-none">78</b>
-                <span class="mt-0.5 text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">P³</span>
+                <span class="mt-0.5 text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">P² Physio</span>
                 <span class="text-[8px] font-semibold text-accent">en forme</span>
               </div>
             </div>

@@ -8,7 +8,7 @@ const steps = [
   },
   {
     t: 'Dis comment tu te sens',
-    d: `Énergie, jambes, moral, stress : 10 secondes le matin. Une phrase suffit si tu préfères en parler à ${brand.name}`,
+    d: `Matin, midi et soir, de 1 à 5 : énergie, mobilité, courbatures, moral, motivation, stress. Une phrase suffit si tu préfères en parler à ${brand.name}`,
   },
   {
     t: `${brand.name} ajuste ton plan`,
@@ -39,7 +39,7 @@ const brief = {
 ---
 <section id="comment" class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <SectionHeader eyebrow="Au quotidien" title="Trois étapes, chaque jour." pills={['10 secondes le matin', "Tu valides d'un bouton"]} />
+    <SectionHeader eyebrow="Au quotidien" title="Trois étapes, chaque jour." pills={['Matin, midi, soir', "Tu valides d'un bouton"]} />
     <ol class="mt-12 grid gap-4 md:grid-cols-3">
       {steps.map((s, i) => (
         <li class="card reveal relative p-6">

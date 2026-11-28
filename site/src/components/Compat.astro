@@ -1,10 +1,10 @@
 ---
 import SectionHeader from './SectionHeader.astro';
-import { integrations } from '../config';
+import { integrations, captureSources, brand } from '../config';
 ---
 <section class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <SectionHeader eyebrow="Compatible avec" title="Toutes tes données au même endroit." lead="D'autres sources arrivent : dis-moi les tiennes dans le formulaire." />
+    <SectionHeader eyebrow="Compatible avec" title="Toutes tes données au même endroit." lead="Une partie se connecte directement. Le reste se lit par capture d'écran, sans rien installer." pills={["Connexion directe", "Capture d'écran"]} />
     <ul class="mx-auto mt-12 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {integrations.map((i) => (
         <li class="card reveal p-5">
@@ -13,5 +13,12 @@ import { integrations } from '../config';
         </li>
       ))}
     </ul>
+    <div class="box reveal mx-auto mt-4 max-w-4xl p-5 text-center">
+      <p class="eyebrow">Par capture d'écran</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        {captureSources.map((s) => <li class="pill">{s}</li>)}
+      </ul>
+      <p class="mt-3 text-sm text-muted">Tu prends une capture de ton appli, {brand.name} la lit et te demande de confirmer avant d'enregistrer. Ceinture et brassard cardio passent par ta montre.</p>
+    </div>
   </div>
 </section>

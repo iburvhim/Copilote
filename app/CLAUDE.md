@@ -104,3 +104,11 @@ Penser par type de donnée (sommeil, VFC, FC repos, séances, puissance), pas pa
 7. Captures d'écran (Apple Watch), puis Strava, puis les autres capteurs.
 8. Tâches du matin et du soir, logs, export Excel.
 9. Migration des données de Brama depuis la bêta (export de la base de l'artefact).
+
+## 11. Mise à jour depuis la bêta « céro⁺ » (28/11/2026)
+
+- **Aujourd'hui** : carrousel des trois indicateurs. P¹ Perception (ressenti noté matin, midi et soir de 1 à 5 : énergie, mobilité, courbatures, moral, motivation, stress), P² Physiologie (score sur 100, valeurs comparées à la normale sur 28 jours, détail et lecture croisée source par source), P³ Performance (séance du jour, semaine en grille de 3 carrés par séance, régularité). Widgets dans l'ordre choisi par l'utilisateur. Quand ressenti et capteurs divergent, urmate. en parle.
+- **Connexions** : catalogue par catégorie. En direct : COROS, Ultrahuman, Strava, Stryd, Technogym. Par capture d'écran : Garmin, Apple Watch, Samsung, Polar, Suunto, Oura, Whoop, Boditrax et balances. Ceinture et brassard cardio via la montre.
+- **Routines** : plus d'onglet dédié. Lecteur et paramétrage dans Plan › Pré-séance, suivi (temps cumulé par semaine) dans Progrès.
+- **Nouveautés** : analyse de posture par photos semaine après semaine (pré-séance), respiration guidée (Mental), alimentation en compteur simple, suivi de forme sur 14 jours dans Progrès, journal technique invisible, changement de page en haut avec fondu, réglages (roue dentée), couleur d'accent au choix.
+- **Onglets** : Aujourd'hui · Plan · Progrès · Biologie · urmate. (renommer « Biologie » en « Bio » reste à décider).

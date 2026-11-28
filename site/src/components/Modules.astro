@@ -2,12 +2,12 @@
 import SectionHeader from './SectionHeader.astro';
 import { brand } from '../config';
 // L'écosystème urmate. : un produit principal et des modules activables.
-// Étiquettes : « Inclus » (urmate., Human Support) et « Module optionnel » (Performance, Bio). Pas de prix affiché.
+// Étiquettes : « Inclus » (urmate.), « Module optionnel » (Performance, Bio), « Rendez-vous » (Human Support, prestation ponctuelle). Pas de prix affiché.
 const mods = [
   {
     k: brand.name, tag: 'Inclus', c: 'var(--color-accent)', sig: 'Your training.',
     d: 'Ton copilote d\'entraînement au quotidien.',
-    items: ['Planification personnalisée', 'Séances structurées par blocs', 'Briefs et bilans de séance', 'Journal d\'entraînement et sensations', 'Synchronisation des capteurs', 'P³, indice de forme', 'Assistant intelligent'],
+    items: ['Planification personnalisée', 'Séances structurées par blocs', 'Briefs et bilans de séance', 'Journal d\'entraînement et sensations', 'Synchronisation des capteurs', 'P¹ P² P³ : ressenti, physiologie, performance', 'Assistant intelligent'],
   },
   {
     k: 'Performance', tag: 'Module optionnel', c: 'var(--color-perf)', sig: 'Your progress.',
@@ -17,12 +17,12 @@ const mods = [
   {
     k: 'Bio', tag: 'Module optionnel', c: 'var(--color-percep)', sig: 'Your body.',
     d: 'Tout ce qui influence ton équilibre, au-delà de tes entraînements.',
-    items: ['Physiologie et récupération', 'Composition corporelle', 'Suivi des bilans biologiques', 'Historique des soins', 'Alimentation', 'Stress, mental et motivation'],
+    items: ['Physiologie et récupération', 'Composition corporelle', 'Suivi des bilans biologiques', 'Historique des soins', 'Alimentation', 'Stress, mental et motivation', 'Respiration guidée'],
   },
   {
-    k: 'Human Support', tag: 'Inclus', c: 'var(--color-gold)', sig: 'Your connection.',
-    d: 'Une vraie personne relit ta programmation et en parle avec toi.',
-    items: ['Relecture de ton plan d\'entraînement', 'Échanges pour en discuter ensemble', 'Regard humain sur ta progression', 'Sans supplément'],
+    k: 'Human Support', tag: 'Rendez-vous', c: 'var(--color-gold)', sig: 'Your connection.',
+    d: 'Un rendez-vous avec un coach diplômé, dans une salle partenaire.',
+    items: ['Bilan et mesures (composition corporelle)', 'Objectifs posés ensemble', 'Travail de ton plan d\'entraînement', 'Au démarrage, puis à chaque bilan de cycle', 'Places limitées'],
   },
 ];
 ---
@@ -49,7 +49,7 @@ const mods = [
       <p class="font-display text-[clamp(1.6rem,6vw,2.4rem)] font-extrabold leading-tight tracking-tight">One life. One body. One mate.</p>
       <p class="wordmark mt-2 text-[clamp(2.2rem,9vw,3.4rem)] text-accent" aria-label={`${brand.name}, your mate`}>{brand.wordmark}</p>
       <p class="mt-4 text-muted">Quatre univers, une seule identité.</p>
-      <p class="mt-1 text-sm text-muted">Modules activables. Forfaits annoncés à l'ouverture.</p>
+      <p class="mt-1 text-sm text-muted">Modules activables. Human Support en rendez-vous ponctuel. Forfaits annoncés à l'ouverture.</p>
     </div>
   </div>
 </section>

@@ -36,9 +36,9 @@ Choisis à l'accueil de l'app, modifiables ensuite :
 
 | Univers | Accroche | Contenu | Type |
 |---|---|---|---|
-| **urmate.** | Your training. | planification personnalisée, séances par blocs, briefs et bilans de séance, journal et sensations, synchronisation des capteurs, P³, assistant intelligent | abonnement |
+| **urmate.** | Your training. | planification personnalisée, séances par blocs, briefs et bilans de séance, journal et sensations, synchronisation des capteurs, P¹ P² P³ (ressenti, physiologie, performance), assistant intelligent | abonnement |
 | **Performance** | Your progress. | charge hybride et rendement, planifié vs réalisé, analyses approfondies, synthèses hebdomadaires, road map et projections, bilans de cycles de 8 et 16 semaines | module activable |
-| **Bio** | Your body. | physiologie et récupération, composition corporelle, bilans biologiques, historique des soins, alimentation, stress, mental et motivation | module activable |
+| **Bio** | Your body. | physiologie et récupération, composition corporelle, bilans biologiques, historique des soins, alimentation, stress, mental et motivation, respiration guidée | module activable |
 | **Human Support** | Your connection. | rendez-vous avec un coach diplômé d'une salle partenaire : bilan, mesures (Boditrax par exemple), objectifs, travail du plan | prestation ponctuelle |
 
 - On parle de **modules activables**, jamais de modules payants ni de fonctions bridées. urmate. seul doit déjà être une app complète.
@@ -111,7 +111,8 @@ Paiement par le web (Stripe, PWA), pas par l'App Store, qui prend 15 à 30 % sur
 
 ## 8. Différenciation et précautions
 
-- urmate. croise plusieurs sources (bague, montre, ressenti, séances réelles) et signale quand elles ne sont pas d'accord. Un seul capteur peut se tromper : les capteurs optiques peuvent être moins précis sur peau foncée.
+- Trois lectures distinctes de la journée : P¹ Perception (ressenti), P² Physiologie (capteurs), P³ Performance (séances). urmate. croise plusieurs sources (bague, montre, ressenti, séances réelles) et signale quand elles ne sont pas d'accord.
+- Compatible avec presque toutes les montres : en direct pour COROS, Ultrahuman, Strava, Stryd et Technogym, par capture d'écran pour Garmin, Apple Watch, Samsung, Polar, Suunto, Oura, Whoop et les balances. Un seul capteur peut se tromper : les capteurs optiques peuvent être moins précis sur peau foncée.
 - Ne jamais citer ni dénigrer une marque concurrente, et ne pas promettre une meilleure précision.
 
 ## 9. Points ouverts et à sécuriser
