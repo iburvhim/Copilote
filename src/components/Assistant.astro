@@ -4,6 +4,7 @@ const actions = [
   ['Déplacer une séance', 'Ton seuil passe de mardi à jeudi.'],
   ['Alléger une semaine', 'Volume réduit de 20 %, intensité gardée.'],
   ['Remplacer une séance', 'Fractionné remplacé par du vélo si le tendon tire.'],
+  ['Revenir en arrière', 'Chaque changement est noté dans un journal et s\'annule d\'un geste.'],
 ];
 ---
 <section class="border-t border-line py-20 md:py-28">
@@ -11,7 +12,7 @@ const actions = [
     <div>
       <p class="eyebrow reveal">Un copilote qui agit</p>
       <h2 class="h2 reveal mt-4">Il modifie ton plan. Tu valides.</h2>
-      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question. {brand.name} répond avec tes données sous les yeux et propose la modification. Tu gardes la main : tu valides ou tu refuses, d'un bouton.</p>
+      <p class="lead reveal mt-5">Raconte ta journée, envoie une photo, pose une question depuis la conversation, le brief ou la road map. {brand.name} répond avec tes données sous les yeux et te propose des options. Tu gardes la main : tu appliques, tu refuses, ou tu annules plus tard.</p>
       <ul class="mt-8 grid gap-3">
         {actions.map(([t, d]) => (
           <li class="reveal flex gap-3">

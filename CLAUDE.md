@@ -1,112 +1,113 @@
-# Brief du site Copilote
+# Brief du site umate.
 
-Ce fichier sert de brief à Claude Code pour construire le site vitrine de Copilote. À placer à la racine du projet (nom de fichier `CLAUDE.md`).
+Ce fichier sert de brief à Claude Code pour construire et faire évoluer le site vitrine de **umate.** (ex-Copilote). Il est tenu à jour avec l'app et avec l'idée du projet. Dernière mise à jour : 28/11/2026.
 
 ## 1. Le projet en une phrase
 
-Copilote est un coach d'entraînement hybride (course, force, ergos, Hyrox) qui lit toutes tes données (montre, bague, capteur de puissance) et ton ressenti, puis adapte ton plan au jour le jour.
+umate. est ton copilote d'entraînement, un assistant vers ton objectif : il t'aide à clarifier ce que tu vises, le transforme en plan concret, te dit si c'est possible et quels seront tes obstacles, puis ajuste ton entraînement au jour le jour avec tes données (montre, bague, capteur de puissance, tapis) et ton ressenti.
 
 Le site a un seul objectif pour l'instant : **remplir une liste d'attente de testeurs** pour la bêta privée.
 
-## 2. Fondateur
+## 2. Positionnement (à respecter partout)
+
+- umate. est un **copilote**, un **assistant**. C'est toi qui pilotes : il lit, propose, ajuste ; tu valides, refuses ou annules.
+- umate. n'est **ni un coach, ni un pote, ni un médecin, ni un professionnel de santé**. Le site le dit clairement (bloc « Ce qu'umate. ne fait pas », FAQ, pied de page).
+- Vocabulaire : pour parler de l'app, écrire « copilote » ou « assistant ». Jamais « coach » ni « mate » comme nom commun (le nom de marque umate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
+
+## 3. Fondateur
 
 - Brama Jallow (@bramajallow), ancien athlète (400 m en 47"), 35 ans et plus, entraînement hybride, prépare un 10 km et le Hyrox.
-- Il a construit Copilote pour lui-même, l'utilise tous les jours, et l'ouvre maintenant à des sportifs comme lui.
-- Le site doit raconter cette histoire à la première personne : « Je l'ai construit pour moi. »
+- Il a construit umate. pour lui-même, l'utilise tous les jours, et l'ouvre maintenant à des sportifs comme lui.
+- Le site raconte cette histoire à la première personne : « Je l'ai construit pour moi. »
 
-## 3. Cible
+## 4. Cible
 
-- Hommes de 35 ans et plus, catégorie master, sportifs réguliers.
+- Ceux qui ont **toujours su faire du sport seuls**, mais qui ont besoin d'un peu de suivi pour voir des **progrès concrets**.
+- Surtout des hommes de 35 ans et plus, catégorie master, sportifs réguliers.
 - Hybrides : course + salle, Hyrox, trail, 10 km / semi.
 - Amateurs de tech et de gadgets : Whoop, bague Ultrahuman ou Oura, montre COROS / Garmin / Apple Watch, capteur Stryd.
-- Leur problème : ils ont des données partout, mais personne ne les relie, et aucune app ne comprend un entraînement mixte course + force.
+- Leur problème : des données partout que personne ne relie, aucune app qui comprend un entraînement mixte course + force, et des progrès flous.
 
-## 4. Promesse
+## 5. Promesse
 
-Titre principal (à décliner, plusieurs options à proposer) :
-- « Tes données. Ton ressenti. Un seul coach. »
-- « Le coach hybride qui lit tout. »
+Titre du hero retenu : **« Tes données. Ton ressenti. Ton copilote. »**
 
-Sous-titre : Copilote relie ta montre, ta bague et ton ressenti pour te dire chaque jour quoi faire, et ajuste ton plan quand la vie s'en mêle.
+Sous-titre : umate. t'aide à clarifier ton objectif, le transforme en plan concret et te dit s'il est réaliste. Chaque jour, il lit ta montre, ta bague et ton ressenti pour ajuster ta séance. Tu pilotes, il garde le cap.
 
-## 5. Ce qui différencie Copilote (à mettre en avant)
+## 6. Ce que fait l'app (à mettre en avant)
 
-1. **Le coach agit.** Il ne se contente pas de conseiller : il modifie ton plan, déplace une séance, allège une semaine. Tu valides d'un bouton.
-2. **P³, l'indice de forme du jour.** Physiologie (capteurs), Perception (ton ressenti) et Performance (ce que tu as vraiment fait). Les autres apps ne regardent que la montre.
-3. **Une charge pensée pour l'hybride.** Cœur (temps passé dans chaque zone) + mécanique (puissance de course, ou séries × répétitions × % de ton max en force). Course et salle se comparent enfin sur la même échelle.
-4. **Toutes tes données au même endroit.** COROS, Ultrahuman, Stryd, Strava (d'autres à venir).
-5. **La séance vécue en 3 temps.** Pré-séance (état, routines), séance (étapes à cocher, notes), post-séance (récap automatique).
-6. **Pensé pour les masters.** Récupération, tendons, soins (chiro, ostéo, kiné) pris en compte dans le plan.
+1. **Clarifier et rendre concret l'objectif.** La **Road map** (mois par mois) : « Cap sur » ton objectif, ton objectif face à la **projection umate.** (elle bouge avec chaque séance clé), les 4 prochaines semaines, l'objectif de chaque semaine, les obstacles.
+2. **Il agit, tu valides.** Il propose de modifier le plan (déplacer, alléger, remplacer une séance). Tu appliques d'un bouton ; chaque changement est noté dans un journal et peut être annulé.
+3. **P³, l'indice de forme du jour, sur 100.** Physiologie (capteurs), Perception (ressenti) et Performance (ce que tu as vraiment fait). « En forme » dès 75, « correct » dès 55, « à surveiller » en dessous.
+4. **Une charge pensée pour l'hybride.** Moyenne d'une part cœur (temps par zone) et d'une part mécanique (puissance de course, ou séries × répétitions × % du max en force). Course et salle sur la même échelle.
+5. **Le brief de la séance.** Pourquoi cette séance, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, et des questions dont les réponses peuvent proposer des options à appliquer.
+6. **La séance en 3 temps.** Avant (état, routines, brief), pendant (étapes à cocher, charges, notes), après (récap : exécution, rendement, charge). Les jours sans séance : résumé de la journée.
+7. **Toutes les données au même endroit.** COROS, Ultrahuman, Stryd, Strava, Technogym (d'autres à venir).
+8. **Pensé pour les masters.** Récupération, tendons, soins (chiro, ostéo, kiné) pris en compte.
 
-## 6. Modules (l'app fonctionne par options)
+## 7. Modules (l'app fonctionne par options)
 
-Présenter l'app comme un socle et des modules activables. Ne pas afficher de prix pour l'instant (« forfaits annoncés à l'ouverture »).
+Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »).
 
-- **Socle** : plan, séances, coach Copilote, synchro des capteurs, P³.
-- **Performance** : charge, rendement, synthèses de semaine, progression, road map vers l'objectif.
-- **Biologie** : physiologie et soins, alimentation (optionnelle, saisie en une phrase ou une photo), mental.
+- **Socle** : plan et séances, brief de chaque séance, umate. ton assistant au quotidien, synchro des capteurs, P³.
+- **Performance** : charge et rendement, synthèses de semaine, progression, road map mois par mois (objectif et projection).
+- **Biologie** : physiologie et soins, alimentation (optionnelle, une phrase ou une photo), mental.
 - **Coaching humain** : suivi par Brama en personne (offre premium, places limitées).
 
-## 7. Structure du site (une seule page, défilement)
+## 8. Structure du site (une seule page, défilement)
 
-1. **Hero** : titre, sous-titre, bouton « Rejoindre la bêta », visuel de l'app sur iPhone (emplacement prévu, capture fournie plus tard).
-2. **Le problème** : « Des données partout, aucun coach qui les relie. » 3 points courts.
-3. **Comment ça marche** : 3 étapes. Connecte tes capteurs. Dis comment tu te sens. Copilote ajuste ton plan.
-4. **P³** : explication visuelle des 3 piliers, avec un exemple de score.
-5. **La charge hybride** : cœur + mécanique, avec l'échelle en 5 couleurs (bleu légère, vert modérée, jaune soutenue, orange intense, bordeaux surintensité).
-6. **Le coach qui agit** : exemple de conversation (fictive, présentée comme une illustration) où le coach propose de déplacer une séance et l'utilisateur valide.
-7. **Les modules** : les 4 cartes de la section 6.
-8. **Compatible avec** : COROS, Ultrahuman, Stryd, Strava, en texte simple (pas de logos de marques sans autorisation).
-9. **L'histoire de Brama** : court texte à la première personne et photo (fournie plus tard).
-10. **FAQ** : Quelles montres ? Combien ça coûte ? (annoncé à l'ouverture) Mes données ? (hébergées en Europe, jamais revendues) Je ne suis pas expert, c'est pour moi ? Quand ça ouvre ?
-11. **Liste d'attente** : formulaire (prénom, email, âge en tranche, sports pratiqués, capteurs utilisés, objectif principal), case de consentement RGPD obligatoire, message de confirmation.
-12. **Pied de page** : mentions légales, politique de confidentialité, Instagram @bramajallow.
+1. **Hero** : titre, sous-titre, « Rejoindre la bêta », maquette de l'écran du jour sur iPhone (capture réelle à fournir).
+2. **Pour qui** : « Tu t'es toujours entraîné seul. Il te manque juste un peu de suivi. » 3 points.
+3. **Ton objectif** : clarifier, rendre concret, savoir si c'est possible ; carte d'exemple façon Road map.
+4. **Au quotidien** : 3 étapes, la séance en 3 temps, exemple de brief.
+5. **P³** : 3 piliers, exemple de score sur 100.
+6. **La charge hybride** : cœur et mécanique, échelle en 5 couleurs.
+7. **Un copilote qui agit** : conversation fictive (présentée comme une illustration) où il propose de déplacer une séance et l'utilisateur valide.
+8. **Ce qu'umate. ne fait pas** : ni médecin, ni coach, ni professionnel de santé.
+9. **Modules** : les 4 cartes.
+10. **Compatible avec** : COROS, Ultrahuman, Stryd, Strava, Technogym, en texte simple (pas de logos sans autorisation).
+11. **L'histoire de Brama** : texte à la première personne et photo (à fournir).
+12. **FAQ** : montres et capteurs, prix (annoncé à l'ouverture), données (hébergées en Europe, jamais revendues), remplace un coach ou un médecin ? (non), pas expert ?, quand ça ouvre.
+13. **Liste d'attente** : prénom, email, âge en tranche, sports, capteurs, objectif principal, consentement RGPD obligatoire, message de confirmation.
+14. **Pied de page** : mentions légales, confidentialité, Instagram @bramajallow, mention « ne remplace ni un médecin, ni un coach, ni un professionnel de santé ».
 
-## 8. Ton et écriture
+## 9. Ton et écriture
 
-- Français, tutoiement, direct, comme un coach qui parle à un pote sportif.
-- Phrases courtes, concrètes, chiffrées quand c'est possible.
+- Français, tutoiement, direct et concret, comme un sportif qui parle à un autre sportif.
+- Phrases courtes, chiffrées quand c'est possible.
 - **Jamais de tiret cadratin.** Ponctuation standard uniquement.
 - Bannir les formules creuses : « révolutionnaire », « au cœur de l'écosystème », « dans un monde en constante évolution », « il ne s'agit pas seulement de… », « ce n'est pas un X, c'est un Y ».
-- Pas de promesse médicale ni de garantie de résultat.
-- Aucun faux témoignage, aucun faux chiffre d'utilisateurs. Tant qu'il n'y a pas de vrais testeurs, pas de section avis.
+- Pas de promesse médicale ni de garantie de résultat : les projections et délais sont des estimations.
+- Aucun faux témoignage, aucun faux chiffre d'utilisateurs. Tant qu'il n'y a pas de vrais testeurs, pas de section avis. Tout exemple chiffré est marqué « exemple » ou « fictif ».
+- L'app dit « VFC », pas « HRV ».
+- Attention aux phrases qui finissent par le nom : pas de double point (« umate.. »).
 
-## 9. Direction visuelle
+## 10. Direction visuelle (alignée sur l'app)
 
-Reprendre l'identité de l'app :
-- Fond très sombre `#08080a`, cartes `#141416`, texte clair.
-- Accent vert `#36e28a` (variante or `#d6a86b` possible).
-- Polices : Inter (texte) et Inter Tight (titres), via Google Fonts.
-- Style premium et technique, proche de Whoop / Ultrahuman : grands chiffres, anneaux de progression, graphiques fins, beaucoup d'espace.
-- Mobile d'abord (la cible arrive depuis Instagram), parfait sur iPhone.
-- Animations légères au défilement, rien de lourd.
+- Fond `#08080a`, cartes `#131316` sans bordure visible (rayon 20 px), surfaces secondaires `#1b1b20`, lignes `#25252b`, texte `#f4f4f5`, texte secondaire `#8a8a93`.
+- Accent vert `#36e28a` (variante or `#d6a86b` possible). Statuts : ok `#36e28a`, attention `#f5b941`, alerte `#ff5c61`.
+- Piliers P³ : Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a`.
+- Échelle de charge : `#4d9bff` légère (jusqu'à 25), `#36e28a` modérée (50), `#f5c542` soutenue (75), `#ff7a3d` intense (100), `#b3263e` surintensité (au-delà), « Récup » sous 10.
+- Logotype : « umate. » en minuscules avec le point, Inter Tight 800, pastille « BÊTA » cerclée d'accent.
+- Polices : Inter (texte) et Inter Tight (titres), via Google Fonts. Sur-titres en petites capitales grises.
+- Style premium et technique : grands chiffres, anneaux de progression, graphiques fins, beaucoup d'espace. Mobile d'abord, parfait sur iPhone. Animations légères au défilement.
 
-## 10. Technique
+## 11. Technique
 
-- Framework : Astro (ou Next.js si besoin d'interactivité plus tard), Tailwind CSS.
-- Hébergement : Vercel ou Netlify (offre gratuite au départ), nom de domaine à acheter.
-- Liste d'attente : stockage simple (Supabase, ou un service de formulaire type Tally / Formspree). Export CSV possible.
-- Mesure d'audience respectueuse de la vie privée (Plausible ou équivalent), sans bannière cookies intrusive si possible.
-- Pages légales : mentions légales et politique de confidentialité (RGPD), à compléter avec les vraies informations de l'éditeur.
-- Performance : score Lighthouse mobile au-dessus de 90, images optimisées.
-- Le nom « Copilote » est provisoire (proche de Microsoft Copilot) : centraliser le nom et le logo dans une seule config pour pouvoir changer facilement.
+- Astro + Tailwind CSS. Hébergement Vercel ou Netlify (offre gratuite au départ), nom de domaine à acheter.
+- Liste d'attente : stockage simple (Supabase, ou Tally / Formspree), export CSV possible, hébergement en Europe (promis dans la FAQ).
+- Mesure d'audience respectueuse de la vie privée (Plausible ou équivalent), sans bannière cookies.
+- Pages légales RGPD, à compléter avec les vraies informations de l'éditeur.
+- Lighthouse mobile au-dessus de 90, images optimisées.
+- Nom et logo centralisés dans `src/config.ts`.
 
-## 11. Contenus à fournir par Brama
+## 12. Contenus à fournir par Brama
 
-- Captures d'écran de l'app (Plan, P³, Synthèse, Coach), sur iPhone.
+- Captures d'écran de l'app (Plan, P³, Road map, Brief, Synthèse), sur iPhone.
 - Une photo de lui en entraînement.
-- Son texte d'histoire (ou validation d'un brouillon).
+- Validation du texte d'histoire.
 - Le nom de domaine choisi.
 - Les informations légales de l'éditeur.
-
-## 12. Étapes de travail pour Claude Code
-
-1. Initialiser le projet (Astro + Tailwind), mettre en place la palette, les polices et la config du nom.
-2. Construire la page section par section, en commençant par le hero et la liste d'attente.
-3. Brancher le formulaire et tester l'envoi.
-4. Ajouter les pages légales.
-5. Vérifier sur mobile, puis mettre en ligne sur Vercel ou Netlify.
-6. Proposer 3 variantes de titre pour le hero avant de figer.
 
 ## 13. Hors périmètre pour l'instant
 
@@ -114,22 +115,12 @@ Reprendre l'identité de l'app :
 - Pas de version anglaise (à prévoir plus tard).
 - L'app elle-même n'est pas reconstruite ici : pendant la bêta, les testeurs utilisent la version actuelle.
 
-## 14. Notes techniques (projet en place)
+## 14. Notes techniques
 
 - `npm install`, puis `npm run dev` (local), `npm run build` (sortie statique dans `dist/`).
-- Nom, logo, réseaux, titres du hero et adresse du formulaire : tout est dans `src/config.ts`.
-- Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`). Le formulaire envoie un POST JSON compatible Formspree. Sans adresse configurée, le formulaire le signale au lieu de faire semblant d'envoyer.
+- Nom, logo, réseaux, titres du hero, sources compatibles et formulaire : `src/config.ts`. Couleurs : tokens dans `src/styles/global.css`.
+- Les styles de base (fond, texte, police) sont hors couche Tailwind pour résister aux feuilles par défaut injectées (aperçu Claude, navigateurs intégrés).
+- Liste d'attente : `PUBLIC_WAITLIST_ENDPOINT` (voir `.env.example`), POST JSON compatible Formspree. Sans adresse, le formulaire le signale au lieu de faire semblant d'envoyer.
 - Mesure d'audience : `PUBLIC_PLAUSIBLE_DOMAIN` (vide = aucun script chargé).
-- Vérifier l'absence de tiret cadratin avant chaque commit : `npm run check:text`.
-
-## 15. Mises à jour depuis l'app (28/11/2026)
-
-- **Nouveau nom : « umate. »** (ex-Copilote), en minuscules avec le point, Inter Tight 800, pastille « BÊTA » en accent. Réglé dans `src/config.ts`. Attention aux phrases qui finissent par le nom : pas de double point.
-- **P³ est noté sur 100** : « en forme » à partir de 75 (vert), « correct » à partir de 55 (orange), « à surveiller » en dessous (rouge).
-- **Couleurs reprises de l'app** (tokens dans `src/styles/global.css`) : piliers P³ Physiologie `#4d9bff`, Perception `#a37cff`, Performance `#f0a43a` ; échelle de charge `#4d9bff` (jusqu'à 25), `#36e28a` (50), `#f5c542` (75), `#ff7a3d` (100), `#b3263e` (au-delà), « Récup » sous 10. Fond de carte `#131316` comme l'app.
-- **Charge d'une séance = moyenne** de la part cœur et de la part mécanique (pas une somme).
-- **Vocabulaire** : l'app dit « VFC », pas « HRV ».
-- **Nouvelle fonction : le Brief de la séance** (pourquoi, ce qu'on travaille, comment mesurer la réussite, quand sentir les effets, précautions, questions au coach).
-- **Positionnement (précisé par Brama le 28/11/2026) : umate. est un copilote, un assistant vers ton objectif.** Ni un coach, ni un pote. Il lit tes données, propose et ajuste ; c'est toi qui pilotes et valides. Pour parler de l'app, écrire « copilote » ou « assistant », jamais « coach » ni « mate » comme nom commun (le nom de marque umate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
-- **Promesse (précisée par Brama le 28/11/2026)** : umate. t'aide à clarifier ta vision (ton objectif), la rend concrète (un plan, des jalons) et te dit si c'est possible et quels seront tes obstacles. Il ne remplace ni un médecin, ni un coach, ni un professionnel : le dire clairement sur le site.
-- **Cible précisée** : ceux qui ont toujours su faire du sport seuls, mais qui ont besoin d'un peu de suivi pour voir des progrès concrets.
+- Avant chaque commit : `npm run check:text` (aucun tiret cadratin).
+- Pour suivre l'app : relire l'artifact « umate. bêta » et comparer avec la version précédente avant de mettre le site à jour.
