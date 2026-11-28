@@ -18,7 +18,8 @@ urmate. (toujours en minuscules, avec le point, se lit « your mate ») est le p
 - **IA** : API Anthropic, appelée uniquement côté serveur (routes API ou Edge Functions). La clé est une variable d'environnement, jamais exposée au navigateur.
 - **Tâches planifiées** : Vercel Cron ou Supabase Cron (synchro du matin à 8h29 Europe/Paris, résumés du soir).
 - **Domaine** : urmate.fit (à confirmer), DNS chez le registraire.
-- **Fonctions modulaires** : système d'options par utilisateur (feature flags) pour activer ou non les modules (alimentation, mental, coaching humain, etc.) selon le forfait.
+- **Fonctions modulaires** : système d'options par utilisateur (feature flags) pour activer ou non les modules selon le forfait. Architecture « The ecosystem » (validée le 28/11/2026) : **urmate.** (inclus, « Your training. »), **Performance** (module optionnel, « Your progress. »), **Bio** (module optionnel, « Your body. » ; ex-Biologie), **Human Support** (inclus, « Your connection. » : une vraie personne relit la programmation et en discute avec l'utilisateur). Le détail de chaque module est dans `site/CLAUDE.md`, section 7. Parler de modules activables, pas de modules payants.
+- **Vigilance réglementaire** : Human Support (accompagnement sportif rémunéré : carte professionnelle d'éducateur sportif, Code du sport) et Bio (données de santé, bilans sanguins sans interprétation médicale) à valider avec un juriste.
 
 ## 3. Modèle de données (tables principales)
 

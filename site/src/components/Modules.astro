@@ -1,33 +1,34 @@
 ---
 import SectionHeader from './SectionHeader.astro';
-import { founder, brand } from '../config';
-// tag : « Inclus » pour le socle, « Option incluse » pour les modules activables (pas de prix affiché).
+import { brand } from '../config';
+// L'écosystème urmate. : un produit principal et des modules activables.
+// Étiquettes : « Inclus » (urmate., Human Support) et « Module optionnel » (Performance, Bio). Pas de prix affiché.
 const mods = [
   {
-    k: 'Socle', tag: 'Inclus', c: 'var(--color-accent)',
-    d: 'La base : ton plan, tes séances et tes données au même endroit.',
-    items: ['Plan et séances', 'Brief de chaque séance', `${brand.name}, ton assistant au quotidien`, 'Synchro des capteurs', 'P³, l\'indice de forme du jour'],
+    k: brand.name, tag: 'Inclus', c: 'var(--color-accent)', sig: 'Your training.',
+    d: 'Ton copilote d\'entraînement au quotidien.',
+    items: ['Planification personnalisée', 'Séances structurées par blocs', 'Briefs et bilans de séance', 'Journal d\'entraînement et sensations', 'Synchronisation des capteurs', 'P³, indice de forme', 'Assistant intelligent'],
   },
   {
-    k: 'Performance', tag: 'Option incluse', c: 'var(--color-perf)',
-    d: 'Pour mesurer tes progrès et savoir si tu tiens le cap.',
-    items: ['Charge hybride et rendement', 'Synthèses de semaine', 'Progression', 'Road map mois par mois : objectif et projection'],
+    k: 'Performance', tag: 'Module optionnel', c: 'var(--color-perf)', sig: 'Your progress.',
+    d: 'Comprends ta progression et affine ton entraînement.',
+    items: ['Charge hybride et rendement', 'Planifié vs réalisé', 'Analyse approfondie des performances', 'Synthèses hebdomadaires', 'Road map et projections', 'Bilans de cycles de 8 et 16 semaines'],
   },
   {
-    k: 'Corps & mental', tag: 'Option incluse', c: 'var(--color-percep)',
-    d: 'Tout ce qui se passe hors séance et qui joue sur tes progrès.',
-    items: ['Composition corporelle (balance connectée)', 'Prises de sang : la photo du bilan, suivie dans le temps', 'Soins : kiné, ostéo, chiro', 'Alimentation, en une phrase ou une photo', 'Moral, stress, motivation'],
+    k: 'Bio', tag: 'Module optionnel', c: 'var(--color-percep)', sig: 'Your body.',
+    d: 'Tout ce qui influence ton équilibre, au-delà de tes entraînements.',
+    items: ['Physiologie et récupération', 'Composition corporelle', 'Suivi des bilans biologiques', 'Historique des soins', 'Alimentation', 'Stress, mental et motivation'],
   },
   {
-    k: 'Coaching humain', tag: 'Premium', c: 'var(--color-gold)',
-    d: `${founder.firstName} en personne, en plus de l'app.`,
-    items: [`Suivi par ${founder.firstName} en personne`, 'Échanges réguliers sur ton plan', 'Places limitées'],
+    k: 'Human Support', tag: 'Inclus', c: 'var(--color-gold)', sig: 'Your connection.',
+    d: 'Une vraie personne relit ta programmation et en parle avec toi.',
+    items: ['Relecture de ton plan d\'entraînement', 'Échanges pour en discuter ensemble', 'Regard humain sur ta progression', 'Sans supplément'],
   },
 ];
 ---
 <section id="modules" class="border-t border-sep py-20 md:py-28">
   <div class="wrap">
-    <SectionHeader eyebrow="Les modules" title="Un socle, et tu actives ce dont tu as besoin." lead="Pensé pour les masters : récupération, tendons et soins comptent autant que tes séances." />
+    <SectionHeader eyebrow="The ecosystem" title="Ton entraînement. Ton univers." lead="Une intelligence commune. Des modules adaptés à tes ambitions." />
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {mods.map((m) => (
         <article class="card reveal flex flex-col p-6">
@@ -35,14 +36,19 @@ const mods = [
             <span class="h-2 w-10 shrink-0 rounded-full" style={`background:${m.c}`}></span>
             <span class="pill text-[11px]">{m.tag}</span>
           </div>
-          <h3 class="mt-5 text-2xl font-extrabold">{m.k}</h3>
-          <p class="mt-2 leading-relaxed text-fg/90">{m.d}</p>
+          <h3 class={`mt-5 text-2xl font-extrabold ${m.k === brand.name ? 'wordmark' : ''}`}>{m.k}</h3>
+          <p class="mt-1 text-sm font-semibold" style={`color:${m.c}`}>{m.sig}</p>
+          <p class="mt-3 leading-relaxed text-fg/90">{m.d}</p>
           <ul class="mt-4 grid gap-2.5 border-t border-sep pt-4 text-[15px] text-muted">
             {m.items.map((i) => <li class="flex gap-2"><span style={`color:${m.c}`}>•</span>{i}</li>)}
           </ul>
         </article>
       ))}
     </div>
-    <p class="reveal mt-6 text-sm text-muted">Forfaits annoncés à l'ouverture.</p>
+    <div class="reveal mt-12 text-center">
+      <p class="font-display text-[clamp(1.6rem,6vw,2.4rem)] font-extrabold leading-tight tracking-tight">One life. One body. One mate.</p>
+      <p class="mt-3 text-muted">Quatre univers, une seule identité.</p>
+      <p class="mt-1 text-sm text-muted">Modules activables. Forfaits annoncés à l'ouverture.</p>
+    </div>
   </div>
 </section>

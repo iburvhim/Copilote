@@ -12,7 +12,7 @@ Le site a un seul objectif pour l'instant : **remplir une liste d'attente de tes
 
 - urmate. est un **copilote**, un **assistant**. C'est toi qui pilotes : il lit, propose, ajuste ; tu valides, refuses ou annules.
 - urmate. n'est **ni un coach, ni un pote, ni un médecin, ni un professionnel de santé**. Le site le dit clairement (bloc « Ce qu'urmate. ne fait pas », FAQ, pied de page).
-- Vocabulaire : pour parler de l'app, écrire « copilote » ou « assistant ». Jamais « coach » ni « mate » comme nom commun (le nom de marque urmate. reste). Seule exception : l'offre « Coaching humain » (suivi par Brama en personne).
+- Vocabulaire : pour parler de l'app, écrire « copilote » ou « assistant ». Jamais « coach » ni « mate » comme nom commun (le nom de marque urmate. reste). Exception assumée : la phrase de marque « One life. One body. One mate. » (jeu de mots avec urmate.), sous les modules.
 
 ## 3. Fondateur
 
@@ -55,14 +55,17 @@ Jusqu'où urmate. intervient dans tes séances, du moins au plus présent (noms 
 
 Présents dans une section dédiée (« Trois formats »), la FAQ (« Je dois suivre urmate. à la lettre ? ») et le formulaire (« Quel format te tente ? »). Ne pas écrire « aveuglément ».
 
-## 7. Modules (l'app fonctionne par options)
+## 7. The ecosystem (architecture des modules, validée le 28/11/2026)
 
-Un socle et des modules activables. Pas de prix pour l'instant (« forfaits annoncés à l'ouverture »). Étiquettes : Socle « Inclus », Performance et Corps & mental « Option incluse », Coaching humain « Premium ». Chaque carte a une phrase qui dit à quoi sert le module.
+urmate. est le produit principal ; les autres univers l'enrichissent selon les besoins. Noms anglais, courts, premium. On parle de **modules activables**, pas de modules payants. Pas de prix (« forfaits annoncés à l'ouverture »). Section du site : sur-titre « The ecosystem », titre « Ton entraînement. Ton univers. », phrase « Une intelligence commune. Des modules adaptés à tes ambitions. »
 
-- **Socle** : plan et séances, brief de chaque séance, urmate. ton assistant au quotidien, synchro des capteurs, P³.
-- **Performance** : charge et rendement, synthèses de semaine, progression, road map mois par mois (objectif et projection).
-- **Corps & mental** (onglet « Biologie » dans l'app) : tout ce qui se passe hors séance et joue sur les progrès. Composition corporelle (balance connectée), prises de sang (photo du bilan, suivie dans le temps, sans diagnostic), soins (kiné, ostéo, chiro), alimentation (optionnelle, une phrase ou une photo), moral, stress, motivation. Ne pas l'appeler « Santé » (urmate. n'est pas un médecin).
-- **Coaching humain** : suivi par Brama en personne (offre premium, places limitées).
+- **urmate.** · Inclus · « Your training. » · Ton copilote d'entraînement au quotidien : planification personnalisée, séances structurées par blocs, briefs et bilans de séance, journal d'entraînement et sensations, synchronisation des capteurs, P³ (indice de forme), assistant intelligent.
+- **Performance** · Module optionnel · « Your progress. » · Comprends ta progression et affine ton entraînement : charge hybride et rendement, planifié vs réalisé, analyse approfondie des performances, synthèses hebdomadaires, road map et projections, bilans de cycles de 8 et 16 semaines.
+- **Bio** · Module optionnel · « Your body. » · Tout ce qui influence ton équilibre, au-delà de tes entraînements : physiologie et récupération, composition corporelle, suivi des bilans biologiques, historique des soins, alimentation, stress, mental et motivation. (Onglet encore appelé « Biologie » dans la bêta.)
+- **Human Support** · Inclus · « Your connection. » · Une vraie personne relit ta programmation et en parle avec toi, sans supplément. Ne pas nommer Brama, ne pas écrire « coaching ».
+- Phrase de fin : « One life. One body. One mate. », puis « Quatre univers, une seule identité. »
+- La répartition des fonctions entre modules reste à valider (par exemple les bilans de 8 et 16 semaines).
+- **Vigilance réglementaire** : si Human Support comprend un accompagnement sportif rémunéré, vérifier le cadre français (carte professionnelle d'éducateur sportif, Code du sport) ; le nom ne change pas la nature juridique. Pour Bio : données de santé et lecture des bilans sanguins sans interprétation médicale.
 
 ## 8. Structure du site (une seule page, défilement)
 
@@ -74,10 +77,10 @@ Un socle et des modules activables. Pas de prix pour l'instant (« forfaits anno
 6. **La charge hybride** : cœur et mécanique, échelle en 5 couleurs.
 7. **Un copilote qui agit** : conversation fictive (présentée comme une illustration) où il propose de déplacer une séance et l'utilisateur valide.
 8. **Ce qu'urmate. ne fait pas** : ni médecin, ni coach, ni professionnel de santé.
-9. **Modules** : les 4 cartes.
+9. **The ecosystem** : les 4 cartes (urmate., Performance, Bio, Human Support) et la phrase « One life. One body. One mate. ».
 10. **Compatible avec** : COROS, Ultrahuman, Stryd, Strava, Technogym, en texte simple (pas de logos sans autorisation).
 11. **L'histoire de Brama** : texte à la première personne et photo (à fournir).
-12. **FAQ** : montres et capteurs, prix (annoncé à l'ouverture), données (hébergées en Europe, jamais revendues), remplace un coach ou un médecin ? (non), pas expert ?, quand ça ouvre.
+12. **FAQ** : montres et capteurs, prix (urmate. et Human Support inclus, Performance et Bio activables, forfaits annoncés à l'ouverture), données (hébergées en Europe, jamais revendues), remplace un coach ou un médecin ? (non), pas expert ?, quand ça ouvre.
 13. **Liste d'attente** : prénom, email, âge en tranche, sports, capteurs, objectif principal, consentement RGPD obligatoire, message de confirmation.
 14. **Pied de page** : mentions légales, confidentialité, Instagram @bramajallow, mention « ne remplace ni un médecin, ni un coach, ni un professionnel de santé ».
 
