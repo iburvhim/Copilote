@@ -28,7 +28,8 @@ Le plan (`RETRO` dans la bêta) devient propre à chaque utilisateur : enregistr
 
 1. Vercel → Storage → la base Supabase du compte → **Connect Project** → `urmate-app` (toutes les variables `SUPABASE_*`, `NEXT_PUBLIC_SUPABASE_*` et `POSTGRES_*` sont ajoutées d'office). Les tables se créent seules à chaque déploiement (`scripts/migrate.mjs`, tables préfixées `um_` pour cohabiter avec une autre app sur la même base).
 2. (Sans l'intégration Vercel : créer un projet Supabase en région Frankfurt et lancer `supabase/schema.sql` dans le SQL Editor.)
-3. Authentication → URL Configuration : *Site URL* = l'adresse Vercel (ex. `https://urmate.vercel.app`), et ajouter `https://<adresse>/auth/callback` dans *Redirect URLs*.
+3. Connexion : e-mail + mot de passe, créés par l'app elle-même (`/api/signup`), sans e-mail de confirmation : aucun réglage Supabase n'est nécessaire. Le lien magique reste possible plus tard si on configure les adresses ci-dessous.
+4. (Facultatif) Authentication → URL Configuration : *Site URL* = l'adresse Vercel (ex. `https://urmate.vercel.app`), et ajouter `https://<adresse>/auth/callback` dans *Redirect URLs*.
 4. Authentication → Emails → modèle « Magic Link » : ajouter `{{ .Token }}` pour que le code s'affiche aussi (utile sur iPhone quand l'app est installée sur l'écran d'accueil).
 5. Project Settings → API : noter l'URL, la clé `anon` et la clé `service_role`.
 

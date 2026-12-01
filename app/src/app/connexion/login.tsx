@@ -3,62 +3,57 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabaseBrowser } from "@/lib/browser";
 
+type Mode = "login" | "signup";
+
 export default function Login() {
   const params = useSearchParams();
   const suite = params.get("suite") || "/";
+  const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [step, setStep] = useState<"email" | "code">("email");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(params.get("erreur"));
 
-  async function send(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const redirect = `${location.origin}/auth/callback?suite=${encodeURIComponent(suite)}`;
-    const { error } = await supabaseBrowser().auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirect } });
+    const mail = email.trim().toLowerCase();
+    if (mode === "signup") {
+      const r = await fetch("/api/signup", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: mail, password }) });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        setBusy(false);
+        if (j.code === "exists") setMode("login");
+        return setMsg(j.message || "Création impossible.");
+      }
+    }
+    const { error } = await supabaseBrowser().auth.signInWithPassword({ email: mail, password });
     setBusy(false);
-    if (error) return setMsg("Envoi impossible. Vérifie l'adresse et réessaie dans une minute.");
-    setStep("code");
-  }
-
-  async function verify(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setMsg(null);
-    const { error } = await supabaseBrowser().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
-    setBusy(false);
-    if (error) return setMsg("Code incorrect ou expiré.");
+    if (error) return setMsg("E-mail ou mot de passe incorrect.");
     location.href = suite;
   }
 
-  if (step === "code") {
-    return (
-      <form className="card" onSubmit={verify}>
-        <h2>Regarde tes e-mails</h2>
-        <p className="muted small">
-          On vient d&apos;envoyer un lien à <b>{email}</b>. Touche-le, ou tape ici le code reçu.
-        </p>
-        <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Code reçu par e-mail" />
-        <button className="btn" disabled={busy || code.trim().length < 6}>
-          {busy ? "Vérification…" : "Entrer"}
-        </button>
-        <button type="button" className="btn ghost" onClick={() => setStep("email")}>
-          Changer d&apos;adresse
-        </button>
-        {msg && <p className="err-msg">{msg}</p>}
-      </form>
-    );
-  }
-
   return (
-    <form className="card" onSubmit={send}>
-      <h2>Connexion</h2>
-      <p className="muted small">Ton adresse e-mail suffit. Pas de mot de passe.</p>
+    <form className="card" onSubmit={submit}>
+      <h2>{mode === "login" ? "Connexion" : "Créer ton compte"}</h2>
+      <p className="muted small">{mode === "login" ? "Content de te revoir." : "Ton e-mail et un mot de passe de 8 caractères minimum."}</p>
       <input type="email" required autoComplete="email" placeholder="toi@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Adresse e-mail" />
-      <button className="btn" disabled={busy || !email.includes("@")}>
-        {busy ? "Envoi…" : "Recevoir mon lien"}
+      <input
+        type="password"
+        required
+        minLength={8}
+        autoComplete={mode === "login" ? "current-password" : "new-password"}
+        placeholder="Mot de passe"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        aria-label="Mot de passe"
+      />
+      <button className="btn" disabled={busy || !email.includes("@") || password.length < 8}>
+        {busy ? "Un instant…" : mode === "login" ? "Entrer" : "Créer mon compte"}
+      </button>
+      <button type="button" className="btn ghost" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMsg(null); }}>
+        {mode === "login" ? "Pas encore de compte ? Créer un compte" : "J'ai déjà un compte"}
       </button>
       {msg && <p className="err-msg">{msg}</p>}
     </form>

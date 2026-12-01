@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Chemins accessibles sans être connecté.
-const PUBLIC = [/^\/connexion$/, /^\/auth\//, /^\/api\/claude\//, /^\/manifest\.webmanifest$/, /^\/icon/, /^\/apple-touch-icon/, /^\/favicon/];
+const PUBLIC = [/^\/connexion$/, /^\/api\/signup$/, /^\/auth\//, /^\/api\/claude\//, /^\/manifest\.webmanifest$/, /^\/icon/, /^\/apple-touch-icon/, /^\/favicon/];
 
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });
