@@ -36,5 +36,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|urmate-shim\\.js|robots\\.txt).*)"],
+  matcher: ["/((?!_next/static|_next/image|urmate-shim\\.js|qs\\.css|qs\\.js|um-bundle\\.js|robots\\.txt).*)"],
 };
