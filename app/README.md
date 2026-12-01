@@ -26,8 +26,8 @@ Le plan (`RETRO` dans la bêta) devient propre à chaque utilisateur : enregistr
 
 ### 1. Supabase (base, comptes, fichiers)
 
-1. Créer un projet sur supabase.com, **région Frankfurt (eu-central-1)**.
-2. SQL Editor → coller `supabase/schema.sql` → Run.
+1. Vercel → Storage → la base Supabase du compte → **Connect Project** → `urmate-app` (toutes les variables `SUPABASE_*`, `NEXT_PUBLIC_SUPABASE_*` et `POSTGRES_*` sont ajoutées d'office). Les tables se créent seules à chaque déploiement (`scripts/migrate.mjs`, tables préfixées `um_` pour cohabiter avec une autre app sur la même base).
+2. (Sans l'intégration Vercel : créer un projet Supabase en région Frankfurt et lancer `supabase/schema.sql` dans le SQL Editor.)
 3. Authentication → URL Configuration : *Site URL* = l'adresse Vercel (ex. `https://urmate.vercel.app`), et ajouter `https://<adresse>/auth/callback` dans *Redirect URLs*.
 4. Authentication → Emails → modèle « Magic Link » : ajouter `{{ .Token }}` pour que le code s'affiche aussi (utile sur iPhone quand l'app est installée sur l'écran d'accueil).
 5. Project Settings → API : noter l'URL, la clé `anon` et la clé `service_role`.
@@ -41,7 +41,7 @@ Projet relié au dépôt GitHub, **Root Directory = `app`**. Variables d'environ
 | `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | clé `anon` |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé `service_role` (secrète) |
-| `ANTHROPIC_API_KEY` | clé API Anthropic (secrète) |
+| `ANTHROPIC_API_KEY` | facultatif : sans elle, l'IA passe par la passerelle IA de Vercel (AI Gateway, facturée sur le compte Vercel), sans clé à gérer |
 | `URMATE_OWNER_EMAIL` | e-mail de Brama : son compte retrouve le plan de céro⁺ |
 | `URMATE_MCP_ULTRAHUMAN`, `URMATE_MCP_STRYD`, `URMATE_MCP_TECHNOGYM` | adresses des serveurs MCP de ces marques (facultatif : chacun peut aussi la coller dans Mes accès) |
 

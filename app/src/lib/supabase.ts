@@ -60,7 +60,7 @@ export function fail(code: string, message: string, status = 400): Response {
 /** Journal technique : jamais le contenu des données de santé. */
 export async function logEvent(userId: string | null, kind: string, ms: number, ok: boolean, detail?: Record<string, unknown>) {
   try {
-    await supabaseAdmin().from("logs").insert({ user_id: userId, kind, ms, ok, detail: detail ?? null });
+    await supabaseAdmin().from("um_logs").insert({ user_id: userId, kind, ms, ok, detail: detail ?? null });
   } catch {
     /* le journal ne doit jamais casser l'app */
   }

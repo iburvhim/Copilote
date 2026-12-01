@@ -52,13 +52,13 @@ type Row = {
 };
 
 export async function getRow(userId: string, server: string): Promise<Row | null> {
-  const { data } = await supabaseAdmin().from("connections").select("*").eq("user_id", userId).eq("server", server).maybeSingle();
+  const { data } = await supabaseAdmin().from("um_connections").select("*").eq("user_id", userId).eq("server", server).maybeSingle();
   return (data as Row) ?? null;
 }
 
 async function patchRow(userId: string, server: string, patch: Partial<Row>) {
   const { error } = await supabaseAdmin()
-    .from("connections")
+    .from("um_connections")
     .update({ ...patch, updated_at: new Date().toISOString() })
     .eq("user_id", userId)
     .eq("server", server);
@@ -66,12 +66,12 @@ async function patchRow(userId: string, server: string, patch: Partial<Row>) {
 }
 
 export async function listRows(userId: string): Promise<Row[]> {
-  const { data } = await supabaseAdmin().from("connections").select("*").eq("user_id", userId);
+  const { data } = await supabaseAdmin().from("um_connections").select("*").eq("user_id", userId);
   return (data as Row[]) ?? [];
 }
 
 export async function removeRow(userId: string, server: string) {
-  await supabaseAdmin().from("connections").delete().eq("user_id", userId).eq("server", server);
+  await supabaseAdmin().from("um_connections").delete().eq("user_id", userId).eq("server", server);
 }
 
 /** Fournisseur OAuth adossé à la table connections (une ligne par utilisateur et par marque). */
@@ -143,7 +143,7 @@ export async function startConnect(userId: string, server: string, url: string, 
   const db = supabaseAdmin();
   const existing = await getRow(userId, server);
   if (!existing || existing.url !== url) {
-    await db.from("connections").upsert({
+    await db.from("um_connections").upsert({
       user_id: userId,
       server,
       url,
@@ -169,7 +169,7 @@ export async function startConnect(userId: string, server: string, url: string, 
 
 /** Retour de la page d'autorisation : échange le code contre des jetons. */
 export async function finishConnect(userId: string, state: string, code: string, origin: string): Promise<string> {
-  const { data } = await supabaseAdmin().from("connections").select("*").eq("user_id", userId).eq("oauth_state", state).maybeSingle();
+  const { data } = await supabaseAdmin().from("um_connections").select("*").eq("user_id", userId).eq("oauth_state", state).maybeSingle();
   const row = data as Row | null;
   if (!row) throw new Error("Demande de connexion introuvable ou expirée.");
   const p = new DbProvider(userId, row.server, origin, row);

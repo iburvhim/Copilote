@@ -14,7 +14,7 @@ export async function GET() {
   const page = 1000;
   for (let from = 0; ; from += page) {
     const { data, error } = await me.sb
-      .from("docs")
+      .from("um_docs")
       .select("coll,id,data")
       .eq("user_id", me.user.id)
       .neq("coll", PLAN_COLL)
@@ -40,19 +40,19 @@ export async function POST(req: Request) {
   const { op, coll, id, data } = body;
   if (!coll || !id || !NAME.test(coll) || id.length > 200 || coll === PLAN_COLL) return fail("invalid_argument", "Collection ou identifiant invalide.");
   if (op === "delete") {
-    const { error } = await me.sb.from("docs").delete().eq("user_id", me.user.id).eq("coll", coll).eq("id", id);
+    const { error } = await me.sb.from("um_docs").delete().eq("user_id", me.user.id).eq("coll", coll).eq("id", id);
     return error ? fail("unavailable", error.message, 503) : json({ ok: true });
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) return fail("invalid_argument", "Le document doit être un objet.");
   if (JSON.stringify(data).length > MAX_DOC) return fail("resource_exhausted", "Document trop volumineux.");
   if (op === "set") {
     const { error } = await me.sb
-      .from("docs")
+      .from("um_docs")
       .upsert({ user_id: me.user.id, coll, id, data, updated_at: new Date().toISOString() });
     return error ? fail("unavailable", error.message, 503) : json({ ok: true });
   }
   if (op === "update") {
-    const { error } = await me.sb.rpc("docs_merge", { p_coll: coll, p_id: id, p_patch: data });
+    const { error } = await me.sb.rpc("um_docs_merge", { p_coll: coll, p_id: id, p_patch: data });
     return error ? fail("unavailable", error.message, 503) : json({ ok: true });
   }
   return fail("invalid_argument", "Opération inconnue.");

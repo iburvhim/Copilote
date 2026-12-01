@@ -51,12 +51,12 @@ export function emptyPlan(now = new Date()): Retro {
 }
 
 export async function readPlan(sb: SupabaseClient, userId: string): Promise<Retro | null> {
-  const { data } = await sb.from("docs").select("data").eq("user_id", userId).eq("coll", PLAN_COLL).eq("id", PLAN_ID).maybeSingle();
+  const { data } = await sb.from("um_docs").select("data").eq("user_id", userId).eq("coll", PLAN_COLL).eq("id", PLAN_ID).maybeSingle();
   const parsed = data ? RetroZ.safeParse(data.data) : null;
   return parsed && parsed.success ? parsed.data : null;
 }
 
 export async function writePlan(sb: SupabaseClient, userId: string, plan: Retro) {
-  const { error } = await sb.from("docs").upsert({ user_id: userId, coll: PLAN_COLL, id: PLAN_ID, data: plan, updated_at: new Date().toISOString() });
+  const { error } = await sb.from("um_docs").upsert({ user_id: userId, coll: PLAN_COLL, id: PLAN_ID, data: plan, updated_at: new Date().toISOString() });
   if (error) throw new Error(error.message);
 }

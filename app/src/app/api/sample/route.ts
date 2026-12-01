@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { currentUser, fail, logEvent } from "@/lib/supabase";
 
 // Remplace « sample » (demander à Claude) de la bêta céro⁺ : même entrée, même sortie,
@@ -31,15 +32,24 @@ const SYSTEM =
   "Tu ne poses pas de diagnostic et tu ne donnes pas de conseil médical. Tu n'inventes jamais un chiffre : si une donnée manque, dis-le.";
 const SYSTEM_JSON = " Réponds uniquement avec du JSON valide, sans texte ni balises autour.";
 
-let client: Anthropic | null = null;
-function anthropic() {
-  return (client ??= new Anthropic());
+// Deux voies : la clé API Anthropic si elle est fournie, sinon la passerelle IA de Vercel
+// (AI Gateway), authentifiée par le jeton OIDC du déploiement : aucune clé à gérer.
+const DIRECT = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+let direct: Anthropic | null = null;
+async function anthropic(): Promise<Anthropic> {
+  if (DIRECT) return (direct ??= new Anthropic());
+  const apiKey = process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken());
+  return new Anthropic({ apiKey, baseURL: "https://ai-gateway.vercel.sh" });
+}
+/** claude-opus-5-5 -> anthropic/claude-opus-5.5 (identifiants de la passerelle). */
+function gatewayModel(m: string): string {
+  return "anthropic/" + m.replace(/-(\d+)-(\d+)$/, "-$1.$2");
 }
 
 export async function POST(req: Request) {
   const me = await currentUser();
   if (!me) return fail("session_expired", "Connecte-toi.", 401);
-  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+  if (!DIRECT && !process.env.VERCEL && !process.env.AI_GATEWAY_API_KEY) {
     return fail("sampling_disabled", "L'IA n'est pas encore configurée sur ce serveur.", 503);
   }
   let body: Body;
@@ -77,17 +87,23 @@ export async function POST(req: Request) {
       // Protocole ligne par ligne : {"d":"…"} pour chaque morceau, puis {"done":true,…} ou {"error":…}.
       const send = (o: unknown) => controller.enqueue(encoder.encode(JSON.stringify(o) + "\n"));
       try {
-        const s = anthropic().beta.messages.stream(
-          {
-            model,
-            max_tokens: 32000,
-            system: SYSTEM + (body.json ? SYSTEM_JSON : ""),
-            messages,
-            output_config: { effort },
-            ...(HAS_FALLBACK.test(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
-          },
-          { signal: req.signal },
-        );
+        const client = await anthropic();
+        const s = DIRECT
+          ? client.beta.messages.stream(
+              {
+                model,
+                max_tokens: 32000,
+                system: SYSTEM + (body.json ? SYSTEM_JSON : ""),
+                messages,
+                output_config: { effort },
+                ...(HAS_FALLBACK.test(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+              },
+              { signal: req.signal },
+            )
+          : client.beta.messages.stream(
+              { model: gatewayModel(model), max_tokens: 32000, system: SYSTEM + (body.json ? SYSTEM_JSON : ""), messages },
+              { signal: req.signal },
+            );
         s.on("text", (delta) => send({ d: delta }));
         const final = await s.finalMessage();
         if (final.stop_reason === "refusal") {

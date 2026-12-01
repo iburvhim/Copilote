@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   if (!me) redirect("/connexion?suite=/connexions");
   const sp = await searchParams;
   const rows = await listRows(me.user.id);
-  const { data: link } = await supabaseAdmin().from("claude_links").select("created_at,last_used").eq("user_id", me.user.id).maybeSingle();
+  const { data: link } = await supabaseAdmin().from("um_claude_links").select("created_at,last_used").eq("user_id", me.user.id).maybeSingle();
   const connectors = CONNECTORS.map((c) => {
     const r = rows.find((x) => x.server === c.key);
     return { key: c.key, label: c.label, what: c.what, url: r?.url ?? defaultUrl(c) ?? "", connected: !!r?.tokens };

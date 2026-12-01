@@ -9,8 +9,8 @@ export default function Page() {
       <div className="card">
         <h2>Encore une étape</h2>
         <p className="muted small">
-          L&apos;app est en ligne, mais la base de données n&apos;est pas encore reliée. Ajoute les variables Supabase dans Vercel
-          (voir <code>app/README.md</code>), puis redéploie.
+          L&apos;app est en ligne, mais la base de données n&apos;est pas encore reliée. Dans Vercel : Storage, base Supabase,
+          Connect Project, choisir urmate-app, puis redéployer.
         </p>
       </div>
     </main>

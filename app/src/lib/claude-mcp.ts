@@ -15,8 +15,8 @@ export async function createLink(userId: string): Promise<string> {
   const token = randomBytes(32).toString("base64url");
   const db = supabaseAdmin();
   // un seul lien actif par utilisateur : en créer un nouveau révoque l'ancien
-  await db.from("claude_links").delete().eq("user_id", userId);
-  const { error } = await db.from("claude_links").insert({ token_hash: hashToken(token), user_id: userId });
+  await db.from("um_claude_links").delete().eq("user_id", userId);
+  const { error } = await db.from("um_claude_links").insert({ token_hash: hashToken(token), user_id: userId });
   if (error) throw new Error(error.message);
   return token;
 }
@@ -24,9 +24,9 @@ export async function createLink(userId: string): Promise<string> {
 export async function userForToken(token: string): Promise<{ id: string; email: string | null } | null> {
   if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) return null;
   const db = supabaseAdmin();
-  const { data } = await db.from("claude_links").select("user_id").eq("token_hash", hashToken(token)).maybeSingle();
+  const { data } = await db.from("um_claude_links").select("user_id").eq("token_hash", hashToken(token)).maybeSingle();
   if (!data) return null;
-  void db.from("claude_links").update({ last_used: new Date().toISOString() }).eq("token_hash", hashToken(token));
+  void db.from("um_claude_links").update({ last_used: new Date().toISOString() }).eq("token_hash", hashToken(token));
   const { data: u } = await db.auth.admin.getUserById(data.user_id);
   return { id: data.user_id, email: u.user?.email ?? null };
 }
@@ -67,7 +67,7 @@ export function buildServer(user: { id: string; email: string | null }) {
       const { plan } = await planFor(db, user);
       const at = locate(plan, day);
       const week = at ? plan.weeks[at.w] : null;
-      const { data } = await db.from("docs").select("coll,id,data").eq("user_id", user.id).neq("coll", PLAN_COLL).like("id", `${day}%`);
+      const { data } = await db.from("um_docs").select("coll,id,data").eq("user_id", user.id).neq("coll", PLAN_COLL).like("id", `${day}%`);
       const notes: Record<string, Record<string, unknown>> = {};
       for (const r of data ?? []) (notes[r.coll] ??= {})[r.id] = r.data;
       return text({
@@ -128,7 +128,7 @@ export function buildServer(user: { id: string; email: string | null }) {
       const before = plan.weeks[at.w].d[at.d];
       plan.weeks[at.w].d[at.d] = DayZ.parse({ ...before, t: texte, y: type, k: cle === undefined ? before.k : cle ? 1 : 0 });
       await writePlan(db, user.id, plan);
-      await db.from("docs").upsert({
+      await db.from("um_docs").upsert({
         user_id: user.id,
         coll: "journal",
         id: `${date}-claude-${Date.now()}`,
@@ -162,7 +162,7 @@ export function buildServer(user: { id: string; email: string | null }) {
       annotations: { readOnlyHint: true },
     },
     async () => {
-      const { data } = await db.from("docs").select("coll,updated_at").eq("user_id", user.id).neq("coll", PLAN_COLL).limit(20000);
+      const { data } = await db.from("um_docs").select("coll,updated_at").eq("user_id", user.id).neq("coll", PLAN_COLL).limit(20000);
       const out: Record<string, { n: number; derniere_maj: string }> = {};
       for (const r of data ?? []) {
         const c = (out[r.coll] ??= { n: 0, derniere_maj: r.updated_at });
@@ -187,7 +187,7 @@ export function buildServer(user: { id: string; email: string | null }) {
       annotations: { readOnlyHint: true },
     },
     async ({ collection, id, depuis, limite }) => {
-      let q = db.from("docs").select("id,data,updated_at").eq("user_id", user.id).eq("coll", collection);
+      let q = db.from("um_docs").select("id,data,updated_at").eq("user_id", user.id).eq("coll", collection);
       if (collection === PLAN_COLL) return err("Utilise l'outil plan.");
       if (id) q = q.eq("id", id);
       if (depuis) q = q.gte("id", depuis);
@@ -215,10 +215,10 @@ export function buildServer(user: { id: string; email: string | null }) {
       if (JSON.stringify(donnees).length > 200_000) return err("Données trop volumineuses.");
       let data = donnees;
       if (mode !== "remplacer") {
-        const { data: cur } = await db.from("docs").select("data").eq("user_id", user.id).eq("coll", collection).eq("id", id).maybeSingle();
+        const { data: cur } = await db.from("um_docs").select("data").eq("user_id", user.id).eq("coll", collection).eq("id", id).maybeSingle();
         data = { ...((cur?.data as Record<string, unknown>) ?? {}), ...donnees };
       }
-      const { error } = await db.from("docs").upsert({ user_id: user.id, coll: collection, id, data, updated_at: new Date().toISOString() });
+      const { error } = await db.from("um_docs").upsert({ user_id: user.id, coll: collection, id, data, updated_at: new Date().toISOString() });
       if (error) return err(error.message);
       return text({ ok: true, collection, id });
     },
