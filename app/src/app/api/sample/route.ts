@@ -1,0 +1,112 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { currentUser, fail, logEvent } from "@/lib/supabase";
+
+// Remplace « sample » (demander à Claude) de la bêta céro⁺ : même entrée, même sortie,
+// mais l'appel part du serveur avec la clé API d'urmate., jamais exposée au navigateur.
+
+export const maxDuration = 300;
+
+type Tier = "quick" | "default" | "complex";
+type Img = { media_type: "image/jpeg" | "image/png" | "image/gif" | "image/webp"; data: string };
+type Body = {
+  input: string | { role: "user" | "assistant"; content: string }[];
+  images?: Img[];
+  modelTier?: Tier | "inherit";
+  model?: string;
+  effort?: "low" | "medium" | "high";
+  json?: boolean;
+};
+
+const MODELS: Record<Tier, string> = {
+  quick: process.env.URMATE_MODEL_QUICK || "claude-haiku-5-5",
+  default: process.env.URMATE_MODEL || "claude-opus-5-5",
+  complex: process.env.URMATE_MODEL_COMPLEX || process.env.URMATE_MODEL || "claude-opus-5-5",
+};
+const EFFORT: Record<Tier, "low" | "medium" | "high"> = { quick: "low", default: "medium", complex: "high" };
+// Les modèles qui acceptent le repli automatique côté serveur en cas de refus.
+const HAS_FALLBACK = /^claude-(opus-5|opus-5-5|sonnet-5-5|fable-5)/;
+
+const SYSTEM =
+  "Tu réponds dans l'app urmate., partenaire d'entraînement. Français, tutoiement, phrases courtes, jamais de tiret cadratin, jamais le mot « coach ». " +
+  "Tu ne poses pas de diagnostic et tu ne donnes pas de conseil médical. Tu n'inventes jamais un chiffre : si une donnée manque, dis-le.";
+const SYSTEM_JSON = " Réponds uniquement avec du JSON valide, sans texte ni balises autour.";
+
+let client: Anthropic | null = null;
+function anthropic() {
+  return (client ??= new Anthropic());
+}
+
+export async function POST(req: Request) {
+  const me = await currentUser();
+  if (!me) return fail("session_expired", "Connecte-toi.", 401);
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+    return fail("sampling_disabled", "L'IA n'est pas encore configurée sur ce serveur.", 503);
+  }
+  let body: Body;
+  try {
+    body = await req.json();
+  } catch {
+    return fail("invalid_request", "Corps JSON invalide.");
+  }
+  const tier: Tier = body.modelTier === "quick" || body.modelTier === "complex" ? body.modelTier : "default";
+  const model = body.model && /^claude-[a-z0-9-]+$/.test(body.model) ? body.model : MODELS[tier];
+  const effort = body.effort ?? EFFORT[tier];
+
+  const raw = typeof body.input === "string" ? [{ role: "user" as const, content: body.input }] : body.input;
+  if (!Array.isArray(raw) || !raw.length || raw[raw.length - 1].role !== "user") {
+    return fail("invalid_request", "La conversation doit se terminer par un message de l'utilisateur.");
+  }
+  const images = (body.images ?? []).slice(0, 20);
+  const messages: Anthropic.Beta.Messages.BetaMessageParam[] = raw.map((m, i) => {
+    if (i === raw.length - 1 && images.length) {
+      return {
+        role: "user",
+        content: [
+          ...images.map((im) => ({ type: "image" as const, source: { type: "base64" as const, media_type: im.media_type, data: im.data } })),
+          { type: "text" as const, text: m.content },
+        ],
+      };
+    }
+    return { role: m.role, content: String(m.content ?? "") };
+  });
+
+  const started = Date.now();
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      // Protocole ligne par ligne : {"d":"…"} pour chaque morceau, puis {"done":true,…} ou {"error":…}.
+      const send = (o: unknown) => controller.enqueue(encoder.encode(JSON.stringify(o) + "\n"));
+      try {
+        const s = anthropic().beta.messages.stream(
+          {
+            model,
+            max_tokens: 32000,
+            system: SYSTEM + (body.json ? SYSTEM_JSON : ""),
+            messages,
+            output_config: { effort },
+            ...(HAS_FALLBACK.test(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+          },
+          { signal: req.signal },
+        );
+        s.on("text", (delta) => send({ d: delta }));
+        const final = await s.finalMessage();
+        if (final.stop_reason === "refusal") {
+          send({ error: { code: "refused", message: "urmate. ne peut pas répondre à cette demande." } });
+        } else {
+          send({ done: true, truncated: final.stop_reason === "max_tokens", model: final.model, tier });
+        }
+        void logEvent(me.user.id, "ia", Date.now() - started, final.stop_reason !== "refusal", { tier, model: final.model, json: !!body.json, images: images.length });
+      } catch (e) {
+        const status = e instanceof Anthropic.APIError ? e.status : undefined;
+        const code = status === 429 ? "rate_limited" : status === 413 ? "prompt_too_large" : req.signal.aborted ? "cancelled" : "upstream_error";
+        send({ error: { code, message: e instanceof Error ? e.message : "Erreur IA." } });
+        void logEvent(me.user.id, "ia", Date.now() - started, false, { tier, code, status });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" },
+  });
+}

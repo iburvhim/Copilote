@@ -3,7 +3,7 @@
 Ce dépôt contient deux projets distincts. Chacun a son propre brief `CLAUDE.md`, lu automatiquement quand Claude Code travaille dans son dossier.
 
 - **`site/`** : le site vitrine (Astro + Tailwind). Objectif unique : remplir la liste d'attente de la bêta privée. Brief : `site/CLAUDE.md`. Commandes à lancer depuis `site/` (`npm install`, `npm run dev`, `npm run build`, `npm run check:text`).
-- **`app/`** : l'app urmate. multi-utilisateurs (Next.js + Supabase + API Anthropic), à construire en reprenant la bêta actuelle (artefact Claude « urmate. bêta »). Brief : `app/CLAUDE.md`. Pas encore de code.
+- **`app/`** : l'app urmate. multi-utilisateurs (Next.js + Supabase + API Anthropic), reprend la bêta céro⁺ à l'identique (`app/beta/cero.html` + pont `app/public/urmate-shim.js`). Brief : `app/CLAUDE.md`, mise en ligne : `app/README.md`.
 
 La stratégie (identité, offre, modèle économique, points ouverts) est dans **`STRATEGIE.md`**. Les deux briefs s'y alignent.
 
