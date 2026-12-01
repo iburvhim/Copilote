@@ -1,19 +1,26 @@
 import { NextResponse } from "next/server";
-import { defaultUrl, findConnector, startConnect } from "@/lib/connectors";
+import { allowedUrl, defaultUrl, findConnector, startConnect } from "@/lib/connectors";
+import { safePath } from "@/lib/safe-path";
 import { currentUser, logEvent } from "@/lib/supabase";
 
 // GET /api/connectors/connect?server=COROS[&url=…][&back=/]
 // Envoie l'utilisateur sur la page d'autorisation de la marque (OAuth), avec SES identifiants.
 export async function GET(req: Request) {
   const u = new URL(req.url);
-  const back = safeBack(u.searchParams.get("back"));
+  // Un lien venu d'un autre site ne doit pas pouvoir changer une connexion (CSRF).
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") {
+    return NextResponse.redirect(new URL(`/connexions?erreur=${enc("Lien refusé : ouvre la connexion depuis urmate.")}`, req.url));
+  }
+  const back = safePath(u.searchParams.get("back"), "/connexions");
   const me = await currentUser();
   if (!me) return NextResponse.redirect(new URL("/connexion", req.url));
   const def = findConnector(u.searchParams.get("server") || "");
   if (!def) return NextResponse.redirect(new URL(`/connexions?erreur=${enc("Source inconnue.")}`, req.url));
   const url = (u.searchParams.get("url") || defaultUrl(def) || "").trim();
-  if (!/^https:\/\/[^\s]+$/.test(url)) {
-    return NextResponse.redirect(new URL(`/connexions?adresse=${def.key}`, req.url));
+  if (!url) return NextResponse.redirect(new URL(`/connexions?adresse=${def.key}`, req.url));
+  if (!allowedUrl(def, url)) {
+    return NextResponse.redirect(new URL(`/connexions?adresse=${def.key}&erreur=${enc(`Adresse refusée : elle doit être sur le site de ${def.label}.`)}`, req.url));
   }
   const t = Date.now();
   try {
@@ -32,7 +39,4 @@ export async function GET(req: Request) {
 
 function enc(s: string) {
   return encodeURIComponent(s.slice(0, 300));
-}
-function safeBack(b: string | null) {
-  return b && b.startsWith("/") && !b.startsWith("//") ? b : "/connexions";
 }

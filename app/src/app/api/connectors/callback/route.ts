@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { finishConnect } from "@/lib/connectors";
+import { safePath } from "@/lib/safe-path";
 import { currentUser, logEvent } from "@/lib/supabase";
 
 // Retour de la page d'autorisation de la marque.
 export async function GET(req: NextRequest) {
   const u = new URL(req.url);
-  const back = req.cookies.get("urmate_back")?.value || "/connexions";
+  const back = safePath(req.cookies.get("urmate_back")?.value, "/connexions");
   const sep = back.includes("?") ? "&" : "?";
   const me = await currentUser();
   if (!me) return NextResponse.redirect(new URL("/connexion", req.url));

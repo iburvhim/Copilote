@@ -2,12 +2,13 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabaseBrowser } from "@/lib/browser";
+import { safePath } from "@/lib/safe-path";
 
 type Mode = "login" | "signup";
 
 export default function Login() {
   const params = useSearchParams();
-  const suite = params.get("suite") || "/";
+  const suite = safePath(params.get("suite"));
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

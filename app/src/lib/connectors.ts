@@ -20,14 +20,16 @@ export type ConnectorDef = {
   /** Adresse du serveur MCP officiel ; surchargeable par variable d'environnement. */
   url?: string;
   env: string;
+  /** Domaines de la marque : seules ces adresses sont acceptées (plus celle de la variable d'environnement). */
+  hosts: string[];
 };
 
 export const CONNECTORS: ConnectorDef[] = [
-  { key: "COROS", label: "COROS", what: "montre : sommeil, VFC, charge, séances, plan", url: "https://mcp.coros.com/mcp", env: "URMATE_MCP_COROS" },
-  { key: "ULTRAHUMAN", label: "Ultrahuman", what: "bague : sommeil, VFC, récupération, température", env: "URMATE_MCP_ULTRAHUMAN" },
-  { key: "STRAVA", label: "Strava", what: "séances, records, zones", url: "https://mcp.strava.com/mcp", env: "URMATE_MCP_STRAVA" },
-  { key: "STRYD", label: "Stryd", what: "puissance, tours, foulée", env: "URMATE_MCP_STRYD" },
-  { key: "Technogym", label: "Technogym", what: "séances en salle (mywellness)", env: "URMATE_MCP_TECHNOGYM" },
+  { key: "COROS", label: "COROS", what: "montre : sommeil, VFC, charge, séances, plan", url: "https://mcp.coros.com/mcp", env: "URMATE_MCP_COROS", hosts: ["coros.com"] },
+  { key: "ULTRAHUMAN", label: "Ultrahuman", what: "bague : sommeil, VFC, récupération, température", env: "URMATE_MCP_ULTRAHUMAN", hosts: ["ultrahuman.com"] },
+  { key: "STRAVA", label: "Strava", what: "séances, records, zones", url: "https://mcp.strava.com/mcp", env: "URMATE_MCP_STRAVA", hosts: ["strava.com"] },
+  { key: "STRYD", label: "Stryd", what: "puissance, tours, foulée", env: "URMATE_MCP_STRYD", hosts: ["stryd.com"] },
+  { key: "Technogym", label: "Technogym", what: "séances en salle (mywellness)", env: "URMATE_MCP_TECHNOGYM", hosts: ["technogym.com", "mywellness.com"] },
 ];
 
 export function findConnector(name: string): ConnectorDef | undefined {
@@ -37,6 +39,21 @@ export function findConnector(name: string): ConnectorDef | undefined {
 
 export function defaultUrl(c: ConnectorDef): string | undefined {
   return process.env[c.env] || c.url;
+}
+
+/** Adresse de connecteur acceptée : https, port standard, sans identifiants, sur un domaine de la marque. */
+export function allowedUrl(c: ConnectorDef, raw: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== "https:" || u.port || u.username || u.password) return false;
+  const def = defaultUrl(c);
+  if (def && raw === def) return true;
+  const host = u.hostname.toLowerCase();
+  return c.hosts.some((d) => host === d || host.endsWith("." + d));
 }
 
 type Row = {
@@ -140,6 +157,8 @@ class DbProvider implements OAuthClientProvider {
 
 /** Démarre la connexion : renvoie l'adresse de la page d'autorisation de la marque. */
 export async function startConnect(userId: string, server: string, url: string, origin: string): Promise<{ redirect?: string; connected?: boolean }> {
+  const def = findConnector(server);
+  if (!def || !allowedUrl(def, url)) throw new Error("adresse non reconnue pour cette marque");
   const db = supabaseAdmin();
   const existing = await getRow(userId, server);
   if (!existing || existing.url !== url) {
@@ -193,7 +212,7 @@ async function withClient<T>(userId: string, serverName: string, origin: string,
   const def = findConnector(serverName);
   const key = def?.key ?? serverName;
   const row = await getRow(userId, key);
-  if (!row || !row.tokens) {
+  if (!row || !row.tokens || !def || !allowedUrl(def, row.url)) {
     throw new ConnectorError("server_not_connected", `${def?.label ?? serverName} n'est pas encore connecté.`);
   }
   const provider = new DbProvider(userId, key, origin, row);
