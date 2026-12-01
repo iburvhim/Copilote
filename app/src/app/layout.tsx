@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "urmate.",
   description: "Your ultimate performance companion.",
   manifest: "/manifest.webmanifest",
+  icons: { icon: "/favicon-32.png", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "urmate.", statusBarStyle: "black-translucent" },
 };
 

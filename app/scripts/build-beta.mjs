@@ -22,7 +22,7 @@ function replaceOnce(from, to, label) {
 // 1. pont + données de démarrage, juste après <body>
 replaceOnce(
   "</style></head><body>",
-  `</style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#08080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><!--URMATE_BOOT--><script src="/urmate-shim.js"></script>`,
+  `</style><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#08080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><!--URMATE_BOOT--><script src="/urmate-shim.js"></script>`,
   "en-tête",
 );
 
