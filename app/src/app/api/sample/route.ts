@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getVercelOidcToken } from "@vercel/oidc";
-import { currentUser, fail, logEvent } from "@/lib/supabase";
+import { currentUser, fail, logEvent, supabaseAdmin } from "@/lib/supabase";
 
 // Remplace « sample » (demander à Claude) de la bêta céro⁺ : même entrée, même sortie,
 // mais l'appel part du serveur avec la clé API d'urmate., jamais exposée au navigateur.
@@ -52,10 +52,8 @@ export async function POST(req: Request) {
   if (!DIRECT && !process.env.VERCEL && !process.env.AI_GATEWAY_API_KEY) {
     return fail("sampling_disabled", "L'IA n'est pas encore configurée sur ce serveur.", 503);
   }
-  let body: Body;
-  try {
-    body = await req.json();
-  } catch {
+  const body: Body | null = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") {
     return fail("invalid_request", "Corps JSON invalide.");
   }
   const tier: Tier = body.modelTier === "quick" || body.modelTier === "complex" ? body.modelTier : "default";
@@ -63,8 +61,12 @@ export async function POST(req: Request) {
   const effort = body.effort ?? EFFORT[tier];
 
   const raw = typeof body.input === "string" ? [{ role: "user" as const, content: body.input }] : body.input;
-  if (!Array.isArray(raw) || !raw.length || raw[raw.length - 1].role !== "user") {
+  if (!Array.isArray(raw) || raw.at(-1)?.role !== "user" ||
+      raw.some((m) => !m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string")) {
     return fail("invalid_request", "La conversation doit se terminer par un message de l'utilisateur.");
+  }
+  if (body.images != null && (!Array.isArray(body.images) || body.images.some((im) => !im || typeof im.data !== "string"))) {
+    return fail("invalid_request", "Les pièces jointes sont invalides.");
   }
   const images = (body.images ?? []).slice(0, 20);
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = raw.map((m, i) => {
@@ -79,6 +81,18 @@ export async function POST(req: Request) {
     }
     return { role: m.role, content: String(m.content ?? "") };
   });
+
+  const { data: retryAfter, error: quotaError } = await supabaseAdmin()
+    .rpc("um_consume_ai_quota", { account_id: me.user.id });
+  if (quotaError || typeof retryAfter !== "number" || !Number.isInteger(retryAfter) || retryAfter < 0) {
+    console.warn("Quota IA indisponible", quotaError?.code);
+    return fail("unavailable", "Le quota IA est momentanément indisponible.", 503);
+  }
+  if (retryAfter > 0) {
+    const response = fail("quota_exhausted", "Ton quota IA quotidien est atteint. Réessaie après minuit UTC.", 429);
+    response.headers.set("Retry-After", String(retryAfter));
+    return response;
+  }
 
   const started = Date.now();
   const encoder = new TextEncoder();

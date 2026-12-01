@@ -48,6 +48,11 @@ Projet relié au dépôt GitHub, **Root Directory = `app`**. Variables d'environ
 
 Facultatif : `URMATE_MODEL` (défaut `claude-opus-5-5`), `URMATE_MODEL_QUICK` (défaut `claude-haiku-5-5`, pour les appels marqués « rapides » par la bêta).
 
+`/api/sample` accepte 30 demandes IA par compte et par jour UTC. Une demande
+admise consomme une unité avant l'appel au fournisseur. Au-delà, l'API renvoie
+`429` avec `Retry-After`. Le compteur se crée avec le reste du schéma Supabase
+lors de la compilation Vercel.
+
 ### 3. Domaine
 
 Vercel → Domains → `urmate.fit` (à confirmer), puis mettre à jour les URL dans Supabase (étape 1.3).

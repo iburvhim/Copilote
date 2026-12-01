@@ -74,3 +74,39 @@ alter table public.um_logs enable row level security;
 insert into storage.buckets (id, name, public)
 values ('urmate-assets', 'urmate-assets', false)
 on conflict (id) do nothing;
+
+-- 6. Quota journalier des demandes IA, accessible uniquement au serveur.
+create table if not exists public.um_ai_quota (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  usage_day date not null,
+  requests integer not null
+);
+alter table public.um_ai_quota enable row level security;
+revoke all on public.um_ai_quota from public, anon, authenticated;
+
+-- Return 0 on admission or the number of seconds until the next UTC day.
+create or replace function public.um_consume_ai_quota(account_id uuid)
+returns integer
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  utc_now timestamp := statement_timestamp() at time zone 'UTC';
+  today date := utc_now::date;
+  daily_limit constant integer := 30;
+begin
+  insert into public.um_ai_quota as quota (user_id, usage_day, requests)
+  values (account_id, today, 1)
+  on conflict (user_id) do update
+  set usage_day = excluded.usage_day,
+      requests = case when quota.usage_day < excluded.usage_day then 1 else quota.requests + 1 end
+  where quota.usage_day < excluded.usage_day
+     or (quota.usage_day = excluded.usage_day and quota.requests < daily_limit);
+
+  if found then
+    return 0;
+  end if;
+  return greatest(1, ceil(extract(epoch from ((today + 1)::timestamp - utc_now)))::integer);
+end;
+$$;
+revoke all on function public.um_consume_ai_quota(uuid) from public, anon, authenticated;
+grant execute on function public.um_consume_ai_quota(uuid) to service_role;
