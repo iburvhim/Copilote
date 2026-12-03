@@ -2,7 +2,7 @@
 function addCss(id,t){ if(document.getElementById(id)) return; const e=document.createElement('style'); e.id=id; e.textContent=t; document.head.appendChild(e); }
 const hasTheme=!!document.getElementById('um-theme');
 addCss('um-pgx-fix',"html:has(body.tab-pgx){height:100%;overflow:hidden!important;touch-action:auto!important}body.tab-pgx{position:fixed!important;inset:0!important;width:100%;overflow:hidden!important}body.tab-pgx,body.tab-pgx *{touch-action:auto!important}body.tab-pgx .pgx-v{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:none!important}");
-addCss('umd-css',"\nbody.umd-on #view>*:not(.umd){display:none!important}body.umd-on #status{display:none!important}\nhtml:has(body.umd-on){overflow:hidden!important;height:100%}body.umd-on{overflow:hidden!important;overscroll-behavior:none}body.umd-on .wrap{padding-bottom:0!important}\n.umd{display:flex;flex-direction:column;gap:7px;padding:0;box-sizing:border-box;height:calc(100dvh - var(--umdTop,170px) - var(--umdBot,90px));overflow:hidden;touch-action:none}\n.umd-eb{font:700 .58rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7c7d84}\n.umd-top{display:flex;align-items:center;gap:12px;flex:none}\n.umd-big{font:800 2.6rem/1 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}\n.umd-ph{flex:1;min-width:0;font:500 .8rem/1.35 Inter,sans-serif;color:#9a9ba2}.umd-ph .umd-eb{display:block;margin-bottom:2px}\n.umd-c{background:#141416;border-radius:16px;padding:10px 12px;flex:none}\n.umd-s{display:flex;align-items:center;gap:10px}.umd-bar{width:4px;align-self:stretch;border-radius:3px;flex:none}\n.umd-s>div:nth-child(2){flex:1;min-width:0}.umd-l{display:block;font:500 .66rem Inter,sans-serif;color:#7c7d84}\n.umd-t{display:block;font:750 .98rem/1.2 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.umd-sr{text-align:right;font:500 .66rem/1.5 Inter,sans-serif;color:#7c7d84;flex:none}\n.umd-s.done{background:rgba(54,226,138,.1)}.umd-s.done .umd-l{color:var(--accent,#36e28a)}.umd-s.half .umd-l{color:#f5c542}\n.umd-rd{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 6px 8px}\n.umd-rd .umd-eb{padding-left:6px}.umd-rd>div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.umd-rd svg{width:100%;height:100%;max-height:100%}\n.umd-rd p{margin:0;text-align:center;font-size:.68rem;color:#9a9ba2;flex:none}\n.umd-ph3{display:flex;justify-content:space-between;align-items:baseline}.umd-ph3 b{font:800 1.25rem \"Inter Tight\",Inter,sans-serif;letter-spacing:-.02em}.umd-ph3 b small{font:500 .64rem Inter,sans-serif;color:#7c7d84;margin-left:4px;letter-spacing:0}.umd-ph3 em{font-style:normal;font:600 .66rem Inter,sans-serif}\n.umd-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:50px;margin-top:4px}\n.umd-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%}.umd-bars span{font:600 .56rem Inter,sans-serif;color:#7c7d84}.umd-bars i{display:block;width:100%;border-radius:4px;background:#26272c;min-height:3px}\n.umd-bars .t span{color:var(--accent,#36e28a)}.umd-bars .t i{background:var(--accent,#36e28a)}\n.umd-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:3px;font:600 .56rem Inter,sans-serif;color:#55565c;text-align:center}.umd-days .t{color:#f2f2f4}\n.umd-ln{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.74rem;padding:8px 12px}.umd-ln b{font:700 .86rem \"Inter Tight\",Inter,sans-serif}.umd-ln small{color:#7c7d84;font-size:.66rem;text-align:right;line-height:1.35}\nnav.tabs{display:flex!important;flex-wrap:nowrap!important}\nnav.tabs>button{flex:1 1 0!important;min-width:0!important;white-space:nowrap}\nnav.tabs>#t-ext{order:1!important}nav.tabs>#t-auj{order:2!important}nav.tabs>.umh-tab{order:3!important}nav.tabs>#t-retro{order:4!important}nav.tabs>#t-coach{order:5!important}nav.tabs>#t-progres{order:6!important}\nnav.tabs .umh-tab[aria-selected=true]{color:var(--accent)!important}\n\n.umd-n{display:block;font-size:.7rem;color:#9a9ba2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}\n.umd-s{padding:12px 12px}.umd-t{font-size:1.1rem}\n.umd-p2{flex:none;display:flex;flex-direction:column;align-items:center;padding-left:10px;border-left:1px solid #1f2025}.umd-p2 b{font:800 1.5rem/1 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.03em}.umd-p2 small{font:600 .56rem Inter,sans-serif;color:#7c7d84;margin-top:3px;white-space:nowrap}\n.umd-mo{display:flex;align-items:center;gap:8px}.umd-moL{flex:1;min-width:0}.umd-moL>b{display:block;font:800 2.2rem/1.05 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.04em;margin-top:2px}.umd-moL>small{display:block;font-size:.64rem;color:#7c7d84;margin-bottom:6px}\n.umd-moL ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.umd-moL li{display:flex;justify-content:space-between;font-size:.66rem;color:#9a9ba2}.umd-moL li em{font-style:normal;font-weight:700;color:#d7d8dc}.umd-moL li.lo,.umd-moL li.lo em{color:#f5c542}\n.umd-moR{flex:none;width:112px;height:112px}.umd-moR svg{width:100%;height:100%;display:block}.umd-moR polygon[fill-opacity]{fill-opacity:.12}\n.umd-phi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.umd-phi .umd-bars{flex:1;height:auto;min-height:40px}.umd-bars div{height:100%}.umd-bars i{max-height:calc(100% - 14px)}\n.umd-ev{display:flex;flex-direction:column;gap:3px}.umd-ev>div{display:flex;justify-content:space-between;font-size:.74rem;color:#d7d8dc}.umd-ev b{font:700 .78rem \"Inter Tight\",Inter,sans-serif;color:#f2f2f4;white-space:nowrap;margin-left:8px}\n\n.umd [data-umgo]{cursor:pointer;-webkit-tap-highlight-color:transparent}.umd [data-umgo]:active{opacity:.7}.umd-s [data-umgo=\"plan\"]{flex:1;min-width:0}\n#umdMot .brf-sh svg{width:100%;height:auto;max-height:46vh}\n\nnav.tabs>#t-progres{display:none!important}\n");
+addCss('umd-css',"\nbody.umd-on #view>*:not(.umd){display:none!important}body.umd-on #status{display:none!important}\nhtml:has(body.umd-on){overflow:hidden!important;height:100%}body.umd-on{overflow:hidden!important;overscroll-behavior:none}body.umd-on .wrap{padding-bottom:0!important}\n.umd{display:flex;flex-direction:column;gap:7px;padding:0;box-sizing:border-box;height:calc(100dvh - var(--umdTop,170px) - var(--umdBot,90px));overflow:hidden;touch-action:none}\n.umd-eb{font:700 .58rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7c7d84}\n.umd-top{display:flex;align-items:center;gap:12px;flex:none}\n.umd-big{font:800 2.6rem/1 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}\n.umd-ph{flex:1;min-width:0;font:500 .8rem/1.35 Inter,sans-serif;color:#9a9ba2}.umd-ph .umd-eb{display:block;margin-bottom:2px}\n.umd-c{background:#141416;border-radius:16px;padding:10px 12px;flex:none}\n.umd-s{display:flex;align-items:center;gap:10px}.umd-bar{width:4px;align-self:stretch;border-radius:3px;flex:none}\n.umd-s>div:nth-child(2){flex:1;min-width:0}.umd-l{display:block;font:500 .66rem Inter,sans-serif;color:#7c7d84}\n.umd-t{display:block;font:750 .98rem/1.2 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.umd-sr{text-align:right;font:500 .66rem/1.5 Inter,sans-serif;color:#7c7d84;flex:none}\n.umd-s.done{background:rgba(54,226,138,.1)}.umd-s.done .umd-l{color:var(--accent,#36e28a)}.umd-s.half .umd-l{color:#f5c542}\n.umd-rd{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 6px 8px}\n.umd-rd .umd-eb{padding-left:6px}.umd-rd>div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.umd-rd svg{width:100%;height:100%;max-height:100%}\n.umd-rd p{margin:0;text-align:center;font-size:.68rem;color:#9a9ba2;flex:none}\n.umd-ph3{display:flex;justify-content:space-between;align-items:baseline}.umd-ph3 b{font:800 1.25rem \"Inter Tight\",Inter,sans-serif;letter-spacing:-.02em}.umd-ph3 b small{font:500 .64rem Inter,sans-serif;color:#7c7d84;margin-left:4px;letter-spacing:0}.umd-ph3 em{font-style:normal;font:600 .66rem Inter,sans-serif}\n.umd-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:50px;margin-top:4px}\n.umd-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%}.umd-bars span{font:600 .56rem Inter,sans-serif;color:#7c7d84}.umd-bars i{display:block;width:100%;border-radius:4px;background:#26272c;min-height:3px}\n.umd-bars .t span{color:var(--accent,#36e28a)}.umd-bars .t i{background:var(--accent,#36e28a)}\n.umd-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:3px;font:600 .56rem Inter,sans-serif;color:#55565c;text-align:center}.umd-days .t{color:#f2f2f4}\n.umd-ln{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.74rem;padding:8px 12px}.umd-ln b{font:700 .86rem \"Inter Tight\",Inter,sans-serif}.umd-ln small{color:#7c7d84;font-size:.66rem;text-align:right;line-height:1.35}\nnav.tabs{display:flex!important;flex-wrap:nowrap!important}\nnav.tabs>button{flex:1 1 0!important;min-width:0!important;white-space:nowrap}\nnav.tabs>#t-ext{order:1!important}nav.tabs>#t-auj{order:2!important}nav.tabs>.umh-tab{order:3!important}nav.tabs>#t-retro{order:4!important}nav.tabs>#t-coach{order:5!important}nav.tabs>#t-progres{order:6!important}\nnav.tabs .umh-tab[aria-selected=true]{color:var(--accent)!important}\n\n.umd-n{display:block;font-size:.7rem;color:#9a9ba2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}\n.umd-s{padding:12px 12px}.umd-t{font-size:1.1rem}\n.umd-p2{flex:none;display:flex;flex-direction:column;align-items:center;padding-left:10px;border-left:1px solid #1f2025}.umd-p2 b{font:800 1.5rem/1 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.03em}.umd-p2 small{font:600 .56rem Inter,sans-serif;color:#7c7d84;margin-top:3px;white-space:nowrap}\n.umd-mo{display:flex;align-items:center;gap:8px}.umd-moL{flex:1;min-width:0}.umd-moL>b{display:block;font:800 2.2rem/1.05 \"Inter Tight\",Inter,sans-serif;letter-spacing:-.04em;margin-top:2px}.umd-moL>small{display:block;font-size:.64rem;color:#7c7d84;margin-bottom:6px}\n.umd-moL ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.umd-moL li{display:flex;justify-content:space-between;font-size:.66rem;color:#9a9ba2}.umd-moL li em{font-style:normal;font-weight:700;color:#d7d8dc}.umd-moL li.lo,.umd-moL li.lo em{color:#f5c542}\n.umd-moR{flex:none;width:112px;height:112px}.umd-moR svg{width:100%;height:100%;display:block}.umd-moR polygon[fill-opacity]{fill-opacity:.12}\n.umd-phi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.umd-phi .umd-bars{flex:1;height:auto;min-height:40px}.umd-bars div{height:100%}.umd-bars i{max-height:calc(100% - 14px)}\n.umd-ev{display:flex;flex-direction:column;gap:3px}.umd-ev>div{display:flex;justify-content:space-between;font-size:.74rem;color:#d7d8dc}.umd-ev b{font:700 .78rem \"Inter Tight\",Inter,sans-serif;color:#f2f2f4;white-space:nowrap;margin-left:8px}\n\n.umd [data-umgo]{cursor:pointer;-webkit-tap-highlight-color:transparent}.umd [data-umgo]:active{opacity:.7}.umd-s [data-umgo=\"plan\"]{flex:1;min-width:0}\n#umdMot .brf-sh svg{width:100%;height:auto;max-height:46vh}\n\nnav.tabs>#t-progres{display:none!important}\n.bio-seg:has(>:nth-child(4)){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important}.bio-seg:has(>:nth-child(4))>button{font-size:.74rem!important;padding:0 2px!important;white-space:nowrap!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}\n\n");
 if(!hasTheme){ addCss('um-th-css',"\n.um-thw{margin:0 0 14px}.um-thw .eyebrow{display:block;margin:6px 0 8px}\n.um-th{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#1a1b1f;border:1px solid #26272c;border-radius:99px;padding:3px}\n.um-th button{border:0;background:none;color:#9a9ba2;font:600 .82rem Inter,sans-serif;padding:9px 0;border-radius:99px;cursor:pointer}\n.um-th button.on{background:#26272c;color:#f2f2f4}\n.um-th-h{display:block;text-align:center;font-size:.7rem;color:#7c7d84;margin-top:6px}\n"); addCss('um-head-css',"\nheader.head .count>[data-cxopen]{display:none!important}\nheader.head{flex-wrap:nowrap!important}header.head>div:first-child{min-width:0}\n.um-cxr em{font-style:normal;font:700 .7rem Inter,sans-serif;color:#7c7d84;white-space:nowrap}.um-cxr em.ok{color:#36e28a}.um-cxr em.ko{color:#ff9a3d}\n.um-cxw{margin:0 0 14px}\n");
 
 (function(){
@@ -143,6 +143,17 @@ function events(){ const out=[]; try{ const t0=new Date(K()+'T00:00:00'); (RETRO
 function weight(){ const P=Object.values(state.poids||{}).filter(p=>p&&p.date&&p.kg).map(p=>({d:String(p.date),kg:parseFloat(String(p.kg).replace(',','.'))})).filter(p=>!isNaN(p.kg)).sort((a,b)=>b.d.localeCompare(a.d));
   if(!P.length) return null; const lim=iso(addDays(new Date(P[0].d+'T00:00:00'),-6)), o=P.find(p=>p.d<=lim); let goal=77; try{ const c=fdCfg(); if(c&&c.poids) goal=+c.poids; }catch(e){} return {kg:P[0].kg,tr:o?P[0].kg-o.kg:null,goal}; }
 const p3=k=>{ try{ const s=p3Day(k).score; return s==null?null:s; }catch(e){ return null; } };
+const PHI_G=(()=>{ const cx=110,cy=135,rx=72,ry=62,gp=3,W=24,off=Math.acos(27/72)*180/Math.PI,sp=2*off/5;
+  const arc=(t0,t1)=>{ let d=''; for(let i=0;i<=16;i++){ const t=(t0+(t1-t0)*i/16)*Math.PI/180; d+=(i?'L':'M')+(cx+rx*Math.cos(t)).toFixed(1)+' '+(cy+ry*Math.sin(t)).toFixed(1); } return d; };
+  const L=[],R=[],B=[],h=42; for(let i=0;i<5;i++){ const l0=180-off+i*sp, r0=off-i*sp; L.push(arc(l0+gp,l0+sp-gp)); R.push(arc(r0-gp,r0-sp+gp)); B.push([cx-W/2,(240-(i+1)*h+3).toFixed(1),W,h-6]); } return {L,R,B,W}; })();
+const PHI_C=['#b3263e','#ff7a3d','#f5c542','#9fe06a','#36e28a'];
+function phiSvg(a,b,c,has){ const of='#2c2d33', G=PHI_G, full=a>=5&&b>=5&&c>=5, col=n=>PHI_C[Math.max(0,Math.min(5,n))-1]; let g='';
+  G.B.forEach((r,i)=>{ g+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="2" fill="${i<a?col(a):of}"/>`; });
+  G.L.forEach((d,i)=>{ g+=`<path d="${d}" fill="none" stroke-width="${G.W}" stroke="${i<b?col(b):of}"/>`; });
+  G.R.forEach((d,i)=>{ g+=`<path d="${d}" fill="none" stroke-width="${G.W}" stroke="${i<c?col(c):of}"/>`; });
+  { const hv=has||[a>0,b>0,c>0], cx=208, cy=36, rr=9, pt=t=>[(cx+rr*Math.cos(t*Math.PI/180)).toFixed(1),(cy+rr*Math.sin(t*Math.PI/180)).toFixed(1)]; hv.forEach((on,i)=>{ const p0=pt(-90+i*120+8), p1=pt(-90+(i+1)*120-8); g+=`<path d="M${p0[0]} ${p0[1]} A${rr} ${rr} 0 0 1 ${p1[0]} ${p1[1]}" fill="none" stroke-width="7" stroke-linecap="butt" stroke="${on?'#36e28a':'#2c2d33'}"/>`; }); const miss=hv.map((on,i)=>on?'':'π'+'¹²³'[i]).join(''); if(miss) g+=`<text x="${cx}" y="${cy+40}" font-size="24" font-weight="600" font-family="Inter,sans-serif" text-anchor="middle" fill="#9a9ba2">${miss}</text>`; }
+  return `<svg class="umd-phS" viewBox="20 18 236 226" role="img" aria-label="Φ³ du jour">${g}</svg>`; }
+if(!document.getElementById('umd-phi-css')){ const st=document.createElement('style'); st.id='umd-phi-css'; st.textContent='.umd-lam{flex:0 0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:4px}.umd-lam>div{display:flex;flex-direction:column;gap:2px}.umd-lam span{font:600 .56rem Inter,sans-serif;color:#7c7d84;text-align:center;line-height:1.2;margin-bottom:2px;min-height:.7rem}.umd-lam i{display:block;height:3px;border-radius:1px;background:#1f2024;position:relative;overflow:hidden}.umd-lam i b{position:absolute;left:0;top:0;bottom:0;border-radius:1px;background:#e6e6ea}.umd-lam .t span{color:#f2f2f4;font-weight:700}.umd-phT{flex:1 1 auto;min-height:0;display:flex;align-items:center;gap:14px;margin-bottom:6px}.umd-phS{height:76px;width:auto;flex:0 0 auto}.umd-phN{flex:1;min-width:0}.umd-phN>b{display:block;font:800 1.5rem "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:1px 0 3px}.umd-phN ul{list-style:none;margin:0;padding:0}.umd-phN li{display:flex;justify-content:space-between;font:500 .64rem Inter,sans-serif;color:#9a9ba2;line-height:1.5}.umd-phN em{font-style:normal;font-weight:600;color:#e6e6ea}.umd-phi .umd-bars{flex:0 0 auto!important;height:34px!important;min-height:0!important}.umd-phi .umd-ph3 b{font-size:1rem}'; document.head.appendChild(st); }
 function build(){ const key=K(), j=(state.jours||{})[key]||{}, sc=p3(key), S=sess(key), y=S?S.x.y:'off';
   const col=sc==null?'#55565c':sc>=75?'var(--accent,#36e28a)':sc>=55?'#f5c542':'#ff7a3d';
   const lvl=sc==null?'Réveil à noter':sc>=75?'Prêt.':sc>=55?'Correct.':'À surveiller.';
@@ -161,8 +172,12 @@ function build(){ const key=K(), j=(state.jours||{})[key]||{}, sc=p3(key), S=ses
   const d0=new Date(key+'T00:00:00'), L=[], Pv=[]; for(let i=6;i>=0;i--){ const d=addDays(d0,-i); L.push({d,v:p3(iso(d))}); } for(let i=13;i>=7;i--){ const v=p3(iso(addDays(d0,-i))); if(v!=null) Pv.push(v); }
   const VV=L.map(x=>x.v).filter(v=>v!=null), avg=VV.length?Math.round(VV.reduce((a,b)=>a+b,0)/VV.length):null, pav=Pv.length?Math.round(Pv.reduce((a,b)=>a+b,0)/Pv.length):null, dl=avg!=null&&pav!=null?avg-pav:null;
   const JL=['D','L','M','M','J','V','S'], mx=Math.max(60,...VV);
-  o+=`<div class="umd-c umd-phi" data-umgo="phi"><div class="umd-ph3"><b>${avg==null?'–':avg}<small>Φ³ moyen 7 j</small></b>${dl!=null?`<em style="color:${dl>=0?'var(--accent,#36e28a)':'#ff7a3d'}">${dl>=0?'+':'−'}${Math.abs(dl)} vs sem. passée</em>`:'<em style="color:#7c7d84">pas assez de jours</em>'}</div>
-   <div class="umd-bars">${L.map((x,i)=>`<div class="${i===6?'t':''}"><span>${x.v==null?'':x.v}</span><i style="height:${x.v==null?3:Math.max(6,Math.round(x.v/mx*100))}%"></i></div>`).join('')}</div>
+  const pk=(o,ks)=>{ for(const k of ks){ const v=o[k]; if(v!=null&&!isNaN(+v)) return +v; } return null; };
+  const vPc=pk(P,['perc','percep','perception','ress','ressenti','mind']), vPh=pk(P,['phys','physio','physiologie']), vPf=pk(P,['perf','perfo','performance']);
+  const sg=v=>v==null?0:Math.max(0,Math.min(5,Math.round(v/20)));
+  o+=`<div class="umd-c umd-phi" data-umgo="phi"><div class="umd-phT">${phiSvg(sg(vPc),sg(vPh),sg(vPf),[vPc!=null,vPh!=null,vPf!=null])}<div class="umd-phN"><span class="umd-eb">Φ³ aujourd'hui</span><b>${sc==null?'–':sc}</b><ul><li><span>Perception</span><em>${vPc==null?'à noter':Math.round(vPc)+' %'}</em></li><li><span>Physiologie</span><em>${vPh==null?'–':Math.round(vPh)+' %'}</em></li><li><span>Performance</span><em>${vPf==null?'–':Math.round(vPf)+' %'}</em></li></ul></div></div>
+   <div class="umd-ph3"><b>${avg==null?'–':avg}<small>moyenne 7 j</small></b>${dl!=null?`<em style="color:${dl>=0?'var(--accent,#36e28a)':'#ff7a3d'}">${dl>=0?'+':'−'}${Math.abs(dl)} vs sem. passée</em>`:'<em style="color:#7c7d84">pas assez de jours</em>'}</div>
+   <div class="umd-lam">${L.map((x,i)=>{ const v=x.v==null?0:Math.max(0,Math.min(100,x.v)), f=Math.floor(v/10), u=v%10; let sl=''; for(let k=9;k>=0;k--){ const w=k<f?100:k===f?u*10:0; sl+=`<i>${w?`<b style="width:${w}%;background:${PHI_C[Math.min(4,Math.floor(v/20))]}"></b>`:''}</i>`; } return `<div class="${i===6?'t':''}"><span>${x.v==null?'':x.v}</span>${sl}</div>`; }).join('')}</div>
    <div class="umd-days">${L.map((x,i)=>`<span class="${i===6?'t':''}">${JL[x.d.getDay()]}</span>`).join('')}</div></div>`;
   const ev=events().slice(0,3);
   if(ev.length) o+=`<div class="umd-c umd-ev"><span class="umd-eb">Prochaines échéances</span>${ev.map(e=>`<div data-umgo="ev" data-w="${e.w}" data-d="${e.d}"><span>${E(e.t)}</span><b>J−${e.n}</b></div>`).join('')}</div>`;
@@ -207,4 +222,152 @@ function hook(){ const v=document.getElementById('view'); if(!v||typeof state===
 hook(); setInterval(run,60000); window.addEventListener('resize',()=>{ const el=document.querySelector('#view>.umd'); if(el) el.dataset.h=''; run(); });
 })();
 
+/* ---- Retour : pastille flottante, seulement après un saut en profondeur ---- */
+(function(){
+const LAT='nav.tabs, .bio-seg, .fdx-tb, .pgx-tb, .pgx-sub3, .pgx-sb, .bz-tb, .phx-tb, .seg, .ajc-tb, .aj-wk, .plan-days, .plan-nav, .rtm-nav, .sn-days, .ps-chips, .p3-chips, [data-umgo], [data-umhome]';
+if(!document.getElementById('um-bk-css')){ const st=document.createElement('style'); st.id='um-bk-css'; st.textContent='.nav-bk{position:fixed!important;top:auto!important;right:auto!important;left:12px!important;bottom:calc(var(--tabsH,82px) + 12px)!important;width:auto!important;height:auto!important;z-index:61!important;padding:9px 14px!important;border:1px solid var(--accent,#36e28a)!important;border-radius:99px!important;background:rgba(20,20,22,.95)!important;color:var(--accent,#36e28a)!important;font:600 .82rem Inter,sans-serif!important;box-shadow:0 6px 18px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}body.umd-on .nav-bk{display:none!important}'; document.head.appendChild(st); }
+const strip=()=>{ if(document.body.classList.contains('has-nbk')) document.body.classList.remove('has-nbk'); };
+new MutationObserver(strip).observe(document.body,{attributes:true,attributeFilter:['class']}); strip();
+document.addEventListener('click',e=>{ const lat=e.target.closest&&e.target.closest(LAT); if(!lat||typeof NAV==='undefined') return; const n=NAV.st.length;
+  setTimeout(()=>{ try{ if(NAV.st.length>n){ NAV.st.length=n; navPill(); } }catch(_){} },230); },true);
+})();
+
+})();
+
+/* ===== Tapis Technogym : lecture automatique + courbe en post-séance ===== */
+(function(){
+if(typeof bTgBox!=='function') return;
+const TG={busy:{},tried:{}};
+const pj=r=>{ let p=r&&r.payload; if(typeof p==='string'){ try{ p=JSON.parse(p); }catch(e){ p=null; } }
+  if(p==null&&r){ try{ p=JSON.parse(typeof mcpTxt==='function'?mcpTxt(r):''); }catch(e){ p=null; } } return p; };
+const num=v=>{ if(v==null) return null; if(typeof v==='object') v=v.displayValue!=null?v.displayValue:v.value; const x=parseFloat(String(v).replace(',','.')); return isNaN(x)?null:x; };
+const r1=v=>Math.round(v*10)/10;
+
+function tgEntry(S,ex,A){ const sm=ex.summary||{}, as=A.summary||{};
+  const smp=(A.samples||[]).filter(s=>s&&s.t!=null&&s.Speed!=null).sort((a,b)=>a.t-b.t);
+  const hr=(A.hr||[]).filter(h=>h&&h.t!=null&&h.hr>40).sort((a,b)=>a.t-b.t);
+  const minA=num(as.Duration), dSec=minA!=null?Math.round(minA*60):(num(sm.Duration)!=null?Math.round(num(sm.Duration)*60):(smp.length?smp[smp.length-1].t:0));
+  let km=num(as.HDistance); if(km==null&&sm.HDistance){ km=sm.HDistance.value!=null?sm.HDistance.value/1000:num(sm.HDistance); }
+  const min=dSec?Math.round(dSec/60):null;
+  // Programme : paliers de vitesse consécutifs
+  const P=[]; smp.forEach((s,i)=>{ const end=i+1<smp.length?smp[i+1].t:dSec, dur=end-s.t; if(dur<=0) return; const v=r1(+s.Speed); const L=P[P.length-1]; if(L&&L.kmh===v) L.sec+=dur; else P.push({kmh:v,sec:dur}); });
+  const programme=P.filter(p=>p.kmh>0&&p.sec>=5).map(p=>({min:r1(p.sec/60),kmh:p.kmh}));
+  // FC
+  let fcMoy=num(sm.AvgHr), fcMax=num(sm.MaxHr);
+  if(hr.length&&(fcMoy==null||fcMax==null)){ let s=0,w=0,mx=0; hr.forEach((h,i)=>{ const d=(i+1<hr.length?hr[i+1].t:dSec)-h.t; if(d>0){ s+=h.hr*d; w+=d; } if(h.hr>mx) mx=h.hr; }); if(fcMoy==null&&w) fcMoy=Math.round(s/w); if(fcMax==null&&mx) fcMax=mx; }
+  const Z=(A.hrZones||[]).filter(z=>z&&z.secondsInZone!=null); const zonesSec=Z.length?Object.fromEntries(Z.map(z=>[String(z.name||'Zone'),+z.secondsInZone])):null;
+  // Courbe : vitesse en paliers, FC sous-échantillonnée
+  const step=Math.max(1,Math.ceil(hr.length/240));
+  const courbe={d:dSec,v:smp.map(s=>[s.t,r1(+s.Speed)]),fc:hr.filter((h,i)=>i%step===0||i===hr.length-1).map(h=>[h.t,Math.round(h.hr)])};
+  return {id:String(S.sessionId)+'-'+(ex.position||1),src:'tg',nom:String(S.name||''),heure:String(S.time||String(S.startedOn||'').slice(11,16)||''),machine:String(ex.machine||'Run'),
+    km:km!=null?Math.round(km*100)/100:null,min,vitMoy:km&&dSec?r1(km/(dSec/3600)):null,fcMoy:fcMoy!=null?Math.round(fcMoy):null,fcMax:fcMax!=null?Math.round(fcMax):null,
+    programme:programme.length?programme:null,zonesSec,courbe}; }
+
+async function tgSync(onlyKey){ const k0=onlyKey||iso(today); if(TG.busy[k0]) return 0; TG.busy[k0]=true;
+  let n=0; try{
+    const mcp=window.claude?await window.claude.use('mcp'):null; if(!mcp) return 0;
+    const call=(t,a)=>mcp.callTool('Technogym',t,a,{cache:false}).then(pj).catch(()=>null);
+    const from=onlyKey||iso(addDays(today,-7)), to=onlyKey||iso(today);
+    let L=await call('get_workout_sessions',{from_date:from,to_date:to,only_workouts:true});
+    if(L&&!Array.isArray(L)) L=L.sessions||L.items||L.result||null; if(!Array.isArray(L)) return 0;
+    const byDay={};
+    for(const S of L){ if(!S||!S.sessionId||!S.date) continue; if(S.durationMin!=null&&+S.durationMin<3) continue;
+      const D=await call('get_workout_session',{session_id:String(S.sessionId),date:String(S.date)}); if(!D) continue;
+      const EX=(D.exercises||[]).filter(e=>e&&e.analyticsId&&(e.isCardio||/treadmill|run/i.test(String(e.equipmentType||e.machine||''))));
+      for(const ex of EX){ const A=await call('get_exercise_analytics',{analytics_id:String(ex.analyticsId),sample_every_seconds:1}); if(!A) continue;
+        const e=tgEntry({...S,...D,time:S.time},ex,A); if(!e.min||e.min<3) continue; (byDay[S.date]=byDay[S.date]||[]).push(e); } }
+    for(const [d,arr] of Object.entries(byDay)){ arr.sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
+      const prev=state.jours[d]||{}, body={...prev,date:d,technogym:arr,maj:new Date().toISOString()}; state.jours[d]=body; n+=arr.length;
+      try{ if(typeof db!=='undefined'&&db) await db.collection('jours').doc(d).set(body); }catch(e){} }
+    if(n){ state.jours={...state.jours}; }
+  }catch(e){} finally{ TG.busy[k0]=false; TG.tried[k0]=true; try{ render(); }catch(e){} }
+  return n; }
+window.tgSync=tgSync;
+
+function bTgCurve(c){ if(!c||!c.d||!(c.v||[]).length) return ''; const W=340,H=140,T=8,B=18,ih=H-T-B,d=c.d;
+  const vMax=Math.max(18,...c.v.map(p=>p[1])), fcLo=90, fcHi=200;
+  const X=t=>(Math.max(0,Math.min(d,t))/d*W).toFixed(1), Yv=v=>(T+ih-ih*v/vMax).toFixed(1), Yf=f=>(T+ih-ih*(Math.max(fcLo,Math.min(fcHi,f))-fcLo)/(fcHi-fcLo)).toFixed(1);
+  let p=`M0 ${T+ih}`; c.v.forEach((s,i)=>{ const nx=i+1<c.v.length?c.v[i+1][0]:d; p+=` L${X(s[0])} ${Yv(s[1])} L${X(nx)} ${Yv(s[1])}`; }); p+=` L${W} ${T+ih} Z`;
+  const fc=(c.fc||[]).map((h,i)=>(i?'L':'M')+X(h[0])+' '+Yf(h[1])).join(' ');
+  let g=''; for(let m=10;m*60<d;m+=10){ const x=X(m*60); g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ih}" stroke="#26272c" stroke-width=".6"/><text x="${x}" y="${H-4}" text-anchor="middle" font-size="9" fill="#7c7d84">${m}'</text>`; }
+  [150,173].forEach(f=>{ const y=Yf(f); g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#ff5a5f" stroke-width=".5" stroke-dasharray="3 3" opacity=".45"/><text x="${W-2}" y="${(+y-2).toFixed(1)}" text-anchor="end" font-size="8" fill="#ff5a5f" opacity=".7">${f}</text>`; });
+  const vm=Math.max(...c.v.map(s=>s[1])), fm=(c.fc||[]).length?Math.max(...c.fc.map(h=>h[1])):null;
+  return `<svg viewBox="0 0 ${W} ${H}" class="tg-curve" style="width:100%;display:block;margin:6px 0 4px" role="img" aria-label="Courbe vitesse et FC de la séance tapis">${g}<path d="${p}" fill="#36e28a" fill-opacity=".18" stroke="#36e28a" stroke-width="1.4" stroke-linejoin="round"/>${fc?`<path d="${fc}" fill="none" stroke="#ff5a5f" stroke-width="1.3" stroke-linejoin="round"/>`:''}</svg>
+  <div class="tg-leg"><span><i style="background:#36e28a"></i>vitesse tapis${vm?' · max '+String(vm).replace('.',',')+' km/h':''}</span>${fm?`<span><i style="background:#ff5a5f"></i>FC · max ${fm}</span>`:''}<span style="opacity:.7">pointillés : 150 et 173</span></div>`; }
+window.bTgCurve=bTgCurve;
+
+const _box=bTgBox;
+bTgBox=function(k){ const L=((state.jours||{})[k]||{}).technogym||[], t=iso(today), recent=k<=t&&k>=iso(addDays(today,-14));
+  const need=!L.length||L.some(x=>!x.courbe);
+  if(recent&&need&&!TG.tried[k]&&!TG.busy[k]){ TG.tried[k]=true; setTimeout(()=>tgSync(k),60); }
+  if(!L.length) return TG.busy[k]?`<div class="box tg" style="display:block"><div class="tg-h"><h3 class="pane-t">Tapis</h3><small>Lecture de Technogym…</small></div></div>`:'';
+  let h=_box(k); const C=L.map(x=>x.courbe?`<h4 class="tg-t">Courbe de la séance${L.length>1&&x.heure?' · '+esc(x.heure):''}</h4>`+bTgCurve(x.courbe):'');
+  // insère la courbe juste après les chiffres clés de chaque bloc tapis
+  let i=0; h=h.replace(/(<div class="tg-kv"><\/div>|<div class="tg-kv">[\s\S]*?<\/div><\/div>)/g,(m)=>m+(C[i++]||''));
+  if(i===0) h=C.join('')+h; return h; };
+window.bTgBox=bTgBox;
+
+if(typeof gpSync==='function'){ const _gp=gpSync; gpSync=async function(...a){ const r=await _gp.apply(this,a); try{ await tgSync(); }catch(e){} return r; }; window.gpSync=gpSync; }
+})();
+
+/* ===== Coach urmate. : ton naturel, mémoire des échanges, contexte léger ===== */
+(function(){
+if(typeof coSend!=='function'||typeof CO==='undefined'||typeof CO_RULES==='undefined'||typeof CO_TOOLS==='undefined'||typeof coPush!=='function'||typeof coSaveTurns!=='function') return;
+const ERRS=typeof CO_ERR!=='undefined'?CO_ERR:{};
+
+const CHARTE=`
+
+PRIORITÉ ABSOLUE : CES RÈGLES DE CONVERSATION PASSENT AVANT TOUT CE QUI PRÉCÈDE.
+C'est une seule et même conversation avec Brama, qui continue de jour en jour. Tu le connais, vous vous parlez souvent : parle-lui comme un coach qui le suit depuis des mois, pas comme un rapport.
+- Réponds d'abord à sa question, directement, en 1 à 4 phrases. Développe seulement s'il le demande ou si la réponse l'exige vraiment (débrief ou analyse demandés).
+- Pas de titres, pas de listes, pas de séparation faits / interprétation / proposition dans une discussion normale. Garde ça pour une analyse qu'il demande.
+- Ne déballe pas de chiffres. Un ou deux chiffres seulement s'ils répondent à la question. Tu as des outils (lire_plan, lire_forme, lire_seance, lire_bilans, lire_coros, lire_strava) : va chercher ce qu'il te faut au lieu de supposer, mais ne récite pas ce que tu as lu.
+- Ne termine pas chaque message par une suite ou une question. Seulement si c'est utile.
+- Ne propose de changement de plan que s'il le demande, ou s'il y a un vrai signal (douleur, blessure, malaise, fatigue nette). Une idée de séance qu'il lance est une question : donne ton avis d'abord, ne change rien sans son accord.
+- Un point déjà acté entre vous ne revient pas. Ne repose pas une question déjà répondue. Appuie-toi sur la mémoire ci-dessous et sur le fil.
+- Quand il partage une sensation ou un état, accueille-le simplement avant tout conseil. Sur un arbitrage, sois tranchant.
+- Si tu repères une erreur, dis-la une fois, simplement.
+- Écris comme on parle : phrases simples, ponctuation standard, jamais de tiret cadratin. Interdits : « Il ne s'agit pas seulement de… », « Ce n'est pas un X, c'est un Y », « mais aussi » pour ajouter un argument, trois adjectifs alignés, « Il est important de noter », « En conclusion », « En outre », « De plus », « Par ailleurs », « Par conséquent », « Tirer parti de », « Plongeons », « Décryptons ».`;
+
+const MK='um-coach-memo';
+function memo(){ const m=(state.profil||{}).coachmemo; if(m&&m.texte) return m; try{ return JSON.parse(localStorage.getItem(MK)||'null')||{}; }catch(e){ return {}; } }
+async function saveMemo(doc){ try{ localStorage.setItem(MK,JSON.stringify(doc)); }catch(e){} state.profil={...(state.profil||{}),coachmemo:doc}; try{ if(typeof db!=='undefined'&&db) await db.collection('profil').doc('coachmemo').set(doc); }catch(e){} }
+
+function fil(){ return Object.values(state.coachfil||{}).filter(x=>x&&x.ts&&x.role&&x.content).sort((a,b)=>String(a.ts).localeCompare(String(b.ts))); }
+
+function ctxLeger(){ let s=''; try{ s=coNow(); }catch(e){ s='MAINTENANT : '+new Date().toString(); }
+  const k=iso(today), add=[];
+  try{ const P=p3Day(k); if(P&&P.score!=null) add.push(`Forme du jour : P³ ${P.score}${P.why&&P.why.length?' ('+P.why.map(w=>Array.isArray(w)?w[0]:w).slice(0,2).join(', ')+')':''}.`); }catch(e){}
+  try{ const T=((state.jours||{})[k]||{}).technogym||[]; T.forEach(t=>add.push(`Tapis aujourd'hui : ${t.km} km en ${t.min} min, ${t.vitMoy} km/h moy., FC ${t.fcMoy||'–'}/${t.fcMax||'–'}${t.programme?', paliers '+t.programme.map(p=>p.min+"' à "+p.kmh).join(' · '):''}.`)); }catch(e){}
+  try{ const N=ntList().filter(n=>n.date===k); if(N.length) add.push('Ses notes du jour : '+N.map(n=>n.texte).join(' / ').slice(0,600)); }catch(e){}
+  const m=memo();
+  return s+(add.length?'\n'+add.join('\n'):'')+'\n\nTout le reste (plan des autres jours, forme passée, détails de séance, bilans) : utilise tes outils seulement si la question le demande.'+
+    (m.texte?`\n\nCE QUE TU SAIS DE VOS ÉCHANGES PRÉCÉDENTS (ta mémoire, à jour au ${m.jusqua||'?'}) :\n${m.texte}`:''); }
+
+async function majMemo(){ const S=CO.sample; if(!S||!S.json||CO.memoBusy) return; const F=fil(), m=memo(), from=m.jusqua||'';
+  const neuf=F.filter(x=>String(x.ts)>from), garder=30; if(neuf.length<garder+20) return;
+  const archive=neuf.slice(0,neuf.length-garder).slice(-150); CO.memoBusy=true;
+  try{ const txt=archive.map(x=>`${String(x.ts).slice(0,16).replace('T',' ')} ${x.role==='user'?'Brama':'urmate.'} : ${String(x.content).replace(/\s+/g,' ').slice(0,500)}`).join('\n');
+    const r=await S.json(`Tu tiens la mémoire du coach urmate. sur sa conversation continue avec Brama. Mets à jour la mémoire avec les échanges ci-dessous. Garde uniquement ce qui sert pour la suite : décisions actées (et leur date), règles qu'il a posées, ce qu'il a dit de ses sensations et de sa vie quand ça compte pour l'entraînement, sujets en cours, ce qu'il n'aime pas qu'on lui dise ou fasse. Retire ce qui est dépassé. Pas de données brutes de capteurs. Phrases courtes, en français, 2500 caractères maximum.\nRéponds en JSON : {"memoire":"..."}\n\nMÉMOIRE ACTUELLE :\n${m.texte||'(vide)'}\n\nÉCHANGES À INTÉGRER :\n${txt}`,{cache:false});
+    if(r&&r.memoire) await saveMemo({texte:String(r.memoire).slice(0,3000),jusqua:archive[archive.length-1].ts,maj:new Date().toISOString()});
+  }catch(e){} finally{ CO.memoBusy=false; } }
+
+coSend=async function(){
+  const box=document.getElementById('coIn'); const IM=(CO.imgs||[]).slice(), DC=(CO.docs||[]).slice(); let msg=(box&&box.value||'').trim(); if((!msg&&!IM.length&&!DC.length)||CO.busy) return; if(!msg) msg='Regarde les pièces jointes.';
+  try{ if(!IM.length&&!DC.length&&bIsSync(msg)){ bCoachSync(msg,box); return; } }catch(e){} try{ bSoinQuick(msg); }catch(e){}
+  if(!CO.sample){ CO.err="Le coach n'est pas disponible dans cette vue."; render(); return; }
+  CO.busy=true; CO.err=''; CO.live=''; CO.prop=null; CO.lastAsk=msg; coPush({role:'user',content:msg+(typeof bAttLabel==='function'?bAttLabel(IM,DC):'')}); CO.imgs=[]; CO.docs=[]; if(DC.length) CO.docMem=(CO.docMem||[]).concat(DC).slice(-3); coSaveTurns(); render();
+  CO.ctl=new AbortController();
+  const F=fil(), turns=(F.length?F.map(x=>({role:x.role,content:x.content})):CO.turns).slice(-30).map(t=>({role:t.role,content:String(t.content).slice(0,1500)}));
+  const sys=(typeof coRules==='function'?coRules():CO_RULES)+CHARTE+(typeof umModeRule==='function'?umModeRule():'')+'\n\n'+ctxLeger()+(typeof bDocCtx==='function'?bDocCtx():'');
+  const input=[{role:'user',content:sys},...turns];
+  try{
+    const {text}=await CO.sample(input,{tools:CO_TOOLS, ...(IM.length?{images:IM}:{}), cache:false, signal:CO.ctl.signal, onText:({text})=>{ CO.live=text; const el=document.getElementById('coLive'); if(el) el.textContent=text; }});
+    coPush({role:'assistant',content:text||'(proposition ci-dessous)'});
+  }catch(e){
+    if(e&&e.text){ coPush({role:'assistant',content:e.text}); }
+    if(!e||e.code!=='cancelled') CO.err=(e&&ERRS[e.code])||"Le coach n'a pas pu répondre. Réessaie.";
+  }finally{ CO.busy=false; CO.live=''; CO.ctl=null; coSaveTurns(); render(); const b=document.getElementById('coIn'); if(b&&!CO.busy) b.value=''; setTimeout(majMemo,1500); }
+};
+window.coSend=coSend;
 })();
